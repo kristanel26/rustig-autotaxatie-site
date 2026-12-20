@@ -6,6 +6,7 @@ import ContactSidebar from "@/components/ContactSidebar";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import PageMeta from "@/components/PageMeta";
+import JsonLd from "@/components/JsonLd";
 import UspBar from "@/components/UspBar";
 import { Button } from "@/components/ui/button";
 import { ArrowDown, CheckCircle, Star } from "lucide-react";
@@ -18,6 +19,7 @@ const BpmVoorbereiding = () => {
   return (
     <div className="min-h-screen bg-background">
       <PageMeta title="BPM Voorbereiding | Vooraf Weten Wat Je Betaalt | Automobiel Taxaties" description="Overweeg je een auto te importeren? Met een BPM voorbereiding weet je vooraf precies wat de totale kosten zijn." />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "name": "BPM Voorbereiding", "provider": { "@type": "Organization", "name": "Automobiel Taxaties" }, "areaServed": "Nederland", "url": "https://www.automobieltaxaties.nl/bpm-voorbereiding" }} />
       <SiteHeader />
       <LandingHero subtitle="BPM voorbereiding" title="Weet wat je gaat betalen vóórdat je koopt" description="Overweeg je een auto te importeren? Met een BPM voorbereiding weet je vooraf precies wat de totale kosten zijn. Zo voorkom je verrassingen en kun je een goede beslissing nemen." ctaText="Start jouw BPM berekening" onCtaClick={scrollToForm} heroImage={heroBpm} compact />
       <UspBar />

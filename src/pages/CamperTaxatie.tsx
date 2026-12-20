@@ -56,7 +56,7 @@ const CamperTaxatie = () => {
         title="Camper Taxatie | Erkend taxatierapport voor jouw camper | Automobiel Taxaties"
         description="Zeker zijn van de waarde van jouw camper? Wij komen op locatie voor een fysieke inspectie en stellen een erkend taxatierapport op dat geaccepteerd wordt door verzekeraars."
       />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "name": "Camper Taxatie", "provider": { "@type": "Organization", "name": "Automobiel Taxaties" }, "areaServed": "Netherlands", "url": "https://www.automobieltaxaties.nl/camper-taxatie" }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "name": "Camper Taxatie", "provider": { "@type": "Organization", "name": "Automobiel Taxaties" }, "areaServed": "Nederland", "url": "https://www.automobieltaxaties.nl/camper-taxatie" }} />
       <SiteHeader />
       <Breadcrumbs items={[{ label: "Verzekeringstaxatie", href: "/verzekeringstaxatie" }, { label: "Camper" }]} />
       <LandingHero

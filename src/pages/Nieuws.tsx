@@ -52,7 +52,7 @@ const Nieuws = () => {
         .from("articles")
         .select("id, title, published_at, category, excerpt, source_url")
         .eq("status", "published")
-        .eq("category", "Jurisprudentie")
+        .in("category", ["Jurisprudentie", "Wetgeving", "Tips & Uitleg"])
         .not("source_url", "is", null)
         .neq("source_url", "")
         .order("published_at", { ascending: false })

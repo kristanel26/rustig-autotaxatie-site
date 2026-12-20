@@ -6,6 +6,7 @@ import ContactSidebar from "@/components/ContactSidebar";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import PageMeta from "@/components/PageMeta";
+import JsonLd from "@/components/JsonLd";
 import UspBar from "@/components/UspBar";
 import { Button } from "@/components/ui/button";
 import { ArrowDown, CheckCircle, Shield, Star } from "lucide-react";
@@ -18,6 +19,7 @@ const BpmCamperTaxatie = () => {
   return (
     <div className="min-h-screen bg-background">
       <PageMeta title="BPM Camper Taxatie | Import Camper | Automobiel Taxaties" description="BPM-taxatie voor geïmporteerde campers. Erkend taxateur bepaalt de juiste methode voor de laagst haalbare BPM." />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "name": "BPM Camper Taxatie", "provider": { "@type": "Organization", "name": "Automobiel Taxaties" }, "areaServed": "Nederland", "url": "https://www.automobieltaxaties.nl/bpm-camper-taxatie" }} />
       <SiteHeader />
       <LandingHero subtitle="BPM-TAXATIE CAMPER" title="Zorgvuldig vastgestelde BPM bij import van een camper" description="Bij import van een camper uit het buitenland moet BPM worden aangegeven. De wijze waarop de BPM wordt vastgesteld, heeft direct invloed op de BPM-aangifte en de onderbouwing richting de Belastingdienst." ctaText="BPM-taxatie camper aanvragen" onCtaClick={scrollToForm} heroImage={heroCamper} compact />
       <UspBar />

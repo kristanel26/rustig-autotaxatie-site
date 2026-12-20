@@ -36,7 +36,7 @@ const YoungtimerTaxatie = () => {
   return (
     <div className="min-h-screen bg-background">
       <PageMeta title="Youngtimer Taxatie | BPM en verzekering voor youngtimers | Automobiel Taxaties" description="Youngtimers hebben een bijzondere fiscale status. Wij bepalen de juiste waarde voor verzekering of BPM-aangifte. Erkend en verdedigbaar rapport." />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "name": "Youngtimer Taxatie", "provider": { "@type": "Organization", "name": "Automobiel Taxaties" }, "areaServed": "Netherlands", "url": "https://www.automobieltaxaties.nl/youngtimer-taxatie" }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "name": "Youngtimer Taxatie", "provider": { "@type": "Organization", "name": "Automobiel Taxaties" }, "areaServed": "Nederland", "url": "https://www.automobieltaxaties.nl/youngtimer-taxatie" }} />
       <SiteHeader />
       <Breadcrumbs items={[{ label: "Verzekeringstaxatie", href: "/verzekeringstaxatie" }, { label: "Youngtimer" }]} />
       <LandingHero

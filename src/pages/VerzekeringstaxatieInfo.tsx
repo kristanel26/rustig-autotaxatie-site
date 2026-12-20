@@ -61,7 +61,7 @@ const VerzekeringstaxatieInfo = () => {
         title="Verzekeringstaxatie | Waarde vooraf vastleggen | Automobiel Taxaties"
         description="Leg de waarde van jouw voertuig vooraf vast met een erkend taxatierapport. Voor campers, oldtimers, youngtimers, motors en foodtrucks. Wij komen op locatie."
       />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "name": "Verzekeringstaxatie", "provider": { "@type": "Organization", "name": "Automobiel Taxaties" }, "areaServed": "Netherlands", "url": "https://www.automobieltaxaties.nl/verzekeringstaxatie" }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "name": "Verzekeringstaxatie", "provider": { "@type": "Organization", "name": "Automobiel Taxaties" }, "areaServed": "Nederland", "url": "https://www.automobieltaxaties.nl/verzekeringstaxatie" }} />
       <SiteHeader />
       <Breadcrumbs items={[{ label: "Verzekeringstaxatie" }]} />
 

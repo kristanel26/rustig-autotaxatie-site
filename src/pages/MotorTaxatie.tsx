@@ -36,7 +36,7 @@ const MotorTaxatie = () => {
   return (
     <div className="min-h-screen bg-background">
       <PageMeta title="Motor Taxatie | Erkend taxatierapport voor jouw motor | Automobiel Taxaties" description="Wij taxeren jouw motor op locatie. Voor verzekering, verkoop of geschillen. Erkend rapport opgesteld door een gecertificeerd taxateur." />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "name": "Motor Taxatie", "provider": { "@type": "Organization", "name": "Automobiel Taxaties" }, "areaServed": "Netherlands", "url": "https://www.automobieltaxaties.nl/motor-taxatie" }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "name": "Motor Taxatie", "provider": { "@type": "Organization", "name": "Automobiel Taxaties" }, "areaServed": "Nederland", "url": "https://www.automobieltaxaties.nl/motor-taxatie" }} />
       <SiteHeader />
       <Breadcrumbs items={[{ label: "Verzekeringstaxatie", href: "/verzekeringstaxatie" }, { label: "Motor" }]} />
       <LandingHero

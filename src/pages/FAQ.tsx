@@ -7,6 +7,7 @@ import UspBar from "@/components/UspBar";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import PageMeta from "@/components/PageMeta";
+import JsonLd from "@/components/JsonLd";
 import { Button } from "@/components/ui/button";
 import { useState, useRef } from "react";
 
@@ -171,6 +172,20 @@ const FAQ = () => {
         title="Veelgestelde vragen over BPM en taxatie | Automobiel Taxaties"
         description="Antwoorden op de meest gestelde vragen over BPM-aangifte, taxatierapporten, oldtimers, campers en de werkwijze van Automobiel Taxaties."
       />
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": faqItems.flatMap((category) =>
+          category.questions.map((item) => ({
+            "@type": "Question",
+            "name": item.q,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": item.a,
+            },
+          }))
+        ),
+      }} />
       <SiteHeader />
       <Breadcrumbs items={[{ label: "FAQ" }]} />
 

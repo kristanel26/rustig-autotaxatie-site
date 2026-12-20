@@ -6,6 +6,7 @@ import ContactSidebar from "@/components/ContactSidebar";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import PageMeta from "@/components/PageMeta";
+import JsonLd from "@/components/JsonLd";
 import UspBar from "@/components/UspBar";
 import { Button } from "@/components/ui/button";
 import { ArrowDown, CheckCircle, Shield, Star } from "lucide-react";
@@ -18,6 +19,7 @@ const BpmMotorTaxatie = () => {
   return (
     <div className="min-h-screen bg-background">
       <PageMeta title="BPM Motor Taxatie | Import Motor | Automobiel Taxaties" description="BPM-taxatie voor geïmporteerde motorfietsen. Erkend taxateur op locatie voor de laagst haalbare BPM." />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "name": "BPM Motor Taxatie", "provider": { "@type": "Organization", "name": "Automobiel Taxaties" }, "areaServed": "Nederland", "url": "https://www.automobieltaxaties.nl/bpm-motor-taxatie" }} />
       <SiteHeader />
       <LandingHero subtitle="BPM-TAXATIE MOTOR" title="Zorgvuldig vastgestelde BPM bij import van een motor" description="Wanneer je een motor uit het buitenland importeert, moet er BPM worden aangegeven. De hoogte van dat bedrag hangt af van de manier waarop de afschrijving wordt vastgesteld." ctaText="BPM-taxatie motor aanvragen" onCtaClick={scrollToForm} heroImage={heroMotor} compact />
       <UspBar />

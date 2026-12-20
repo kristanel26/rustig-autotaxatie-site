@@ -53,7 +53,7 @@ const OldtimerTaxatie = () => {
         title="Oldtimer Taxatie | Waardebepaling voor klassieke voertuigen | Automobiel Taxaties"
         description="Een oldtimer verdient een nauwkeurige waardebepaling. Wij taxeren op locatie en stellen een erkend rapport op voor verzekering of verkoop."
       />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "name": "Oldtimer Taxatie", "provider": { "@type": "Organization", "name": "Automobiel Taxaties" }, "areaServed": "Netherlands", "url": "https://www.automobieltaxaties.nl/oldtimer-taxatie" }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "name": "Oldtimer Taxatie", "provider": { "@type": "Organization", "name": "Automobiel Taxaties" }, "areaServed": "Nederland", "url": "https://www.automobieltaxaties.nl/oldtimer-taxatie" }} />
       <SiteHeader />
       <Breadcrumbs items={[{ label: "Verzekeringstaxatie", href: "/verzekeringstaxatie" }, { label: "Oldtimer" }]} />
       <LandingHero

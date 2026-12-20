@@ -41,10 +41,10 @@ const BpmTaxatie = () => {
   return (
     <div className="min-h-screen bg-background">
       <PageMeta
-        title="BPM Taxatie | De laagst haalbare BPM bij import | Automobiel Taxaties"
-        description="Wij bepalen de laagst haalbare BPM voor jouw importvoertuig. Fysieke inspectie, juridisch verdedigbaar rapport. Erkend door Federatie TMV, VRT Register en FEHAC."
+        title="BPM taxatie door erkend register taxateur | Automobiel Taxaties"
+        description="Laagst haalbare BPM bij import met een fysiek onderbouwd taxatierapport. Notarieel beëdigd TMV- en VRT-register taxateur, op locatie in heel Nederland. Gratis advies."
       />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "name": "BPM Taxatie", "provider": { "@type": "Organization", "name": "Automobiel Taxaties" }, "areaServed": "Netherlands", "url": "https://www.automobieltaxaties.nl/bpm-taxatie" }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "name": "BPM Taxatie", "provider": { "@type": "Organization", "name": "Automobiel Taxaties" }, "areaServed": "Nederland", "url": "https://www.automobieltaxaties.nl/bpm-taxatie" }} />
       <SiteHeader />
       <Breadcrumbs items={[{ label: "BPM Taxatie" }]} />
       <LandingHero

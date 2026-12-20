@@ -53,7 +53,7 @@ const WevTaxatie = () => {
         title="WEV Taxatie | Werkelijke Economische Waarde | Automobiel Taxaties"
         description="De werkelijke economische waarde van jouw voertuig bepalen voor de Belastingdienst. Onafhankelijk, verdedigbaar en erkend rapport."
       />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "name": "WEV Taxatie", "provider": { "@type": "Organization", "name": "Automobiel Taxaties" }, "areaServed": "Netherlands", "url": "https://www.automobieltaxaties.nl/wev-taxatie" }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "name": "WEV Taxatie", "provider": { "@type": "Organization", "name": "Automobiel Taxaties" }, "areaServed": "Nederland", "url": "https://www.automobieltaxaties.nl/wev-taxatie" }} />
       <SiteHeader />
       <Breadcrumbs items={[{ label: "WEV Taxatie" }]} />
       <LandingHero

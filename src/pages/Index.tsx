@@ -41,6 +41,21 @@ const fuelOptions = [
   { value: "elektrisch", label: "Volledig elektrisch" },
 ];
 
+const erikElderson = {
+  "@type": "Person",
+  "name": "Erik Elderson",
+  "jobTitle": "Notarieel beëdigd register taxateur",
+  "hasCredential": [
+    "Notarieel beëdigd TMV Register Taxateur",
+    "Register Taxateur VRT",
+  ],
+  "memberOf": [
+    { "@type": "Organization", "name": "TMV Federatie" },
+    { "@type": "Organization", "name": "VRT Register" },
+    { "@type": "Organization", "name": "FEHAC" },
+  ],
+};
+
 const Index = () => {
   const [bpmDate, setBpmDate] = useState("");
   const [bpmFuel, setBpmFuel] = useState("benzine");
@@ -68,7 +83,7 @@ const Index = () => {
       />
       <JsonLd data={{
         "@context": "https://schema.org",
-        "@type": "LocalBusiness",
+        "@type": "ProfessionalService",
         "name": "Automobiel Taxaties",
         "description": "Erkend taxatiebureau voor BPM, verzekeringstaxatie en WEV-taxatie. Werkzaam in het grootste gedeelte van Nederland.",
         "url": "https://www.automobieltaxaties.nl",
@@ -81,20 +96,45 @@ const Index = () => {
           "postalCode": "6651 GJ",
           "addressCountry": "NL"
         },
+        "areaServed": "Nederland",
+        "openingHours": "Mo-Fr 08:30-17:00",
         "openingHoursSpecification": [{
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
           "opens": "08:30",
           "closes": "17:00"
         }],
+        "founder": erikElderson,
+        "employee": erikElderson,
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Taxatiediensten",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "BPM taxatie (BPM-tegenbewijs)", "url": "https://www.automobieltaxaties.nl/bpm-taxatie" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Camper taxatie", "url": "https://www.automobieltaxaties.nl/camper-taxatie" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Oldtimer taxatie", "url": "https://www.automobieltaxaties.nl/oldtimer-taxatie" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Youngtimer taxatie", "url": "https://www.automobieltaxaties.nl/youngtimer-taxatie" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Motor taxatie", "url": "https://www.automobieltaxaties.nl/motor-taxatie" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Foodtruck taxatie", "url": "https://www.automobieltaxaties.nl/foodtruck-taxatie" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "WEV taxatie", "url": "https://www.automobieltaxaties.nl/wev-taxatie" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Schadevaststelling", "url": "https://www.automobieltaxaties.nl/schadevaststelling" } },
+          ],
+        },
+        "knowsAbout": [
+          "BPM",
+          "BPM-tegenbewijs",
+          "taxatierapport",
+          "verzekeringstaxatie",
+          "artikel 7:960 BW",
+          "WEV",
+          "import van auto's",
+        ],
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": "4.9",
           "reviewCount": "25000"
         },
-        "founder": { "@type": "Person", "name": "Erik Elderson" },
         "foundingDate": "2013",
-        "areaServed": "Netherlands",
         "priceRange": "$$"
       }} />
       <SiteHeader />
