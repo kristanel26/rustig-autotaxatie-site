@@ -135,18 +135,35 @@ const SiteFooter = () => {
       <div className="bg-[hsl(216,58%,22%)] py-8 px-6 lg:px-10" style={{ borderTop: '2px solid #ff751f' }}>
         <div className="max-w-[1100px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center">
           {[
-            { src: "/logos/logo_tmv.png", alt: "Federatie TMV", sub: "Erkend Taxateur" },
-            { src: "/logos/logo_vrt.png", alt: "VRT Register", sub: "Register Taxateur" },
-            { src: "/logos/logo_fehac.png", alt: "FEHAC", sub: "Erkend Rapport" },
+            { src: "/logos/logo_tmv.png", alt: "Federatie TMV", sub: "Erkend Taxateur", href: "/erkenningen" },
+            { src: "/logos/logo_vrt.png", alt: "VRT Register", sub: "Register Taxateur", href: "/erkenningen" },
+            { src: "/logos/logo_fehac.png", alt: "FEHAC", sub: "Erkend Rapport", href: "/erkenningen" },
             { src: "/logos/logo_hobeon.png", alt: "Hobeon SKO", sub: "Gecertificeerd" },
-          ].map((cert) => (
-            <div key={cert.alt} className="flex flex-col items-center text-center gap-2.5">
-              <div className="bg-white rounded-md px-3 py-2 flex items-center justify-center">
-                <img src={cert.src} alt={cert.alt} className="h-[40px] w-auto object-contain" loading="lazy" />
+          ].map((cert) => {
+            const inhoud = (
+              <>
+                <div className="bg-white rounded-md px-3 py-2 flex items-center justify-center">
+                  <img src={cert.src} alt={cert.alt} className="h-[40px] w-auto object-contain" loading="lazy" />
+                </div>
+                <span className="text-[10px] font-normal text-white/50 tracking-wider uppercase">{cert.sub}</span>
+              </>
+            );
+
+            return cert.href ? (
+              <Link
+                key={cert.alt}
+                to={cert.href}
+                aria-label={`Erkenningen bij ${cert.alt}`}
+                className="flex flex-col items-center text-center gap-2.5"
+              >
+                {inhoud}
+              </Link>
+            ) : (
+              <div key={cert.alt} className="flex flex-col items-center text-center gap-2.5">
+                {inhoud}
               </div>
-              <span className="text-[10px] font-normal text-white/50 tracking-wider uppercase">{cert.sub}</span>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -156,9 +173,11 @@ const SiteFooter = () => {
           <p className="text-center">
             &copy; {new Date().getFullYear()} Automobiel Taxaties · KvK 95549269 · BTW NL003366178B93
           </p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <Link to="/privacyverklaring" className="hover:text-white transition-colors">Privacyverklaring</Link>
             <Link to="/algemene-voorwaarden" className="hover:text-white transition-colors">Algemene voorwaarden</Link>
+            <Link to="/erkenningen" className="hover:text-white transition-colors">Erkenningen</Link>
+            <Link to="/klachtenregeling" className="hover:text-white transition-colors">Klachtenregeling</Link>
           </div>
         </div>
       </div>

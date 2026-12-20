@@ -55,7 +55,7 @@ const BpmCamperTaxatie = () => {
           <h2 className="text-2xl md:text-3xl font-semibold">Onze werkwijze in 5 stappen</h2>
         </div>
         <div className="grid md:grid-cols-5 gap-5">
-          {[{ step: 1, title: "Gegevens aanleveren", desc: "Kenteken, chassisnummer, factuur" }, { step: 2, title: "Methode beoordelen", desc: "Per camper de juiste aanpak" }, { step: 3, title: "Uitvoering", desc: "Fysieke inspectie indien nodig" }, { step: 4, title: "Aangifte opstellen", desc: "Compleet en controleerbaar" }, { step: 5, title: "Oplevering", desc: "Per e-mail, klaar voor indiening" }].map((s) => (
+          {[{ step: 1, title: "Gegevens aanleveren", desc: "Kenteken, chassisnummer, factuur" }, { step: 2, title: "Methode beoordelen", desc: "Per camper de juiste aanpak" }, { step: 3, title: "Uitvoering", desc: "Fysieke inspectie indien nodig" }, { step: 4, title: "Aangifte opstellen", desc: "Compleet en controleerbaar. Jij ondertekent de aangifte en dient hem zelf in bij de Belastingdienst." }, { step: 5, title: "Oplevering", desc: "Per e-mail, klaar voor indiening" }].map((s) => (
             <div key={s.step} className="text-center"><div className="step-badge mx-auto mb-3">{s.step}</div><h4 className="font-semibold text-sm mb-1 text-foreground">{s.title}</h4><p className="text-xs leading-relaxed" style={{ color: '#4a5568' }}>{s.desc}</p></div>
           ))}
         </div></div>

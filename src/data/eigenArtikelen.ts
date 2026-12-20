@@ -18,6 +18,51 @@ const contactZin = "Bel of WhatsApp 06 50694978 of mail naar algemeen@automobiel
 
 const eigenArtikelen: EigenArtikel[] = [
   {
+    slug: "erkend-taxateur-bpm-tegenbewijs",
+    title: "Wat is een erkend taxateur voor BPM-tegenbewijs?",
+    date: "2026-12-20",
+    dateDisplay: "20 december 2026",
+    category: "Kennisbank",
+    excerpt: "Een taxatierapport voor de BPM moet komen van een onafhankelijke, erkende taxateur. Wat dat betekent en waar het rapport aan moet voldoen.",
+    blokken: [
+      {
+        alineas: [
+          "Wie een gebruikte auto importeert en de BPM wil baseren op een taxatierapport, moet dat rapport laten opmaken door een onafhankelijke, erkende taxateur. Dat klinkt vanzelfsprekend, maar in de praktijk is het een van de punten waarop de Belastingdienst een rapport afwijst. Sinds juli 2026 controleert de Belastingdienst aangiften met een taxatierapport extra streng. Het loont dus om vooraf te weten waar je taxateur aan moet voldoen.",
+        ],
+      },
+      {
+        kop: "Wat bedoelt de Belastingdienst met onafhankelijk?",
+        alineas: [
+          "De taxateur mag geen deel uitmaken van een bedrijf dat handelt in gebruikte auto's, en mag daar ook niet direct of indirect aan verbonden zijn. Zo blijft de waardebepaling los van het belang bij een zo laag mogelijke BPM.",
+        ],
+      },
+      {
+        kop: "Wat bedoelt de Belastingdienst met erkend?",
+        alineas: [
+          "In het taxatierapport moet staan bij welke taxatiebrancheorganisatie de taxateur is aangesloten. Een erkende taxateur staat dus ingeschreven bij een organisatie die eisen stelt aan vakkennis en werkwijze. Een serieus register toetst de kennis van een taxateur voordat hij wordt toegelaten, verplicht hem om zijn kennis bij te houden en houdt toezicht op de kwaliteit van zijn rapporten. Je kunt een inschrijving zelf controleren in het openbare register van die organisatie.",
+        ],
+      },
+      {
+        kop: "Wat moet er verder in het rapport staan?",
+        alineas: [
+          "De taxateur verklaart dat hij de waarde naar waarheid heeft vastgesteld na een grondige fysieke opname van de auto. Het rapport vermeldt de datum, de begintijd en de eindtijd van die opname, en de naam en het adres van de taxateur. De opname mag niet langer dan één maand vóór de goedkeuring door de RDW hebben plaatsgevonden. Na de BPM-aangifte moet de auto nog zes werkdagen beschikbaar blijven voor een eventuele controle.",
+        ],
+      },
+      {
+        kop: "Hoe zit dat bij Automobiel Taxaties?",
+        alineas: [
+          "Erik Elderson is notarieel beëdigd en staat ingeschreven als Register Taxateur bij Federatie TMV onder nummer 33106 en bij Register-Taxateurs VRT onder nummer 22-523-M. Beide inschrijvingen zijn openbaar te controleren. Erik voert elke opname zelf uit, op locatie, en zet in elk rapport de gegevens die de Belastingdienst vraagt. Meer over onze registraties lees je op de pagina Erkenningen.",
+        ],
+      },
+      {
+        kop: "Twijfel je of een taxatierapport zinvol is?",
+        alineas: [
+          `Vraag gratis advies aan. We rekenen eerst vrijblijvend uit of een rapport voor jouw auto loont. ${contactZin}`,
+        ],
+      },
+    ],
+  },
+  {
     slug: "bpm-terugvragen-bij-export",
     title: "BPM terugvragen bij export van je auto",
     date: "2026-12-20",

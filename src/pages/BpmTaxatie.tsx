@@ -191,7 +191,7 @@ const BpmTaxatie = () => {
               { step: 1, title: "Gegevens aanleveren", desc: "Kenteken, chassisnummer, factuur en documenten" },
               { step: 2, title: "Methode beoordelen", desc: "Per voertuig de fiscaal logische aanpak bepalen" },
               { step: 3, title: "Uitvoering", desc: "Aangifte op basis van tabel, koerslijst of taxatie" },
-              { step: 4, title: "Aangifte opstellen", desc: "Compleet en controleerbaar opgebouwd" },
+              { step: 4, title: "Aangifte opstellen", desc: "Compleet en controleerbaar opgebouwd. Jij ondertekent de aangifte en dient hem zelf in bij de Belastingdienst." },
               { step: 5, title: "Oplevering", desc: "Per e-mail, klaar om te ondertekenen en versturen" },
             ].map((s) => (
               <div key={s.step} className="text-center relative z-10">

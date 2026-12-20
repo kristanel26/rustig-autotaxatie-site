@@ -40,6 +40,8 @@ const Nieuws = lazy(() => import("./pages/Nieuws"));
 const OverOns = lazy(() => import("./pages/OverOns"));
 const Privacyverklaring = lazy(() => import("./pages/Privacyverklaring"));
 const AlgemeneVoorwaarden = lazy(() => import("./pages/AlgemeneVoorwaarden"));
+const Erkenningen = lazy(() => import("./pages/Erkenningen"));
+const Klachtenregeling = lazy(() => import("./pages/Klachtenregeling"));
 const EigenArtikel = lazy(() => import("./pages/EigenArtikel"));
 const CamperInformatieformulier = lazy(() => import("./pages/CamperInformatieformulier"));
 const FoodtruckInformatieformulier = lazy(() => import("./pages/FoodtruckInformatieformulier"));
@@ -153,6 +155,8 @@ export const routes: RouteObject[] = [
   { path: "/nieuws/:slug", element: withSuspense(<EigenArtikel />) },
   { path: "/privacyverklaring", element: withSuspense(<Privacyverklaring />) },
   { path: "/algemene-voorwaarden", element: withSuspense(<AlgemeneVoorwaarden />) },
+  { path: "/erkenningen", element: withSuspense(<Erkenningen />) },
+  { path: "/klachtenregeling", element: withSuspense(<Klachtenregeling />) },
   { path: "/over-ons", element: withSuspense(<OverOns />) },
   { path: "/werkwijze", element: <Navigate to="/over-ons" replace /> },
 
