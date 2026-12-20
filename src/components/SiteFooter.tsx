@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
-import { useState } from "react";
+import NieuwsbriefForm from "@/components/NieuwsbriefForm";
 import logo from "@/assets/logo-automobiel-taxaties.png";
 
 const dienstenLinks = [
@@ -33,15 +33,14 @@ const SocialIcon = ({ type }: { type: string }) => {
   return icons[type] || null;
 };
 
+const socialLinks = [
+  { type: "facebook", href: "https://www.facebook.com/Automobieltaxaties.nl/", label: "Automobiel Taxaties op Facebook" },
+  { type: "instagram", href: "https://www.instagram.com/automobieltaxaties/", label: "Automobiel Taxaties op Instagram" },
+  { type: "linkedin", href: "https://www.linkedin.com/company/automobiel-taxaties", label: "Automobiel Taxaties op LinkedIn" },
+  { type: "youtube", href: "https://www.youtube.com/channel/UCjXRjPrJLGJ21FnFbh8BCcQ", label: "Automobiel Taxaties op YouTube" },
+] as const;
+
 const SiteFooter = () => {
-  const [email, setEmail] = useState("");
-
-  const handleNewsletter = (e: React.FormEvent) => {
-    e.preventDefault();
-    setEmail("");
-    alert("Bedankt voor jou aanmelding.");
-  };
-
   return (
     <>
       {/* Newsletter bar */}
@@ -50,22 +49,7 @@ const SiteFooter = () => {
           <p className="text-foreground font-medium mb-4">
             Blijf op de hoogte van BPM-nieuws en wijzigingen in de regelgeving.
           </p>
-          <form onSubmit={handleNewsletter} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-            <input
-              type="email"
-              placeholder="Jouw e-mailadres"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className="flex-1 px-4 py-2.5 rounded-md border border-border text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--primary))] focus:border-transparent"
-            />
-            <button
-              type="submit"
-              className="btn-cta !py-2.5 !px-6 !text-sm"
-            >
-              Aanmelden
-            </button>
-          </form>
+          <NieuwsbriefForm />
         </div>
       </section>
 
@@ -82,15 +66,16 @@ const SiteFooter = () => {
                 Erkend taxatiebureau voor BPM, verzekering en waardebepaling. Werkzaam in het grootste gedeelte van Nederland vanuit Druten.
               </p>
               <div className="flex items-center gap-3 justify-start">
-                {(["facebook", "instagram", "linkedin", "youtube"] as const).map((social) => (
+                {socialLinks.map((social) => (
                   <a
-                    key={social}
-                    href={`https://${social}.com`}
+                    key={social.type}
+                    href={social.href}
+                    aria-label={social.label}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
                   >
-                    <SocialIcon type={social} />
+                    <SocialIcon type={social.type} />
                   </a>
                 ))}
               </div>
@@ -138,7 +123,7 @@ const SiteFooter = () => {
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Clock className="w-4 h-4 shrink-0" />
-                  ma-vr 8:30 – 17:00
+                  ma t/m vr 8:30 tot 17:00
                 </li>
               </ul>
             </div>

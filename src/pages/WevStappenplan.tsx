@@ -6,6 +6,7 @@ import PageMeta from "@/components/PageMeta";
 import UspBar from "@/components/UspBar";
 import IntakeForm from "@/components/IntakeForm";
 import ContactSidebar from "@/components/ContactSidebar";
+import NieuwsbriefForm from "@/components/NieuwsbriefForm";
 import { Link } from "react-router-dom";
 import { ArrowRight, Info, Phone, CheckCircle, Mail } from "lucide-react";
 import heroImage from "@/assets/hero-verzekeringstaxatie.png";
@@ -30,7 +31,7 @@ const steps: { number: number; title: string; image: string; content: React.Reac
     image: stepAanvraag,
     title: "Je neemt contact op",
     content: (
-      <p>Maak een afspraak voor jou WEV-taxatie. Dat kan telefonisch via 06 50694978 of per e-mail via algemeen@automobieltaxaties.nl. We bespreken jouw situatie: gaat het om een overdracht van zaak naar privé, privé naar zaak, of iets anders? Op basis daarvan plannen we de taxatie.</p>
+      <p>Maak een afspraak voor jouw WEV-taxatie. Dat kan telefonisch via 06 50694978 of per e-mail via algemeen@automobieltaxaties.nl. We bespreken jouw situatie: gaat het om een overdracht van zaak naar privé, privé naar zaak, of iets anders? Op basis daarvan plannen we de taxatie.</p>
     ),
   },
   {
@@ -84,7 +85,7 @@ const steps: { number: number; title: string; image: string; content: React.Reac
     title: "Je ontvangt het digitale rapport",
     content: (
       <div>
-        <p className="mb-4">Je ontvangt het volledige, ondertekende taxatierapport digitaal binnen enkele werkdagen na de inspectie. Het rapport is direct bruikbaar voor jou administratie of aangifte bij de Belastingdienst. Stuur het door naar je accountant of gebruik het als onderbouwing bij de overdracht.</p>
+        <p className="mb-4">Je ontvangt het volledige, ondertekende taxatierapport digitaal binnen enkele werkdagen na de inspectie. Het rapport is direct bruikbaar voor jouw administratie of aangifte bij de Belastingdienst. Stuur het door naar je accountant of gebruik het als onderbouwing bij de overdracht.</p>
         <ul className="space-y-2">
           <CheckItem text="Rapport digitaal binnen enkele werkdagen" />
           <CheckItem text="Volledig ondertekend door erkend taxateur" />
@@ -245,7 +246,7 @@ const WevStappenplan = () => {
         >
           <Info className="w-6 h-6 shrink-0 mt-0.5" style={{ color: '#1d3c71' }} />
           <div className="text-sm leading-relaxed" style={{ color: '#1d3c71' }}>
-            <p className="mb-2">Het taxatierapport is geldig op de datum van inspectie. Gebruik het direct voor jou administratie of aangifte.</p>
+            <p className="mb-2">Het taxatierapport is geldig op de datum van inspectie. Gebruik het direct voor jouw administratie of aangifte.</p>
             <p className="mb-2">Werkzaamheden moeten vóór de taxatiedatum zijn uitgevoerd. Zo blijft het rapport fiscaal verdedigbaar.</p>
             <p>Houd er rekening mee dat de Belastingdienst tot 5 jaar kan navorderen. Een goed onderbouwd rapport beschermt je.</p>
           </div>
@@ -283,17 +284,7 @@ const WevStappenplan = () => {
           <p className="text-[14px] mb-5" style={{ color: '#4a5568' }}>
             Blijf op de hoogte van BPM-nieuws en wijzigingen in de regelgeving.
           </p>
-          <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onSubmit={(e) => e.preventDefault()}>
-            <input
-              type="email"
-              placeholder="Jouw e-mailadres"
-              className="flex-1 px-4 py-3 rounded-[7px] border text-sm"
-              style={{ borderColor: '#d1d5db' }}
-            />
-            <button type="submit" className="btn-cta px-6 py-3 text-sm font-semibold">
-              Aanmelden
-            </button>
-          </form>
+          <NieuwsbriefForm />
         </div>
       </section>
 

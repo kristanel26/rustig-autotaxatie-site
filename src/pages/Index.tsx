@@ -89,6 +89,12 @@ const Index = () => {
         "url": "https://www.automobieltaxaties.nl",
         "telephone": "+31650694978",
         "email": "algemeen@automobieltaxaties.nl",
+        "sameAs": [
+          "https://www.facebook.com/Automobieltaxaties.nl/",
+          "https://www.instagram.com/automobieltaxaties/",
+          "https://www.linkedin.com/company/automobiel-taxaties",
+          "https://www.youtube.com/channel/UCjXRjPrJLGJ21FnFbh8BCcQ",
+        ],
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Leigraaf 160",
@@ -777,7 +783,7 @@ const Index = () => {
             Vragen of een taxatie nodig?
           </h2>
           <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 'clamp(16px, 1.8vw, 19px)', fontWeight: 400, lineHeight: 1.70, color: 'rgba(255,255,255,0.72)' }} className="mb-10">
-            Neem contact op om jouw situatie te bespreken. We kijken graag mee welke taxatie bij jou vraag past.
+            Neem contact op om jouw situatie te bespreken. We kijken graag mee welke taxatie bij jouw vraag past.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
             <Link to="/contact">

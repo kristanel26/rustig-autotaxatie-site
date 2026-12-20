@@ -150,7 +150,7 @@ const CamperInformatieformulier = () => {
 
   return (
     <>
-      <PageMeta title="Camper Informatieformulier | Automobiel Taxaties" description="Vul het online informatieformulier in voor jou campertaxatie. Help ons jouw camper zo volledig mogelijk in beeld te brengen." />
+      <PageMeta title="Camper Informatieformulier | Automobiel Taxaties" description="Vul het online informatieformulier in voor jouw campertaxatie. Help ons jouw camper zo volledig mogelijk in beeld te brengen." />
       <SiteHeader />
 
       {/* Hero */}
