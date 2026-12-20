@@ -10,7 +10,7 @@ const ContactSidebar = () => {
       <ul className="space-y-3.5 text-sm">
         <li className="flex items-center gap-3">
           <Phone className="w-4 h-4 shrink-0 opacity-70" />
-          <a href="tel:+31854832461" className="hover:underline">085 483 2461</a>
+          <a href="tel:+31650694978" className="hover:underline">06 50694978</a>
         </li>
         <li className="flex items-center gap-3">
           <MessageCircle className="w-4 h-4 shrink-0 opacity-70" />
@@ -37,22 +37,22 @@ const ContactSidebar = () => {
         <div className="flex items-start gap-3 mb-4">
           <MapPin className="w-4 h-4 shrink-0 opacity-70 mt-0.5" />
           <div className="text-[13px]" style={{ opacity: 0.75, lineHeight: 1.5 }}>
-            <p>Van Heemstraweg 123</p>
-            <p>6651 KH Druten</p>
+            <p>Leigraaf 160</p>
+            <p>6651 GJ Druten</p>
           </div>
         </div>
         <div className="text-[12px] space-y-0.5 mb-5" style={{ opacity: 0.5 }}>
-          <p>KvK: 71468889</p>
-          <p>BTW: NL858727493B01</p>
+          <p>KvK: 95549269</p>
+          <p>BTW: NL003366178B93</p>
         </div>
-        <a href="tel:+31854832461" className="block">
+        <a href="tel:+31650694978" className="block">
           <button
             className="w-full font-semibold text-[15px] rounded-lg transition-colors"
             style={{ background: '#ff751f', color: '#fff', height: 52, border: 'none', cursor: 'pointer', boxShadow: '0 3px 12px rgba(255,117,31,0.35)' }}
             onMouseEnter={e => e.currentTarget.style.background = '#e8651a'}
             onMouseLeave={e => e.currentTarget.style.background = '#ff751f'}
           >
-            Bel direct: 085 483 2461
+            Bel direct: 06 50694978
           </button>
         </a>
         {/* Spacer to align with form buttons (matches privacy text height below form buttons) */}

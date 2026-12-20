@@ -75,7 +75,7 @@ const BookingWizard = () => {
       setSubmitted(true);
     } catch (err) {
       setErrorMsg(
-        "Versturen is helaas mislukt. Bel 085 483 2461 of stuur een WhatsApp naar 06 50694978."
+        "Versturen is helaas mislukt. Bel of WhatsApp 06 50694978."
       );
     } finally {
       setIsSubmitting(false);

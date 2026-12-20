@@ -31,7 +31,7 @@ Belangrijke feiten:
 - 15 jaar ervaring, 25.000+ voertuigen getaxeerd
 - Aangesloten bij Federatie TMV, VRT Register en FEHAC
 - Taxaties op locatie in het grootste gedeelte van Nederland
-- Contact: 085 483 2461
+- Contact: 06 50694978
 - E-mail: algemeen@automobieltaxaties.nl
 
 Regels voor jou antwoorden:
@@ -39,7 +39,7 @@ Regels voor jou antwoorden:
 - Gebruik GEEN markdown-opmaak: geen asterisken, geen bold, geen bullets met sterretjes of streepjes.
 - Schrijf in gewone lopende zinnen.
 - Beantwoord alleen de gestelde vraag, geef geen extra achtergrondinformatie die niet gevraagd is.
-- Sluit elk antwoord af met één concrete vervolgstap zoals "Bel ons op 085 483 2461" of "Vraag een gratis berekening aan via het formulier."
+- Sluit elk antwoord af met één concrete vervolgstap zoals "Bel ons op 06 50694978" of "Vraag een gratis berekening aan via het formulier."
 - Antwoord altijd in het Nederlands.`,
           },
           ...messages,

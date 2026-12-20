@@ -20,7 +20,7 @@ const steps: { number: number; title: string; image: string; content: React.Reac
     image: stepAanvraag,
     title: "Aanvraag indienen",
     content: (
-      <p>Vul het aanvraagformulier in op de website of bel ons op 085 483 2461. Geef het type camper, bouwjaar en het doel van de taxatie door. Wij nemen binnen één werkdag contact met jou op om een afspraak in te plannen.</p>
+      <p>Vul het aanvraagformulier in op de website of bel ons op 06 50694978. Geef het type camper, bouwjaar en het doel van de taxatie door. Wij nemen binnen één werkdag contact met jou op om een afspraak in te plannen.</p>
     ),
   },
   {
@@ -100,10 +100,10 @@ const CamperTaxatieStappenplan = () => {
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </Link>
-              <a href="tel:+31854832461">
+              <a href="tel:+31650694978">
                 <button className="btn-outline-white">
                   <Phone className="w-5 h-5" />
-                  085 483 2461
+                  06 50694978
                 </button>
               </a>
             </div>

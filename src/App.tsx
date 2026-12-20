@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createBrowserRouter, RouterProvider, Navigate } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
+import { LEGACY_REDIRECTS } from "@/lib/legacyRedirects";
 import ProtectedRoute from "@/components/internal/ProtectedRoute";
 import RouteFallback from "@/components/RouteFallback";
 
@@ -140,6 +141,12 @@ const router = createBrowserRouter([
   { path: "/nieuws", element: withSuspense(<Nieuws />) },
   { path: "/over-ons", element: withSuspense(<OverOns />) },
   { path: "/werkwijze", element: <Navigate to="/over-ons" replace /> },
+
+  // Doorverwijzingen van de oude WordPress-adressen
+  ...Object.entries(LEGACY_REDIRECTS).map(([path, to]) => ({
+    path,
+    element: <Navigate to={to} replace />,
+  })),
 
   // Internal routes - Login is public
   { path: "/intern/login", element: withSuspense(<Login />) },

@@ -151,10 +151,10 @@ const StappenplanBpmAangifte = () => {
                 <ArrowRight className="w-4 h-4" />
               </button>
             </Link>
-            <a href="tel:+31854832461">
+            <a href="tel:+31650694978">
               <button className="btn-outline-white">
                 <Phone className="w-5 h-5" />
-                085 483 2461
+                06 50694978
               </button>
             </a>
           </div>

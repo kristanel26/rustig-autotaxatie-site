@@ -15,7 +15,7 @@ const Contact = () => {
     <div className="min-h-screen bg-white">
       <PageMeta
         title="Contact | Automobiel Taxaties"
-        description="Neem contact op met Automobiel Taxaties. Bel 085 483 2461 of stuur een bericht. Wij reageren binnen één werkdag."
+        description="Neem contact op met Automobiel Taxaties. Bel 06 50694978 of stuur een bericht. Wij reageren binnen één werkdag."
       />
       <SiteHeader />
       <Breadcrumbs items={[{ label: "Contact" }]} />
@@ -70,13 +70,9 @@ const Contact = () => {
 
               {/* Contact details */}
               <div className="space-y-3" style={{ fontSize: 15 }}>
-                <a href="tel:+31854832461" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-                  <Phone className="w-4 h-4 shrink-0" style={{ opacity: 0.7 }} />
-                  <span className="font-bold">085 483 2461</span>
-                </a>
                 <a href="tel:+31650694978" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
                   <Phone className="w-4 h-4 shrink-0" style={{ opacity: 0.7 }} />
-                  <span>06 50694978</span>
+                  <span className="font-bold">06 50694978</span>
                 </a>
                 <a href="mailto:erik@automobieltaxaties.nl" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
                   <Mail className="w-4 h-4 shrink-0" style={{ opacity: 0.7 }} />
@@ -93,20 +89,20 @@ const Contact = () => {
               {/* Business details */}
               <p className="uppercase mb-2" style={{ fontSize: 11, letterSpacing: '0.1em', opacity: 0.6 }}>BEDRIJFSGEGEVENS</p>
               <div className="space-y-1" style={{ fontSize: 13, opacity: 0.75 }}>
-                <p>KvK: 71468889</p>
-                <p>BTW: NL858727493B01</p>
+                <p>KvK: 95549269</p>
+                <p>BTW: NL003366178B93</p>
               </div>
             </div>
 
             {/* CTA button — always at bottom */}
-            <a href="tel:+31854832461" className="block mt-8">
+            <a href="tel:+31650694978" className="block mt-8">
               <button
                 className="w-full font-bold text-[15px] rounded-lg transition-colors"
                 style={{ background: '#ff751f', color: '#fff', height: 48, border: 'none', cursor: 'pointer', boxShadow: '0 3px 12px rgba(255,117,31,0.35)' }}
                 onMouseEnter={e => e.currentTarget.style.background = '#e8651a'}
                 onMouseLeave={e => e.currentTarget.style.background = '#ff751f'}
               >
-                Bel direct: 085 483 2461
+                Bel direct: 06 50694978
               </button>
             </a>
           </div>

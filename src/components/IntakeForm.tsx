@@ -72,7 +72,7 @@ const IntakeForm = ({
       onSuccess?.();
     } catch (err) {
       setErrorMsg(
-        "Versturen is helaas mislukt. Bel ons op 085 483 2461 of stuur een WhatsApp naar 06 50694978."
+        "Versturen is helaas mislukt. Bel of WhatsApp 06 50694978."
       );
     } finally {
       setIsSubmitting(false);

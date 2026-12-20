@@ -76,10 +76,10 @@ const OverOns = () => {
                 <ArrowRight className="w-4 h-4" />
               </button>
             </Link>
-            <a href="tel:+31854832461">
+            <a href="tel:+31650694978">
               <button className="btn-outline-white">
                 <Phone className="w-5 h-5" />
-                085 483 2461
+                06 50694978
               </button>
             </a>
           </div>
@@ -178,7 +178,7 @@ const OverOns = () => {
               </p>
             </div>
 
-            <a href="tel:+31854832461">
+            <a href="tel:+31650694978">
               <button
                 className="inline-flex items-center gap-2 font-semibold text-white text-sm rounded-md transition-colors"
                 style={{ height: 46, padding: '0 24px', background: '#ff751f', boxShadow: '0 3px 12px rgba(255,117,31,0.35)' }}
@@ -186,7 +186,7 @@ const OverOns = () => {
                 onMouseLeave={(e) => (e.currentTarget.style.background = '#ff751f')}
               >
                 <Phone className="w-4 h-4" />
-                085 483 2461
+                06 50694978
               </button>
             </a>
           </div>
@@ -288,10 +288,10 @@ const OverOns = () => {
                 <ArrowRight className="w-4 h-4" />
               </button>
             </Link>
-            <a href="tel:+31854832461">
+            <a href="tel:+31650694978">
               <button className="btn-outline-white" style={{ color: '#1d3c71', borderColor: '#1d3c71' }}>
                 <Phone className="w-5 h-5" />
-                085 483 2461
+                06 50694978
               </button>
             </a>
           </div>

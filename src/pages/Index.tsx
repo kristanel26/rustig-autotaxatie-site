@@ -72,13 +72,13 @@ const Index = () => {
         "name": "Automobiel Taxaties",
         "description": "Erkend taxatiebureau voor BPM, verzekeringstaxatie en WEV-taxatie. Werkzaam in het grootste gedeelte van Nederland.",
         "url": "https://www.automobieltaxaties.nl",
-        "telephone": "+31854832461",
+        "telephone": "+31650694978",
         "email": "algemeen@automobieltaxaties.nl",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Van Heemstraweg 123",
+          "streetAddress": "Leigraaf 160",
           "addressLocality": "Druten",
-          "postalCode": "6651 KH",
+          "postalCode": "6651 GJ",
           "addressCountry": "NL"
         },
         "openingHoursSpecification": [{
@@ -154,10 +154,10 @@ const Index = () => {
               <Link to="/contact">
                 <button className="btn-cta">Taxatie aanvragen</button>
               </Link>
-              <a href="tel:+31854832461">
+              <a href="tel:+31650694978">
                 <button className="btn-outline-white">
                   <Phone className="w-5 h-5" />
-                  085 483 2461
+                  06 50694978
                 </button>
               </a>
             </div>
@@ -743,10 +743,10 @@ const Index = () => {
             <Link to="/contact">
               <button className="btn-cta">Taxatie aanvragen</button>
             </Link>
-            <a href="tel:+31854832461">
+            <a href="tel:+31650694978">
               <button className="btn-outline-white">
                 <Phone className="w-5 h-5" />
-                085 483 2461
+                06 50694978
               </button>
             </a>
           </div>

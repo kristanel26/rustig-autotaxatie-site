@@ -72,14 +72,14 @@ const SiteHeader = () => {
         <div className="max-w-7xl mx-auto px-6 lg:px-8 h-9 flex items-center justify-between">
           <span className="flex items-center gap-1.5">
             <MapPin className="w-3.5 h-3.5" />
-            Van Heemstraweg 123, Druten
+            Leigraaf 160, Druten
           </span>
           <a href="mailto:algemeen@automobieltaxaties.nl" className="hover:text-white/80 transition-colors">
             algemeen@automobieltaxaties.nl
           </a>
-          <a href="tel:+31854832461" className="hover:text-white/80 transition-colors flex items-center gap-1.5">
+          <a href="tel:+31650694978" className="hover:text-white/80 transition-colors flex items-center gap-1.5">
             <Phone className="w-3.5 h-3.5" />
-            085 483 2461
+            06 50694978
           </a>
         </div>
       </div>
@@ -239,8 +239,8 @@ const SiteHeader = () => {
               </Link>
             </div>
             <div className="pt-2 px-4 space-y-2 text-sm text-foreground/60">
-              <a href="tel:+31854832461" className="flex items-center gap-2 hover:text-[hsl(var(--primary))]">
-                <Phone className="w-4 h-4" /> 085 483 2461
+              <a href="tel:+31650694978" className="flex items-center gap-2 hover:text-[hsl(var(--primary))]">
+                <Phone className="w-4 h-4" /> 06 50694978
               </a>
               <a href="mailto:algemeen@automobieltaxaties.nl" className="flex items-center gap-2 hover:text-[hsl(var(--primary))]">
                 <Mail className="w-4 h-4" /> algemeen@automobieltaxaties.nl

@@ -1,12 +1,18 @@
-import { useLocation } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
+import { isLegacyNewsPath } from "@/lib/legacyRedirects";
 import { useEffect } from "react";
 
 const NotFound = () => {
   const location = useLocation();
 
   useEffect(() => {
+    if (isLegacyNewsPath(location.pathname)) return;
     console.error("404 Error: User attempted to access non-existent route:", location.pathname);
   }, [location.pathname]);
+
+  if (isLegacyNewsPath(location.pathname)) {
+    return <Navigate to="/nieuws" replace />;
+  }
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-muted">

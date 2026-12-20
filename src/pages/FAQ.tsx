@@ -144,7 +144,7 @@ const faqItems = [
       { q: "Komt er bij een naheffing altijd een boete?", a: "Niet automatisch. Een boete volgt alleen bij opzet of grove schuld." },
       { q: "Waarom staat er op het kenteken een ander BPM-bedrag dan ik betaald heb?", a: "Alleen bij nieuwe voertuigen staat het werkelijk betaalde bedrag in het kentekenregister. Bij gebruikte voertuigen wordt een herrekend bedrag op basis van de leeftijdskorting opgenomen." },
       { q: "Wat doe ik als de contrataxatie hoger uitvalt?", a: "Neem direct contact op. We kijken samen naar de onderbouwing en bepalen of bezwaar zinvol is. Waar nodig schakelen wij onze juridisch adviseur mr. Sascha Bothof in." },
-      { q: "Heb je nog een vraag die hier niet tussen staat?", a: "Bel ons op 085 483 2461 of stuur een bericht via het contactformulier op automobieltaxaties.nl." },
+      { q: "Heb je nog een vraag die hier niet tussen staat?", a: "Bel ons op 06 50694978 of stuur een bericht via het contactformulier op automobieltaxaties.nl." },
     ],
   },
 ];
@@ -241,13 +241,13 @@ const FAQ = () => {
                 <p className="text-white font-semibold text-sm mb-3" style={{ fontFamily: "'Inter', sans-serif" }}>
                   Staat je vraag er niet bij?
                 </p>
-                <a href="tel:+31854832461" className="block">
+                <a href="tel:+31650694978" className="block">
                   <button
                     className="w-full inline-flex items-center justify-center gap-2 font-semibold text-sm rounded-md transition-colors"
                     style={{ height: 40, background: '#ff751f', color: '#ffffff', border: 'none', cursor: 'pointer' }}
                   >
                     <Phone className="w-4 h-4" />
-                    Bel 085 483 2461
+                    Bel 06 50694978
                   </button>
                 </a>
               </div>
@@ -358,10 +358,10 @@ const FAQ = () => {
                 Contact opnemen
               </Button>
             </Link>
-            <a href="tel:+31854832461">
+            <a href="tel:+31650694978">
               <button className="btn-outline-white">
                 <Phone className="w-4 h-4" />
-                085 483 2461
+                06 50694978
               </button>
             </a>
           </div>

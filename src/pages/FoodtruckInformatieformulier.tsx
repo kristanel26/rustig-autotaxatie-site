@@ -114,7 +114,7 @@ const FoodtruckInformatieformulier = () => {
       setSubmitted(true);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
-      setErrorMsg("Versturen is helaas mislukt. Bel 085 483 2461 of stuur een WhatsApp naar 06 50694978.");
+      setErrorMsg("Versturen is helaas mislukt. Bel of WhatsApp 06 50694978.");
     } finally {
       setIsSubmitting(false);
     }

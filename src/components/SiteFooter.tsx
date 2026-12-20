@@ -116,12 +116,12 @@ const SiteFooter = () => {
               <ul className="space-y-3 text-sm text-white/70">
                 <li className="flex items-start gap-2.5">
                   <MapPin className="w-4 h-4 mt-0.5 shrink-0" />
-                  <span>Van Heemstraweg 123<br />6651 KH Druten</span>
+                  <span>Leigraaf 160<br />6651 GJ Druten</span>
                 </li>
                 <li>
-                  <a href="tel:+31854832461" className="flex items-center gap-2.5 hover:text-white transition-colors">
+                  <a href="tel:+31650694978" className="flex items-center gap-2.5 hover:text-white transition-colors">
                     <Phone className="w-4 h-4 shrink-0" />
-                    085 483 2461
+                    06 50694978
                   </a>
                 </li>
                 <li>
@@ -168,7 +168,7 @@ const SiteFooter = () => {
       {/* Copyright */}
       <div className="bg-[hsl(216,58%,18%)] py-4 px-6">
         <p className="text-center text-white/50 text-xs">
-          &copy; {new Date().getFullYear()} Automobiel Taxaties &mdash; KvK 71468889 &mdash; BTW NL858727493B01
+          &copy; {new Date().getFullYear()} Automobiel Taxaties &mdash; KvK 95549269 &mdash; BTW NL003366178B93
         </p>
       </div>
     </>
