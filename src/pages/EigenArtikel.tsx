@@ -1,6 +1,7 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Phone } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
+import JsonLd from "@/components/JsonLd";
 import TekstPagina from "@/components/TekstPagina";
 import { Button } from "@/components/ui/button";
 import { vindEigenArtikel } from "@/data/eigenArtikelen";
@@ -16,6 +17,24 @@ const EigenArtikel = () => {
   return (
     <>
       <PageMeta title={`${artikel.title} | Automobiel Taxaties`} description={artikel.excerpt} />
+      {artikel.slug === "wat-is-bpm" && (
+        <JsonLd data={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          url: "https://www.automobieltaxaties.nl/nieuws/wat-is-bpm",
+          name: artikel.title,
+          description: artikel.excerpt,
+          inLanguage: "nl-NL",
+          breadcrumb: {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://www.automobieltaxaties.nl/" },
+              { "@type": "ListItem", position: 2, name: "Nieuws", item: "https://www.automobieltaxaties.nl/nieuws" },
+              { "@type": "ListItem", position: 3, name: artikel.title, item: "https://www.automobieltaxaties.nl/nieuws/wat-is-bpm" },
+            ],
+          },
+        }} />
+      )}
       <TekstPagina
         breadcrumbs={[{ label: "Nieuws", href: "/nieuws" }, { label: artikel.title }]}
         titel={artikel.title}

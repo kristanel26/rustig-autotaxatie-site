@@ -1,6 +1,9 @@
 export interface EigenArtikelBlok {
   kop?: string;
   alineas: string[];
+  opsomming?: string[];
+  naOpsomming?: string[];
+  links?: { tekst: string; pad: string }[];
 }
 
 export interface EigenArtikel {
@@ -17,6 +20,52 @@ export interface EigenArtikel {
 const contactZin = "Bel of WhatsApp 06 50694978 of mail naar algemeen@automobieltaxaties.nl.";
 
 const eigenArtikelen: EigenArtikel[] = [
+  {
+    slug: "wat-is-bpm",
+    title: "Wat is BPM en waar staat het voor?",
+    date: "2026-12-20",
+    dateDisplay: "20 december 2026",
+    category: "Kennisbank",
+    excerpt: "BPM staat voor Belasting van personenauto's en motorrijwielen. Lees wanneer je BPM betaalt, hoe het bedrag wordt berekend en hoe het werkt bij import.",
+    blokken: [
+      {
+        alineas: ["BPM staat voor Belasting van personenauto's en motorrijwielen. Het is een eenmalige belasting die je betaalt als een auto, bestelauto of motor voor het eerst een Nederlands kenteken krijgt. Koop je een nieuwe auto bij een Nederlandse dealer, dan zit de BPM al in de prijs."],
+      },
+      {
+        kop: "Waar hangt de hoogte van de BPM van af?",
+        alineas: [
+          "Voor personenauto's is de BPM vooral gebaseerd op de CO2-uitstoot in gram per kilometer. Hoe hoger de uitstoot, hoe hoger de belasting. Voor dieselauto's komt daar een dieseltoeslag bij, en sinds 2025 betalen ook elektrische auto's BPM.",
+          "Het bedrag dat je voor een nieuwe auto zou betalen heet de bruto BPM. De tarieven veranderen elk jaar, dus reken altijd met de tabel van het jaar waarin de auto op kenteken komt.",
+        ],
+      },
+      {
+        kop: "BPM bij een gebruikte importauto",
+        alineas: [
+          "Importeer je een gebruikte auto uit het buitenland? Dan betaal je niet de volledige bruto BPM. De auto is al in waarde gedaald, en die waardedaling mag je aftrekken. Dit heet de afschrijving, en wat overblijft noemen we de rest-BPM.",
+          "De afschrijving kun je op drie manieren bepalen:",
+        ],
+        opsomming: [
+          "Forfaitaire tabel: een vast percentage op basis van de leeftijd van de auto. Eenvoudig, maar vaak niet het voordeligst.",
+          "Koerslijst: de handelsinkoopwaarde uit een erkende koerslijst, zoals Autotelex of XRAY, afgezet tegen de nieuwprijs.",
+          "Taxatierapport: een rapport van een erkend taxateur die de auto fysiek heeft geïnspecteerd. Bijvoorbeeld als de auto schade of afwijkingen heeft die een koerslijst niet meeneemt.",
+        ],
+        naOpsomming: ["Je mag kiezen welke methode het voordeligst is, maar je keuze is definitief. Sinds juli 2026 controleert de Belastingdienst aangiften met een taxatierapport strenger. Je kunt gevraagd worden de auto te laten zien, dus het rapport moet kloppen met de werkelijke staat."],
+      },
+      {
+        kop: "Wat doet Automobiel Taxaties?",
+        alineas: [
+          "Wij rekenen voor jouw auto uit welke methode de laagste BPM oplevert. Is dat een koerslijst of een taxatierapport, dan regelen we dat en bereiden we je aangifte voor. Jij ondertekent de aangifte en dient hem zelf in bij de Belastingdienst.",
+          "Bekijk wat dat in de praktijk scheelt op de pagina Praktijkvoorbeelden of lees meer over de BPM-taxatie.",
+        ],
+        links: [{ tekst: "Praktijkvoorbeelden", pad: "/praktijkvoorbeelden" }, { tekst: "BPM-taxatie", pad: "/bpm-taxatie" }],
+      },
+      {
+        kop: "Wil je weten wat jouw auto aan BPM kost?",
+        alineas: ["Vraag advies aan via de contactpagina of bel of app 06 50694978."],
+        links: [{ tekst: "contactpagina", pad: "/contact" }],
+      },
+    ],
+  },
   {
     slug: "erkend-taxateur-bpm-tegenbewijs",
     title: "Wat is een erkend taxateur voor BPM-tegenbewijs?",

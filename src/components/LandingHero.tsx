@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowDown, Phone } from "lucide-react";
+import { Link } from "react-router-dom";
 
 interface LandingHeroProps {
   title: string;
@@ -8,6 +9,7 @@ interface LandingHeroProps {
   description: string | ReactNode;
   ctaText: string;
   onCtaClick: () => void;
+  ctaHref?: string;
   heroAlt?: string;
   children?: ReactNode;
   heroImage?: string;
@@ -22,6 +24,7 @@ const LandingHero = ({
   description,
   ctaText,
   onCtaClick,
+  ctaHref,
   heroImage,
   heroAlt,
   heroImagePosition,
@@ -82,10 +85,16 @@ const LandingHero = ({
             {description}
           </div>
           <div className="flex flex-col sm:flex-row gap-4 animate-slide-up" style={{ animationDelay: "200ms", marginBottom: 40 }}>
-            <Button variant="hero" size="xl" onClick={onCtaClick}>
-              {ctaText}
-              <ArrowDown className="w-5 h-5 ml-2" />
-            </Button>
+            {ctaHref ? (
+              <Button variant="hero" size="xl" asChild>
+                <Link to={ctaHref}>{ctaText}</Link>
+              </Button>
+            ) : (
+              <Button variant="hero" size="xl" onClick={onCtaClick}>
+                {ctaText}
+                <ArrowDown className="w-5 h-5 ml-2" />
+              </Button>
+            )}
             {showPhoneButton && (
               <a href="tel:+31650694978">
                 <button className="btn-outline-white">

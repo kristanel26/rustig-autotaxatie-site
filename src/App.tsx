@@ -41,6 +41,11 @@ const OverOns = lazy(() => import("./pages/OverOns"));
 const Privacyverklaring = lazy(() => import("./pages/Privacyverklaring"));
 const AlgemeneVoorwaarden = lazy(() => import("./pages/AlgemeneVoorwaarden"));
 const Erkenningen = lazy(() => import("./pages/Erkenningen"));
+const AutoTaxerenVerzekering = lazy(() => import("./pages/AutoTaxerenVerzekering"));
+const OldtimerTaxatieVerzekering = lazy(() => import("./pages/OldtimerTaxatieVerzekering"));
+const FiscaleWaardeYoungtimer = lazy(() => import("./pages/FiscaleWaardeYoungtimer"));
+const OldtimerTaxatieAanHuis = lazy(() => import("./pages/OldtimerTaxatieAanHuis"));
+const WaardeverminderingNaSchade = lazy(() => import("./pages/WaardeverminderingNaSchade"));
 const Praktijkvoorbeelden = lazy(() => import("./pages/Praktijkvoorbeelden"));
 const Klachtenregeling = lazy(() => import("./pages/Klachtenregeling"));
 const EigenArtikel = lazy(() => import("./pages/EigenArtikel"));
@@ -158,6 +163,11 @@ export const routes: RouteObject[] = [
   { path: "/algemene-voorwaarden", element: withSuspense(<AlgemeneVoorwaarden />) },
   { path: "/erkenningen", element: withSuspense(<Erkenningen />) },
   { path: "/praktijkvoorbeelden", element: withSuspense(<Praktijkvoorbeelden />) },
+  { path: "/auto-taxeren-voor-verzekering", element: withSuspense(<AutoTaxerenVerzekering />) },
+  { path: "/oldtimer-taxatie-verzekering", element: withSuspense(<OldtimerTaxatieVerzekering />) },
+  { path: "/fiscale-waarde-youngtimer", element: withSuspense(<FiscaleWaardeYoungtimer />) },
+  { path: "/oldtimer-taxatie-aan-huis", element: withSuspense(<OldtimerTaxatieAanHuis />) },
+  { path: "/waardevermindering-auto-na-schade", element: withSuspense(<WaardeverminderingNaSchade />) },
   { path: "/klachtenregeling", element: withSuspense(<Klachtenregeling />) },
   { path: "/over-ons", element: withSuspense(<OverOns />) },
   { path: "/werkwijze", element: <Navigate to="/over-ons" replace /> },

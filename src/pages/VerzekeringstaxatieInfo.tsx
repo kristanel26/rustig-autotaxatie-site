@@ -228,6 +228,10 @@ const VerzekeringstaxatieInfo = () => {
         </div>
       </section>
 
+      <div className="container-wide px-6 md:px-8 pb-8 flex flex-wrap gap-6">
+        <Link to="/auto-taxeren-voor-verzekering" className="text-primary font-semibold underline underline-offset-4">Auto laten taxeren voor verzekering</Link>
+      </div>
+
       {/* CTA BLOK */}
       <section className="py-14 md:py-20 px-6 md:px-8" style={{ background: '#1d3c71' }}>
         <div className="container-wide text-center">

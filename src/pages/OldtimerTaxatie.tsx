@@ -188,6 +188,11 @@ const OldtimerTaxatie = () => {
 
       <PraktijkvoorbeeldBlok type="klassieker" voorbeeld={klassiekerCases[0]} />
 
+      <div className="container-wide px-6 md:px-8 pb-8 flex flex-wrap gap-6">
+        <Link to="/oldtimer-taxatie-verzekering" className="text-primary font-semibold underline underline-offset-4">Oldtimer verzekeren? Lees meer</Link>
+        <Link to="/oldtimer-taxatie-aan-huis" className="text-primary font-semibold underline underline-offset-4">Taxatie aan huis</Link>
+      </div>
+
       {/* Mid-page CTA */}
       <section className="py-12 md:py-14 px-6 md:px-8" style={{ background: 'linear-gradient(135deg, #1d3c71 0%, #2a4f8a 100%)' }}>
         <div className="container-wide text-center">

@@ -158,6 +158,10 @@ const Schadevaststelling = () => {
         </div>
       </section>
 
+      <div className="container-wide px-6 md:px-8 pb-8 flex flex-wrap gap-6">
+        <Link to="/waardevermindering-auto-na-schade" className="text-primary font-semibold underline underline-offset-4">Waardevermindering na schade laten vaststellen</Link>
+      </div>
+
       {/* Mid-page CTA */}
       <section className="py-12 md:py-14 px-6 md:px-8" style={{ background: 'linear-gradient(135deg, #1d3c71 0%, #2a4f8a 100%)' }}>
         <div className="container-wide text-center">

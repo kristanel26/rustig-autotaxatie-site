@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 import Breadcrumbs, { type BreadcrumbItem } from "@/components/Breadcrumbs";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -7,7 +8,18 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 export interface TekstBlok {
   kop?: string;
   alineas: string[];
+  opsomming?: string[];
+  naOpsomming?: string[];
+  links?: { tekst: string; pad: string }[];
 }
+
+const alineaMetLinks = (tekst: string, links: TekstBlok["links"]): ReactNode => {
+  if (!links?.length) return tekst;
+  const match = links.map((link) => ({ ...link, index: tekst.indexOf(link.tekst) }))
+    .filter((link) => link.index >= 0).sort((a, b) => a.index - b.index)[0];
+  if (!match) return tekst;
+  return <>{tekst.slice(0, match.index)}<Link to={match.pad} className="font-semibold text-primary underline underline-offset-4">{match.tekst}</Link>{alineaMetLinks(tekst.slice(match.index + match.tekst.length), links)}</>;
+};
 
 interface TekstPaginaProps {
   breadcrumbs: BreadcrumbItem[];
@@ -62,8 +74,16 @@ const TekstPagina = ({ breadcrumbs, titel, bovenTitel, onderTitel, notitie, blok
             )}
             {blok.alineas.map((alinea, j) => (
               <p key={j} className={j === 0 ? "" : "mt-4"} style={{ fontFamily: "'Inter', sans-serif", fontSize: 16, lineHeight: 1.75, color: '#4a5568' }}>
-                {alinea}
+                {alineaMetLinks(alinea, blok.links)}
               </p>
+            ))}
+            {blok.opsomming && (
+              <ol className="mt-4 list-decimal pl-6 space-y-3 text-[16px] leading-[1.75] text-muted-foreground">
+                {blok.opsomming.map((tekst) => <li key={tekst}>{tekst}</li>)}
+              </ol>
+            )}
+            {blok.naOpsomming?.map((alinea, j) => (
+              <p key={j} className="mt-4 text-[16px] leading-[1.75] text-muted-foreground">{alineaMetLinks(alinea, blok.links)}</p>
             ))}
           </section>
         ))}
