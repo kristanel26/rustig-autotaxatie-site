@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797772980360,
+      "tag": "0000_tighten_access_rules_staff_and_report_owner",
+      "breakpoints": true
+    }
+  ]
+}
