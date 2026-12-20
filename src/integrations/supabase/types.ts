@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.1"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -34,6 +34,7 @@ export type Database = {
           telefoon: string | null
           voertuig_type: string | null
         }
+        ComputedFields: never
         Insert: {
           adres?: string | null
           bericht?: string | null
@@ -88,6 +89,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           content?: string | null
@@ -138,6 +140,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           company_name?: string | null
@@ -190,6 +193,7 @@ export type Database = {
           name: string
           usage_count: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -221,6 +225,7 @@ export type Database = {
           section: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           accepted?: boolean
           confidence: number
@@ -272,6 +277,7 @@ export type Database = {
           report_id: string
           uploaded_at: string
         }
+        ComputedFields: never
         Insert: {
           attachment_type: string
           created_at?: string
@@ -323,6 +329,7 @@ export type Database = {
           street: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           created_at?: string
@@ -380,6 +387,7 @@ export type Database = {
           url: string | null
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           asking_price?: number | null
           created_at?: string
@@ -428,6 +436,7 @@ export type Database = {
           section_key: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           condition_rating?: string | null
           created_at?: string
@@ -467,6 +476,7 @@ export type Database = {
           sent_to_email: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email_provider_message_id?: string | null
@@ -506,6 +516,7 @@ export type Database = {
           report_id: string
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           downloaded_at?: string
@@ -543,6 +554,7 @@ export type Database = {
           start_time: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           end_time?: string | null
@@ -586,6 +598,7 @@ export type Database = {
           vat_margin_type: string
           wev_calculated_avg: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           final_value: number
@@ -596,7 +609,7 @@ export type Database = {
           trade_in_value: number
           updated_at?: string
           vat_margin_type: string
-          wev_calculated_avg?: number | null
+          wev_calculated_avg?: never
         }
         Update: {
           created_at?: string
@@ -608,7 +621,7 @@ export type Database = {
           trade_in_value?: number
           updated_at?: string
           vat_margin_type?: string
-          wev_calculated_avg?: number | null
+          wev_calculated_avg?: never
         }
         Relationships: [
           {
@@ -632,6 +645,7 @@ export type Database = {
           sort_order: number | null
           uploaded_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           file_name: string
@@ -673,6 +687,7 @@ export type Database = {
           revoked_at: string | null
           token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string | null
@@ -711,6 +726,7 @@ export type Database = {
           report_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           corrections_motivation: string
           created_at?: string
@@ -766,6 +782,7 @@ export type Database = {
           updated_at: string
           vin: string | null
         }
+        ComputedFields: never
         Insert: {
           body_type?: string | null
           build_year?: number | null
@@ -1040,6 +1057,7 @@ export type Database = {
           wev_status: string | null
           wev_verkoopwaarde_autotelex: number | null
         }
+        ComputedFields: never
         Insert: {
           appraised_value?: number | null
           appraised_value_text?: string | null
@@ -1496,6 +1514,7 @@ export type Database = {
           name: string
           usage_count: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1519,6 +1538,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1543,6 +1563,7 @@ export type Database = {
           sort_order: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           hex_value?: string | null
@@ -1575,6 +1596,7 @@ export type Database = {
           report_id: string
           uploaded_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           document_tags?: string[]
@@ -1613,7 +1635,7 @@ export type Database = {
     }
     Functions: {
       get_user_emails: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           email: string
           user_id: string
