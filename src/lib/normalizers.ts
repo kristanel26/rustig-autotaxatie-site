@@ -2,7 +2,7 @@
 
 /**
  * Convert a number to Dutch words
- * Examples: 25000 -> "vijfentwintigduizend euro", 1250 -> "duizend tweehonderdvijftig euro"
+ * Examples: 24000 -> "vierentwintigduizend euro", 1250 -> "duizend tweehonderdvijftig euro"
  */
 export const numberToDutchWords = (value: number): string => {
   if (value === 0) return 'nul euro';

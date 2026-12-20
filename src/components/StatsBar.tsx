@@ -1,7 +1,7 @@
 import { Star } from "lucide-react";
 
 const stats = [
-  { value: "4,9", label: "GOOGLE REVIEWS", labelMobile: "GOOGLE REVIEWS", stars: true },
+  { value: "4,5", label: "GOOGLE REVIEWS", labelMobile: "GOOGLE REVIEWS", stars: true },
   { value: "25.000+", label: "VOERTUIGEN GETAXEERD", labelMobile: "VOERTUIGEN GETAXEERD" },
   { value: "15 jaar", label: "ERVARING", labelMobile: "ERVARING" },
   { value: "Landelijk", label: "WERKZAAM IN GROOT DEEL VAN NL", labelMobile: "WERKZAAM IN NL" },

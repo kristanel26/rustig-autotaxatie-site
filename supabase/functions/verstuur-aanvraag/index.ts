@@ -4,10 +4,9 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
-const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
 
 const TO_EMAIL = 'algemeen@automobieltaxaties.nl';
-const FROM_EMAIL = 'Automobiel Taxaties <aanvraag@taxaris.nl>';
+const FROM_EMAIL = 'Automobiel Taxaties <aanvraag@automobieltaxaties.nl>';
 const UPLOADS_BUCKET = 'aanvraag-uploads';
 const SIGNED_URL_TTL = 60 * 60 * 24 * 30; // 30 days
 
@@ -226,7 +225,9 @@ Deno.serve(async (req) => {
     };
 
     try {
-      if (RESEND_API_KEY) {
+      if (!RESEND_API_KEY) {
+        emailError = 'Geen Resend configuratie gevonden';
+      } else {
         const res = await fetch('https://api.resend.com/emails', {
           method: 'POST',
           headers: {
@@ -240,22 +241,6 @@ Deno.serve(async (req) => {
         } else {
           emailOk = true;
         }
-      } else if (LOVABLE_API_KEY) {
-        const res = await fetch('https://connector-gateway.lovable.dev/resend/emails', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${LOVABLE_API_KEY}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(payload),
-        });
-        if (!res.ok) {
-          emailError = `Gateway ${res.status}: ${await res.text()}`;
-        } else {
-          emailOk = true;
-        }
-      } else {
-        emailError = 'Geen Resend configuratie gevonden';
       }
     } catch (e) {
       emailError = (e as Error).message;

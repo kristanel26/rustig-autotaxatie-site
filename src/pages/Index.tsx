@@ -28,12 +28,6 @@ const diensten = [
 ];
 
 
-const reviews = [
-  { name: "Marco V.", text: "Uitstekende service. Rapport was snel klaar en zeer professioneel opgesteld. De BPM-besparing was aanzienlijk." },
-  { name: "Sandra K.", text: "Erik nam de tijd om alles goed uit te leggen. Het taxatierapport was helder en compleet. Echt een aanrader." },
-  { name: "Peter de G.", text: "Betrouwbaar en deskundig. De taxatie van mijn oldtimer was tot in detail correct. Zeer tevreden." },
-];
-
 const fuelOptions = [
   { value: "benzine", label: "Benzine" },
   { value: "diesel", label: "Diesel" },
@@ -135,12 +129,7 @@ const Index = () => {
           "WEV",
           "import van auto's",
         ],
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": "25000"
-        },
-        "foundingDate": "2013",
+        "foundingDate": "2012",
         "priceRange": "$$"
       }} />
       <SiteHeader />
@@ -675,36 +664,22 @@ const Index = () => {
           >
             Wat onze klanten zeggen
           </h2>
-          <div className="grid md:grid-cols-3 gap-6 mb-10">
-            {reviews.map((review, i) => {
-              const initials = review.name.split(' ').map(n => n[0]).filter(c => c && c === c.toUpperCase()).join('');
-              return (
-                <div key={i} className="card-elevated bg-white p-7">
-                  <div className="flex gap-0.5 mb-3" style={{ fontSize: 18, color: '#ff751f' }}>
-                    ★★★★★
-                  </div>
-                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: '#4a5568', fontStyle: 'italic', lineHeight: 1.70 }} className="mb-4">
-                    "{review.text}"
-                  </p>
-                  <div className="flex items-center gap-3">
-                    <div
-                      className="flex-shrink-0 flex items-center justify-center rounded-full"
-                      style={{ width: 44, height: 44, background: '#1d3c71', color: '#ffffff', fontFamily: "'Inter', sans-serif", fontSize: 15, fontWeight: 700 }}
-                    >
-                      {initials}
-                    </div>
-                    <div>
-                      <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, fontWeight: 600, color: '#1a1a1a', display: 'block' }}>{review.name}</span>
-                      <span style={{ fontSize: 11, color: '#698db3', fontWeight: 400 }}>Geverifieerde klant</span>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          <div className="text-center flex items-center justify-center gap-2">
-            <span style={{ fontSize: 20, color: '#ff751f' }}>★★★★★</span>
-            <span className="heading-display" style={{ fontSize: 22, fontWeight: 600, color: '#1a1a1a' }}>4,9 / 5 sterren op Google Reviews</span>
+          <div className="text-center">
+            <div className="flex justify-center gap-1 mb-4">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="w-6 h-6" style={{ color: '#ff751f', fill: '#ff751f' }} />
+              ))}
+            </div>
+            <p className="heading-display" style={{ fontSize: 22, fontWeight: 600, color: '#1a1a1a' }}>4,5 / 5 sterren op Google Reviews</p>
+            <p className="mt-2" style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: '#888888' }}>op basis van 39 reviews</p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Automobiel+Taxaties+Druten"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block mt-8"
+            >
+              <button className="btn-cta">Bekijk alle reviews op Google</button>
+            </a>
           </div>
         </div>
       </section>
