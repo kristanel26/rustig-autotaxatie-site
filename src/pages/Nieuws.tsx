@@ -6,9 +6,11 @@ import PageMeta from "@/components/PageMeta";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { ArrowRight } from "lucide-react";
 import { useState, useMemo, type CSSProperties, type ReactNode } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import heroNieuws from "@/assets/hero-nieuws-new.png";
-import nieuwsArtikelen from "@/data/nieuwsArtikelen";
+import nieuwsArtikelen, { type NieuwsArtikel } from "@/data/nieuwsArtikelen";
+import { supabase } from "@/integrations/supabase/client";
 
 const categoryImages: Record<string, string> = {
   "Jurisprudentie": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&q=80",
@@ -20,6 +22,15 @@ const categoryImages: Record<string, string> = {
 const categories = ["Alle berichten", "BPM & Import", "Jurisprudentie", "Wetgeving", "Tips & Uitleg"];
 
 const PAGE_SIZE = 9;
+
+type NieuwsItem = Omit<NieuwsArtikel, "id"> & { id: number | string };
+
+const datumFormatter = new Intl.DateTimeFormat("nl-NL", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 // Eigen artikelen (url begint met "/") openen in hetzelfde tabblad, externe bronnen in een nieuw tabblad.
 const ArtikelLink = ({ url, className, style, children }: { url: string; className: string; style: CSSProperties; children: ReactNode }) =>
@@ -33,11 +44,59 @@ const Nieuws = () => {
   const [activeCategory, setActiveCategory] = useState("Alle berichten");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
+  const { data: uitspraken = [] } = useQuery<NieuwsItem[]>({
+    queryKey: ["nieuws", "gepubliceerde-jurisprudentie"],
+    retry: false,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("articles")
+        .select("id, title, published_at, category, excerpt, source_url")
+        .eq("status", "published")
+        .eq("category", "Jurisprudentie")
+        .not("source_url", "is", null)
+        .neq("source_url", "")
+        .order("published_at", { ascending: false })
+        .order("id", { ascending: false });
+
+      if (error) throw error;
+
+      return (data ?? []).flatMap((article) => {
+        const url = article.source_url?.trim();
+        const date = article.published_at?.slice(0, 10);
+        if (!url || !date) return [];
+
+        const parsedDate = new Date(`${date}T00:00:00Z`);
+        if (Number.isNaN(parsedDate.getTime())) return [];
+
+        return [{
+          id: `db-${article.id}`,
+          title: article.title,
+          date,
+          dateDisplay: datumFormatter.format(parsedDate),
+          category: article.category,
+          excerpt: article.excerpt ?? "",
+          url,
+        }];
+      });
+    },
+  });
+
+  const alleArtikelen = useMemo(() => {
+    const gezieneUrls = new Set<string>();
+    return [...nieuwsArtikelen, ...uitspraken]
+      .filter((article) => {
+        if (gezieneUrls.has(article.url)) return false;
+        gezieneUrls.add(article.url);
+        return true;
+      })
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  }, [uitspraken]);
+
   const filtered = useMemo(() =>
     activeCategory === "Alle berichten"
-      ? nieuwsArtikelen
-      : nieuwsArtikelen.filter((a) => a.category === activeCategory),
-    [activeCategory]
+      ? alleArtikelen
+      : alleArtikelen.filter((a) => a.category === activeCategory),
+    [activeCategory, alleArtikelen]
   );
 
   // Reset visible count when category changes
@@ -46,8 +105,10 @@ const Nieuws = () => {
     setVisibleCount(PAGE_SIZE);
   };
 
-  const featured = filtered[0];
-  const rest = filtered.slice(1);
+  const featured = filtered.find((article) =>
+    !article.url.startsWith("/") && Boolean(categoryImages[article.category])
+  ) ?? filtered[0];
+  const rest = featured ? filtered.filter((article) => article !== featured) : [];
   const visibleRest = rest.slice(0, visibleCount - 1); // -1 because featured counts as 1
   const totalShown = Math.min(visibleCount, filtered.length);
   const allLoaded = totalShown >= filtered.length;

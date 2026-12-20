@@ -85,6 +85,7 @@ export type Database = {
           id: string
           published_at: string | null
           slug: string
+          source_url: string | null
           status: string
           title: string
           updated_at: string
@@ -99,6 +100,7 @@ export type Database = {
           id?: string
           published_at?: string | null
           slug: string
+          source_url?: string | null
           status?: string
           title: string
           updated_at?: string
@@ -112,6 +114,7 @@ export type Database = {
           id?: string
           published_at?: string | null
           slug?: string
+          source_url?: string | null
           status?: string
           title?: string
           updated_at?: string
