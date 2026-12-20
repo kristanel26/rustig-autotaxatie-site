@@ -38,6 +38,9 @@ const MotorTaxatieStappenplan = lazy(() => import("./pages/MotorTaxatieStappenpl
 const FoodtruckTaxatieStappenplan = lazy(() => import("./pages/FoodtruckTaxatieStappenplan"));
 const Nieuws = lazy(() => import("./pages/Nieuws"));
 const OverOns = lazy(() => import("./pages/OverOns"));
+const Privacyverklaring = lazy(() => import("./pages/Privacyverklaring"));
+const AlgemeneVoorwaarden = lazy(() => import("./pages/AlgemeneVoorwaarden"));
+const EigenArtikel = lazy(() => import("./pages/EigenArtikel"));
 const CamperInformatieformulier = lazy(() => import("./pages/CamperInformatieformulier"));
 const FoodtruckInformatieformulier = lazy(() => import("./pages/FoodtruckInformatieformulier"));
 
@@ -139,6 +142,9 @@ const router = createBrowserRouter([
   { path: "/foodtruck-taxatie-stappenplan", element: withSuspense(<FoodtruckTaxatieStappenplan />) },
   { path: "/foodtruck-informatieformulier", element: withSuspense(<FoodtruckInformatieformulier />) },
   { path: "/nieuws", element: withSuspense(<Nieuws />) },
+  { path: "/nieuws/:slug", element: withSuspense(<EigenArtikel />) },
+  { path: "/privacyverklaring", element: withSuspense(<Privacyverklaring />) },
+  { path: "/algemene-voorwaarden", element: withSuspense(<AlgemeneVoorwaarden />) },
   { path: "/over-ons", element: withSuspense(<OverOns />) },
   { path: "/werkwijze", element: <Navigate to="/over-ons" replace /> },
 

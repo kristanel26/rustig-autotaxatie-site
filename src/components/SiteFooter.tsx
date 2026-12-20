@@ -167,9 +167,15 @@ const SiteFooter = () => {
 
       {/* Copyright */}
       <div className="bg-[hsl(216,58%,18%)] py-4 px-6">
-        <p className="text-center text-white/50 text-xs">
-          &copy; {new Date().getFullYear()} Automobiel Taxaties &mdash; KvK 95549269 &mdash; BTW NL003366178B93
-        </p>
+        <div className="max-w-[1100px] mx-auto flex flex-col items-center gap-2 text-white/50 text-xs">
+          <p className="text-center">
+            &copy; {new Date().getFullYear()} Automobiel Taxaties · KvK 95549269 · BTW NL003366178B93
+          </p>
+          <div className="flex items-center gap-5">
+            <Link to="/privacyverklaring" className="hover:text-white transition-colors">Privacyverklaring</Link>
+            <Link to="/algemene-voorwaarden" className="hover:text-white transition-colors">Algemene voorwaarden</Link>
+          </div>
+        </div>
       </div>
     </>
   );

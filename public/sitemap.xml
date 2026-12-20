@@ -26,4 +26,10 @@
   <url><loc>https://www.automobieltaxaties.nl/nieuws</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.automobieltaxaties.nl/contact</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.automobieltaxaties.nl/camper-informatieformulier</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.automobieltaxaties.nl/nieuws/bpm-terugvragen-bij-export</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.automobieltaxaties.nl/nieuws/wegenbelasting-camper</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.automobieltaxaties.nl/nieuws/verhuizen-met-je-auto-uit-een-eu-land</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.automobieltaxaties.nl/nieuws/toelichting-kaderbesluit-bpm-2023</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://www.automobieltaxaties.nl/privacyverklaring</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://www.automobieltaxaties.nl/algemene-voorwaarden</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

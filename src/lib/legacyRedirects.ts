@@ -30,6 +30,11 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   "/wij-komen-zo-snel-mogelijk-terug-op-je-vraag": "/",
   "/voorbeeld-pagina": "/",
   "/category/*": "/nieuws",
+  "/privacybeleid": "/privacyverklaring",
+  "/uitgebreide-toelichting-kaderbesluit-bpm-januari-2023": "/nieuws/toelichting-kaderbesluit-bpm-2023",
+  "/verhuizen-vanuit-een-eu-land-naar-nederland-en-jouw-auto-meenemen": "/nieuws/verhuizen-met-je-auto-uit-een-eu-land",
+  "/tarieven-wegenbelasting-voor-jouw-camper": "/nieuws/wegenbelasting-camper",
+  "/bpm-terugvragen-bij-auto-export": "/nieuws/bpm-terugvragen-bij-export",
 };
 
 // Oude nieuwsberichten stonden op één segment, zoals /terechte-bpm-naheffing-voor-bmw-met-schade/.

@@ -1,0 +1,224 @@
+export interface EigenArtikelBlok {
+  kop?: string;
+  alineas: string[];
+}
+
+export interface EigenArtikel {
+  slug: string;
+  title: string;
+  date: string; // ISO-datum voor sortering
+  dateDisplay: string;
+  category: string;
+  excerpt: string;
+  notitie?: string;
+  blokken: EigenArtikelBlok[];
+}
+
+const contactZin = "Bel of WhatsApp 06 50694978 of mail naar algemeen@automobieltaxaties.nl.";
+
+const eigenArtikelen: EigenArtikel[] = [
+  {
+    slug: "bpm-terugvragen-bij-export",
+    title: "BPM terugvragen bij export van je auto",
+    date: "2026-12-20",
+    dateDisplay: "20 december 2026",
+    category: "Kennisbank",
+    excerpt: "Exporteer je een auto naar een ander EU- of EER-land, dan kun je een deel van de BPM terugvragen. Dit zijn de voorwaarden en zo vraag je het aan.",
+    blokken: [
+      {
+        alineas: [
+          "Om rest-BPM terug te kunnen vragen, is het van belang dat de datum eerste inschrijving in Nederland op of na 16 oktober 2006 ligt. Wanneer je de auto exporteert naar een EU- of EER-land, dan kun je een deel van de BPM terugvragen bij de Belastingdienst.",
+        ],
+      },
+      {
+        kop: "Voorwaarden voor teruggaaf",
+        alineas: [
+          "Aan de teruggaaf zitten enkele voorwaarden. De auto moet een eerste tenaamstelling hebben van 16 oktober 2006 of later. Het maakt daarbij niet uit of de datum eerste toelating in Nederland was of in een ander land, dus ook importvoertuigen kunnen in aanmerking komen. Je moet er wel zeker van zijn dat er BPM voor het voertuig is betaald.",
+          "De auto moet worden geëxporteerd naar een EU-land of naar Noorwegen, Liechtenstein of IJsland, en moet in het buitenland een registratie krijgen die je bij de Douane kunt overleggen. De auto moet in rijdbare staat worden geëxporteerd: in het kentekenregister mag geen melding staan dat hij bestemd is voor sloop, en geen WOK-melding. Het voertuig heeft geen grijs kenteken en doet geen dienst als taxi. De auto mag ook niet binnen twaalf maanden weer worden ingevoerd.",
+        ],
+      },
+      {
+        kop: "Wat moet je doen",
+        alineas: [
+          "Eerst meld je de auto bij de RDW aan als geëxporteerd. Daarna vul je het formulier Teruggaaf BPM bij export in. Dat moet binnen dertien weken na export gebeuren. Je hebt daarvoor een kopie van het registratiebewijs uit het nieuwe land nodig en het oude Nederlandse kenteken.",
+        ],
+      },
+      {
+        kop: "Hoeveel BPM krijg je terug",
+        alineas: [
+          "De rest-BPM wordt lager naarmate het voertuig ouder wordt. Iedere maand wordt het restbedrag verminderd met een afschrijvingspercentage, dus een berekend bedrag is maar kort geldig. Soms heeft een voertuig in het verleden vrijstelling voor BPM gehad, en dat is niet altijd zomaar te achterhalen.",
+        ],
+      },
+      {
+        kop: "Het juiste bedrag terugkrijgen",
+        alineas: [
+          `Mis je de kennis om BPM terug te vragen, dan krijg je mogelijk te weinig of helemaal niets terug. Wij weten precies hoe je het teruggaafformulier invult en zorgen ervoor dat je de juiste rest-BPM ontvangt. ${contactZin}`,
+        ],
+      },
+    ],
+  },
+  {
+    slug: "wegenbelasting-camper",
+    title: "Tarieven wegenbelasting voor je camper",
+    date: "2026-12-20",
+    dateDisplay: "20 december 2026",
+    category: "Kennisbank",
+    excerpt: "Voor campers gelden aparte tarieven voor de motorrijtuigenbelasting. Dit zijn de drie tarieven en de eisen die aan de inrichting worden gesteld.",
+    blokken: [
+      {
+        alineas: [
+          "Koop je een camper of bouw je een bus om tot camper, dan betaal je wegenbelasting voor de camper. Omdat campers meestal niet het hele jaar worden gebruikt, is er een speciaal campertarief.",
+        ],
+      },
+      {
+        kop: "Drie tarieven",
+        alineas: [
+          "Voor campers van 40 jaar of ouder betaal je geen motorrijtuigenbelasting.",
+          "Voor campers tot 40 jaar geldt het kwarttarief: over een periode van vier aaneengesloten tijdvakken betaal je maar één tijdvak, dus 75 procent minder motorrijtuigenbelasting. Staat de camper op naam van een bedrijf, dan geldt het halftarief.",
+          "Voor campers die bedrijfsmatig worden verhuurd geldt het halftarief: over vier aaneengesloten tijdvakken betaal je twee tijdvakken, dus 50 procent minder. Verhuur je als particulier een camper, dan geldt het kwarttarief.",
+          "Importeer je zelf een camper of bouw je een auto om tot camper, dan vraag je het bijzondere tarief zelf aan. Wij helpen je daar graag bij.",
+        ],
+      },
+      {
+        kop: "Kampeerauto op het kentekenbewijs",
+        alineas: [
+          "Om in aanmerking te komen voor het campertarief moet op het kentekenbewijs deel I staan dat het om een kampeerauto gaat (inrichting kampeerwagen). Die vermelding krijg je als je omgebouwde camper door de RDW-keuring komt.",
+        ],
+      },
+      {
+        kop: "Eisen aan ombouw en inrichting",
+        alineas: [
+          "De binnenruimte moet een rechthoekig blok kunnen bevatten van minimaal 170 cm hoog, 200 cm lang en 90 cm breed. De binnenruimte is de ruimte achter de bestuurders- en bijrijdersplaats, met de stoelen in de achterste stand.",
+          "In de binnenruimte moeten minimaal twee vaste zitplaatsen zijn. Dat mogen de bestuurders- en bijrijdersstoel zijn, als die kunnen draaien zodat ze in de binnenruimte bruikbaar zijn. Er moet een vaste tafel zijn, die wel eenvoudig verwijderbaar mag zijn.",
+          "Er moeten slaapplaatsen zijn voor minimaal twee personen. Die mogen met de zitplaatsen worden gemaakt, maar niet met de stoelen van bestuurder en bijrijder. Een tweepersoonsslaapplaats is minimaal 180 cm lang en 110 cm breed; bij afzonderlijke slaapplaatsen zijn er minstens twee van minimaal 180 cm lang en 60 cm breed.",
+          "Verder zijn minimaal twee vaste, afsluitbare opbergplaatsen nodig, een vast keukenblok met een werkblad van minimaal 60 cm hoog en een ingebouwde watervoorziening met spoelbak, kraan en afvoer, en een vast ingebouwde kookgelegenheid. Dat mag een vaste magnetron zijn die stroom krijgt uit een energiebron in de camper. Alle voorzieningen moeten op een normale manier vanuit de binnenruimte bereikbaar en bruikbaar zijn.",
+          "Bussen met een afwijkende hoogte, zoals de Volkswagen T4, komen onder voorwaarden ook in aanmerking voor het kwarttarief. Meer informatie vind je op de website van de Belastingdienst.",
+        ],
+      },
+      {
+        kop: "Wat kost een camper aan wegenbelasting",
+        alineas: [
+          "Het exacte bedrag hangt af van onder meer de gewichtsklasse, de brandstof, de fijnstoftoeslag, de provincie waar de eigenaar woont en of de camper bedrijfsmatig wordt verhuurd. Met de rekentool van de Belastingdienst bereken je precies wat je betaalt.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "verhuizen-met-je-auto-uit-een-eu-land",
+    title: "Verhuizen vanuit een EU-land naar Nederland met je auto",
+    date: "2026-12-20",
+    dateDisplay: "20 december 2026",
+    category: "Kennisbank",
+    excerpt: "Verhuis je vanuit een ander EU-land naar Nederland en neem je je auto mee, dan kun je verhuisboedelvrijstelling aanvragen. Dit zijn de voorwaarden en de stappen.",
+    blokken: [
+      {
+        alineas: [
+          "Verhuis je vanuit een EU-land naar Nederland, dan kun je bij de Belastingdienst vrijstelling aanvragen. Met deze vrijstelling betaal je geen BPM over de auto die je meeneemt.",
+        ],
+      },
+      {
+        kop: "Voorwaarden",
+        alineas: [
+          "Je komt in aanmerking voor verhuisboedelvrijstelling als je vanuit een ander EU-land naar Nederland verhuist en je voertuig meeneemt, het voertuig bij je inboedel hoort, je het voor hetzelfde doel gebruikt als in het buitenland, je het minimaal zes maanden in bezit en in gebruik had in het land waar je vandaan komt, en je minimaal twaalf maanden in het buitenland hebt gewoond.",
+          "Vraag de vrijstelling aan binnen twaalf maanden na je verhuizing. Krijg je vrijstelling, dan mogen ook je inwonende gezinsleden in Nederland in het voertuig rijden.",
+          "Let op: verkoop, verhuur of leen je het voertuig binnen twaalf maanden na registratie in Nederland uit, dan moet je alsnog BPM betalen.",
+        ],
+      },
+      {
+        kop: "Stappen na de vrijstelling",
+        alineas: [
+          "Maak een afspraak bij de RDW. Meestal is één bezoek aan een keuringsstation genoeg, en vaak zijn er geen technische aanpassingen nodig omdat de auto aan de Europese eisen voldoet. De RDW neemt de buitenlandse APK over als geldige Nederlandse keuring.",
+          "Daarna doe je de BPM-aangifte. De vrijstelling krijg je in de vorm van een BPM-vergunning, en dat nummer vul je in op de aangifte. Wij bereiden die aangifte graag voor je voor.",
+        ],
+      },
+      {
+        kop: "Mag je in Nederland rijden tijdens de procedure",
+        alineas: [
+          "Loopt je aanvraag nog, dan mag je in de tussentijd met je buitenlandse kenteken in Nederland rijden. Je betaalt dan wel Nederlandse wegenbelasting, je buitenlandse kenteken is geldig, je hebt het originele buitenlandse kentekenbewijs in de auto liggen en het voertuig is minimaal WA-verzekerd. Zonder lopende aanvraag mag je niet met een buitenlands kenteken in Nederland rondrijden.",
+          `Vragen? ${contactZin}`,
+        ],
+      },
+    ],
+  },
+  {
+    slug: "toelichting-kaderbesluit-bpm-2023",
+    title: "Toelichting op het Kaderbesluit BPM van januari 2023",
+    date: "2023-01-02",
+    dateDisplay: "januari 2023",
+    category: "Archief",
+    excerpt: "Wat veranderde er in januari 2023 in het Kaderbesluit BPM, en hoe kijkt onze jurist ertegenaan? Een toelichting per onderwerp.",
+    notitie: "Dit artikel is geschreven in januari 2023. Regels en rechtspraak kunnen sindsdien veranderd zijn. Neem bij twijfel contact met ons op.",
+    blokken: [
+      {
+        alineas: [
+          "Hierbij de uitgebreide adviezen en uitwerking per hoofdstuk in het Kaderbesluit BPM. Wij vinden het belangrijk hier eerlijk en transparant over te communiceren, zodat je zelf een afgewogen besluit kunt nemen bij het indienen van je aangifte.",
+          "Ons advies is je BPM-aangifte te laten verzorgen door een erkend en geregistreerd taxatiebureau dat is aangesloten bij een erkend register zoals VRT of TMV, en dat samenwerkt met een jurist die gespecialiseerd is in BPM. Is je taxateur aangesloten bij een ander register, kijk dan goed na of dat register echt bestaat. Er zijn veel taxateurs die aangesloten zijn bij een niet-bestaand of zelf opgezet register.",
+          "De toelichting en adviezen zijn gebaseerd op de juridische interpretatie van de wet- en regelgeving door onze jurist. Hij heeft daarbij een grote mate van zorgvuldigheid betracht, maar het is niet uitgesloten dat de rechter een andere mening heeft. Wij aanvaarden in dat geval geen aansprakelijkheid. Uiteindelijk is de belastingplichtige die een auto invoert verantwoordelijk voor de betaling van de BPM.",
+        ],
+      },
+      {
+        kop: "Inkoopfactuur moet in het taxatierapport",
+        alineas: [
+          "Overheid: wordt aangifte gedaan met een taxatierapport, dan moet daarin een kopie van de inkoopfactuur of inkoopverklaring zitten. Ontbreekt die, dan is de taxatiemethode niet van toepassing en wordt het fiscaal akkoord niet afgegeven.",
+          "Advies jurist: voeg de inkoopfactuur of inkoopverklaring altijd toe aan het taxatierapport.",
+          "Toelichting jurist: ontbreekt de inkoopfactuur, dan wordt het fiscaal akkoord achtergehouden. Om vertraging bij de afgifte van het kenteken te voorkomen, voeg je dus een kopie van de inkoopfactuur toe. Ontbreekt die, dan kan een nieuw taxatierapport worden opgesteld, maar dan bestaat het risico dat de houdbaarheid van één maand wordt overschreden of dat het rapport niet meer vóór de goedkeuringsdatum RDW is opgesteld.",
+          "BPM is geen factuurbelasting; de taxateur hoeft geen rekening te houden met de betaalde inkoopprijs. Is er geen inkoopfactuur, dan stel je een inkoopverklaring op. In bijzondere situaties, zoals een erfenis, een boedelscheiding of een gewonnen auto, is er geen factuur en geen inkoopverklaring mogelijk. Lever dan bewijs daarvan aan en neem het op in het taxatierapport, zodat de Belastingdienst het fiscaal akkoord redelijkerwijs niet kan weigeren.",
+        ],
+      },
+      {
+        kop: "Een auto is pas gebruikt bij 3.000 km",
+        alineas: [
+          "Overheid: een auto is in ieder geval gebruikt als hij 3.000 km of meer heeft afgelegd.",
+          "Advies jurist: stel voor auto's met minder dan 3.000 km altijd een taxatierapport op.",
+          "Toelichting jurist: volgens de Hoge Raad is een auto nieuw als hij sinds de vervaardiging niet of nauwelijks is gebruikt. In de rechtspraak geldt een auto in beginsel als gebruikt bij meer dan 1.000 km. Onder omstandigheden kan ook een auto met minder kilometers gebruikt zijn, bijvoorbeeld bij zoveel gebruiksschade dat hij niet als nieuw aan een gemiddelde consument kan worden verkocht.",
+          "De grens van 3.000 km komt uit een onderzoek van VMS Insight in opdracht van de Belastingdienst, gebaseerd op particuliere vraagprijzen op internet. Naar de mening van onze jurist is dat onderzoek niet bruikbaar, omdat voor de BPM de prijs geldt die een handelaar betaalt bij inkoop van een particulier, niet de vraagprijs bij verkoop aan een particulier. De belastingplichtige kan feiten aanvoeren die afwijking van de 3.000 km rechtvaardigen. De taxateur moet dan motiveren waarom sprake is van een gebruikte auto, vooral door meer dan normale gebruiksschade in beeld te brengen.",
+        ],
+      },
+      {
+        kop: "Aanscherping toonplicht",
+        alineas: [
+          "Overheid: een auto die bij Domeinen wordt getoond voor hertaxatie moet met de wielen op de grond staan en schoon zijn, en de sleutels moeten worden overhandigd.",
+          "Advies jurist: bied de auto bij Domeinen ter hertaxatie aan.",
+        ],
+      },
+      {
+        kop: "Nieuwe forfaitaire afschrijvingstabel",
+        alineas: [
+          "Overheid: met ingang van 1 juli 2023 wordt de forfaitaire afschrijvingstabel aangepast en de afschrijving verhoogd.",
+        ],
+      },
+      {
+        kop: "Geen vermindering op de koerslijstwaarde anders dan schade",
+        alineas: [
+          "Overheid: bij de taxatiemethode mag de inkoopwaarde worden vastgesteld met een koerslijst. Schade anders dan normale gebruiksschade mag in mindering worden gebracht; andere waardeverminderende factoren die niet in de koerslijst staan niet.",
+          "Advies jurist: je mag wel rekening houden met andere waardeverminderende factoren dan schade, als die de handelswaarde beïnvloeden en de koerslijst er niet al rekening mee houdt.",
+          "Toelichting jurist: in de praktijk worden naast schade ook andere factoren in mindering gebracht, zoals het ontbreken van Nederlandstalige boekjes, een verleden als huurauto, achterstallig onderhoud of een ex-schadecorrectie. Onze jurist vindt dat de nieuwe regel onverbindend moet worden verklaard, omdat die de belastingplichtige belemmert de werkelijke waardevermindering aannemelijk te maken. Dat is in strijd met de rechtspraak van de Hoge Raad (ECLI:NL:HR:2022:640) en met artikel 110 VWEU.",
+          "De regel is gebaseerd op het arrest ECLI:NL:HR:2020:331, maar in die zaak was de taxatiemethode niet van toepassing. Een taxatierapport waarin de waarde met een koerslijst zoals AutotelexPro wordt bepaald, met daarnaast een afzonderlijke correctie voor een verleden als huurauto, blijft naar zijn mening mogelijk, omdat AutotelexPro geen correctie voor ex-rentals kent.",
+          "Een ex-schadeverleden leidt tot een lagere inkoopwaarde, en de koerslijst houdt daar geen rekening mee. Onderbouw in het rapport nauwkeurig waarom en hoeveel, bijvoorbeeld aan de hand van de NIVRE-richtlijn. Een NAP-correctie raadt onze jurist af, omdat de koerslijst al rekening houdt met auto's zonder geregistreerde kilometerstand en er dan sprake is van dubbeltelling.",
+          "Wordt de waarde niet met een koerslijst maar met drie tot vijf referentievoertuigen bepaald, dan mogen andere factoren wel worden meegenomen. Toch adviseert onze jurist de koerslijst als uitgangspunt, omdat marktonderzoeken in de rechtspraak zelden worden aanvaard.",
+        ],
+      },
+      {
+        kop: "Van 72 naar 31 procent waardevermindering bij schade",
+        alineas: [
+          "Overheid: schade mag, behoudens tegenbewijs, voor 31 procent in mindering worden gebracht op de inkoopwaarde in onbeschadigde staat. Bij 1.000 euro schade is de waardevermindering dus in beginsel 310 euro. Tegenbewijs is mogelijk, maar leeftijd, kilometerstand en segment mogen daarbij niet als argument worden gebruikt.",
+          "Advies jurist: pas de 31 procentregel niet toe, tenzij sprake is van een total-loss auto. Voer onder meer aan dat aard en omvang van de schade een hoger percentage rechtvaardigen.",
+          "Toelichting jurist: de belastingplichtige moet bewijzen dat er schade is anders dan normale gebruiksschade, en wat de invloed daarvan op de koerslijstwaarde is. Sinds 2015 gold dat 72 procent van de schade als waardevermindering mocht worden meegenomen. Volgens de Hoge Raad (ECLI:NL:HR:2022:1273) is dat gerechtvaardigd omdat bij reparatie ook gebruikssporen verdwijnen. Bij een jonge auto zonder gebruikssporen kan echter 100 procent van de herstelkosten gerechtvaardigd zijn, mits gemotiveerd met foto's en een schadecalculatie.",
+          "De nieuwe 31 procent komt uit een onderzoek van VMS Insight. De onderliggende gegevens zijn niet openbaar, en het onderzoek lijkt gebaseerd op total-loss auto's die door schadeherstelbedrijven op veilingen worden gekocht. Onze jurist vindt dat geen representatieve groep voor de BPM, waarin de prijs geldt die een handelaar betaalt bij inkoop van een particulier.",
+          "Voor auto's met een datum eerste toelating vóór 1 januari 2023 kan volgens hem een beroep worden gedaan op artikel 10b Wet BPM, zodat de 72 procentregel van toepassing blijft.",
+        ],
+      },
+      {
+        kop: "Vragen",
+        alineas: [
+          `Heb je vragen over dit artikel of over je eigen aangifte? ${contactZin}`,
+        ],
+      },
+    ],
+  },
+];
+
+export const vindEigenArtikel = (slug: string | undefined): EigenArtikel | undefined =>
+  eigenArtikelen.find((a) => a.slug === slug);
+
+export default eigenArtikelen;

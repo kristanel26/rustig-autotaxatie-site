@@ -1,3 +1,5 @@
+import eigenArtikelen from "./eigenArtikelen";
+
 export interface NieuwsArtikel {
   id: number;
   title: string;
@@ -9,6 +11,16 @@ export interface NieuwsArtikel {
 }
 
 const nieuwsArtikelen: NieuwsArtikel[] = [
+  // Eigen artikelen, die op de site zelf staan
+  ...eigenArtikelen.map((a, i) => ({
+    id: 1000 + i,
+    title: a.title,
+    date: a.date,
+    dateDisplay: a.dateDisplay,
+    category: a.category,
+    excerpt: a.excerpt,
+    url: `/nieuws/${a.slug}`,
+  })),
   {
     id: 1,
     title: "Kleine CO2-afwijking blokkeert gebruik Xray-koerslijst niet",

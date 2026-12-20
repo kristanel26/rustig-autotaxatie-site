@@ -5,7 +5,8 @@ import UspBar from "@/components/UspBar";
 import PageMeta from "@/components/PageMeta";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { ArrowRight } from "lucide-react";
-import { useState, useMemo } from "react";
+import { useState, useMemo, type CSSProperties, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import heroNieuws from "@/assets/hero-nieuws-new.png";
 import nieuwsArtikelen from "@/data/nieuwsArtikelen";
 
@@ -19,6 +20,14 @@ const categoryImages: Record<string, string> = {
 const categories = ["Alle berichten", "BPM & Import", "Jurisprudentie", "Wetgeving", "Tips & Uitleg"];
 
 const PAGE_SIZE = 9;
+
+// Eigen artikelen (url begint met "/") openen in hetzelfde tabblad, externe bronnen in een nieuw tabblad.
+const ArtikelLink = ({ url, className, style, children }: { url: string; className: string; style: CSSProperties; children: ReactNode }) =>
+  url.startsWith("/") ? (
+    <Link to={url} className={className} style={style}>{children}</Link>
+  ) : (
+    <a href={url} target="_blank" rel="noopener noreferrer" className={className} style={style}>{children}</a>
+  );
 
 const Nieuws = () => {
   const [activeCategory, setActiveCategory] = useState("Alle berichten");
@@ -109,10 +118,8 @@ const Nieuws = () => {
             <>
               {/* Featured article */}
               {featured && (
-                <a
-                  href={featured.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <ArtikelLink
+                  url={featured.url}
                   className="block rounded-[14px] overflow-hidden mb-10 bg-white transition-all duration-200 hover:-translate-y-1 no-underline"
                   style={{ boxShadow: '0 4px 24px rgba(29,60,113,0.08)' }}
                 >
@@ -121,12 +128,12 @@ const Nieuws = () => {
                       className="h-[200px] md:h-auto relative"
                       style={{ background: '#1d3c71', minHeight: 200 }}
                     >
-                      <img
+                      {categoryImages[featured.category] && <img
                         src={categoryImages[featured.category]}
                         alt={`Sfeerfoto categorie ${featured.category}`}
                         className="w-full h-full object-cover absolute inset-0"
                         onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                      />
+                      />}
                       <span
                         className="absolute top-4 left-4 text-xs font-bold uppercase rounded-full px-3 py-1 z-10"
                         style={{ background: '#ff751f', color: '#ffffff', letterSpacing: '0.06em' }}
@@ -147,17 +154,15 @@ const Nieuws = () => {
                       </span>
                     </div>
                   </div>
-                </a>
+                </ArtikelLink>
               )}
 
               {/* Grid */}
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {visibleRest.map((article) => (
-                  <a
+                  <ArtikelLink
                     key={article.id}
-                    href={article.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    url={article.url}
                     className="block rounded-[14px] overflow-hidden bg-white transition-all duration-200 hover:-translate-y-1 no-underline"
                     style={{ boxShadow: '0 4px 24px rgba(29,60,113,0.08)' }}
                   >
@@ -181,7 +186,7 @@ const Nieuws = () => {
                         Lees meer <ArrowRight className="w-3.5 h-3.5" />
                       </span>
                     </div>
-                  </a>
+                  </ArtikelLink>
                 ))}
               </div>
 
