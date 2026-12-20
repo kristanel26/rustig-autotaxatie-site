@@ -1,5 +1,5 @@
 import { Suspense, lazy } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import "./index.css";
 
 // Auto-recover from stale dynamic chunk references after a new deploy.
@@ -32,7 +32,9 @@ if (typeof window !== "undefined") {
 const App = lazy(() => import("./App.tsx"));
 
 
-createRoot(document.getElementById("root")!).render(
+const rootElement = document.getElementById("root")!;
+
+const app = (
   <Suspense
     fallback={
       <div className="flex min-h-screen items-center justify-center bg-background text-foreground">
@@ -46,3 +48,15 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </Suspense>
 );
+
+// Staat de pagina al als HTML in het document (vooraf opgebouwd tijdens de build),
+// dan neemt React die over. Anders bouwt React de pagina zelf op.
+const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+if (rootElement.dataset.prerendered === currentPath && rootElement.hasChildNodes()) {
+  hydrateRoot(rootElement, app, {
+    onRecoverableError: (error) => console.debug("[hydrate]", error),
+  });
+} else {
+  rootElement.innerHTML = "";
+  createRoot(rootElement).render(app);
+}

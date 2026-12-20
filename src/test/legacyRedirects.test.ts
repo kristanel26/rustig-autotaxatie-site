@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { vindEigenArtikel } from "@/data/eigenArtikelen";
-import { isLegacyNewsPath, LEGACY_REDIRECTS } from "@/lib/legacyRedirects";
+import { isLegacyNewsPath, LEGACY_REDIRECTS, resolveLegacyRedirect } from "@/lib/legacyRedirects";
 
 describe("oude WordPress-adressen", () => {
   it("herkent een oud nieuwsbericht van één segment", () => {
@@ -35,5 +35,31 @@ describe("oude WordPress-adressen", () => {
       .filter((to) => to.startsWith("/nieuws/"))
       .forEach((to) => expect(vindEigenArtikel(to.replace("/nieuws/", ""))).toBeDefined());
     expect(LEGACY_REDIRECTS["/algemene-voorwaarden"]).toBeUndefined();
+  });
+
+  it("stuurt oude veelgestelde vragen naar de faq", () => {
+    expect(resolveLegacyRedirect("/veelgestelde_vragen/wat-verstaat-de-belastingdienst-onder-nieuwe-of-bijna-nieuwe-vervoersmiddelen/")).toBe("/faq");
+    expect(resolveLegacyRedirect("/veelgestelde_vragen/welke-stappen-moet-ik-nemen-na-ontvangst-taxatierapport/")).toBe("/faq");
+    expect(resolveLegacyRedirect("/veelgestelde_vragen/een-andere-vraag")).toBe("/faq");
+    expect(resolveLegacyRedirect("/veelgestelde_vragen/")).toBe("/faq");
+  });
+
+  it("stuurt oude categorie- en tagpagina's naar het nieuws", () => {
+    expect(resolveLegacyRedirect("/category/bpm/")).toBe("/nieuws");
+    expect(resolveLegacyRedirect("/category/bpm/page/2/")).toBe("/nieuws");
+    expect(resolveLegacyRedirect("/tag/naheffing/")).toBe("/nieuws");
+    expect(resolveLegacyRedirect("/tag/naheffing")).toBe("/nieuws");
+  });
+
+  it("stuurt oude uploads naar de homepage, behalve de handleiding", () => {
+    expect(resolveLegacyRedirect("/wp-content/uploads/2021/03/foto.jpg")).toBe("/");
+    expect(resolveLegacyRedirect("/wp-content/themes/iets/")).toBe("/");
+    expect(resolveLegacyRedirect("/wp-content/uploads/2020/05/Handleiding-VIA-Noodprocedure-M1-extern-1.pdf")).toBeNull();
+  });
+
+  it("houdt de bestaande regels voor één deel en onbekende adressen", () => {
+    expect(resolveLegacyRedirect("/terechte-bpm-naheffing-voor-bmw-met-schade/")).toBe("/nieuws");
+    expect(resolveLegacyRedirect("/taxaties/camper-taxatie/")).toBe("/camper-taxatie");
+    expect(resolveLegacyRedirect("/iets/anders")).toBeNull();
   });
 });

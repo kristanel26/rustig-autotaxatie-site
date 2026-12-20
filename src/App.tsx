@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createBrowserRouter, RouterProvider, Navigate } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Navigate, type RouteObject } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
 import { LEGACY_REDIRECTS } from "@/lib/legacyRedirects";
 import ProtectedRoute from "@/components/internal/ProtectedRoute";
@@ -66,12 +66,20 @@ const queryClient = new QueryClient();
 
 const isInternalRoute = (path: string) => path.startsWith("/intern");
 
-const AppProviders = () => {
+interface AppProps {
+  // Alleen gebruikt bij het vooraf opbouwen van de HTML tijdens de build.
+  routerElement?: ReactNode;
+  pathname?: string;
+}
+
+const AppProviders = ({ routerElement, pathname }: AppProps) => {
+  const currentPath = pathname ?? window.location.pathname;
+  const internal = isInternalRoute(currentPath);
   const [AuthProviderComponent, setAuthProviderComponent] =
     useState<ComponentType<{ children: ReactNode }> | null>(null);
 
   useEffect(() => {
-    if (!isInternalRoute(window.location.pathname)) return;
+    if (!internal) return;
 
     let mounted = true;
 
@@ -84,20 +92,20 @@ const AppProviders = () => {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [internal]);
 
   const content = (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <RouterProvider router={router} fallbackElement={<RouteFallback />} />
+      {routerElement ?? <RouterProvider router={getBrowserRouter()} fallbackElement={<RouteFallback />} />}
       <Suspense fallback={null}>
         <ChatWidget />
       </Suspense>
     </TooltipProvider>
   );
 
-  if (!isInternalRoute(window.location.pathname)) {
+  if (!internal) {
     return content;
   }
 
@@ -112,7 +120,7 @@ const withSuspense = (node: ReactNode) => (
   <Suspense fallback={<RouteFallback />}>{node}</Suspense>
 );
 
-const router = createBrowserRouter([
+export const routes: RouteObject[] = [
   // Public website routes
   { path: "/", element: withSuspense(<Index />) },
   { path: "/camper-taxatie", element: withSuspense(<CamperTaxatie />) },
@@ -176,12 +184,15 @@ const router = createBrowserRouter([
 
   // Catch-all
   { path: "*", element: withSuspense(<NotFound />) },
-]);
+];
 
-const App = () => (
+let browserRouter: ReturnType<typeof createBrowserRouter> | null = null;
+const getBrowserRouter = () => (browserRouter ??= createBrowserRouter(routes));
+
+const App = (props: AppProps) => (
   <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light" disableTransitionOnChange>
     <QueryClientProvider client={queryClient}>
-      <AppProviders />
+      <AppProviders {...props} />
     </QueryClientProvider>
   </ThemeProvider>
 );

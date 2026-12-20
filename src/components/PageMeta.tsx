@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { collectedHead } from "@/lib/headCollector";
 
 interface PageMetaProps {
   title: string;
@@ -8,6 +9,11 @@ interface PageMetaProps {
 
 const PageMeta = ({ title, description }: PageMetaProps) => {
   const { pathname } = useLocation();
+
+  // Tijdens de build is er geen browser: bewaar de gegevens voor de vooraf opgebouwde HTML.
+  if (typeof document === "undefined") {
+    collectedHead.current = { title, description, pathname };
+  }
 
   useEffect(() => {
     document.title = title;

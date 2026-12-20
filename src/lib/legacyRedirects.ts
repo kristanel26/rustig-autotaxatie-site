@@ -30,6 +30,11 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   "/wij-komen-zo-snel-mogelijk-terug-op-je-vraag": "/",
   "/voorbeeld-pagina": "/",
   "/category/*": "/nieuws",
+  "/tag/*": "/nieuws",
+  "/veelgestelde_vragen/*": "/faq",
+  "/veelgestelde_vragen/wat-verstaat-de-belastingdienst-onder-nieuwe-of-bijna-nieuwe-vervoersmiddelen": "/faq",
+  "/veelgestelde_vragen/welke-stappen-moet-ik-nemen-na-ontvangst-taxatierapport": "/faq",
+  "/wp-content/*": "/",
   "/privacybeleid": "/privacyverklaring",
   "/uitgebreide-toelichting-kaderbesluit-bpm-januari-2023": "/nieuws/toelichting-kaderbesluit-bpm-2023",
   "/verhuizen-vanuit-een-eu-land-naar-nederland-en-jouw-auto-meenemen": "/nieuws/verhuizen-met-je-auto-uit-een-eu-land",
@@ -40,3 +45,25 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
 // Oude nieuwsberichten stonden op één segment, zoals /terechte-bpm-naheffing-voor-bmw-met-schade/.
 export const isLegacyNewsPath = (pathname: string): boolean =>
   /^\/[a-z0-9-]+\/?$/.test(pathname);
+
+// Bestanden van de oude site die op hun oude adres blijven staan en dus niet doorverwijzen.
+export const BEHOUDEN_BESTANDEN = [
+  "/wp-content/uploads/2020/05/Handleiding-VIA-Noodprocedure-M1-extern-1.pdf",
+];
+
+// Geeft het nieuwe adres bij een oud adres, of null als het geen oud adres is.
+export const resolveLegacyRedirect = (pathname: string): string | null => {
+  if (BEHOUDEN_BESTANDEN.includes(pathname)) return null;
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+
+  const exact = LEGACY_REDIRECTS[path];
+  if (exact) return exact;
+
+  for (const [from, to] of Object.entries(LEGACY_REDIRECTS)) {
+    if (!from.endsWith("/*")) continue;
+    const prefix = from.slice(0, -2);
+    if (path === prefix || path.startsWith(`${prefix}/`)) return to;
+  }
+
+  return isLegacyNewsPath(pathname) ? "/nieuws" : null;
+};
