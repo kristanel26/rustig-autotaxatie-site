@@ -14,6 +14,8 @@ import UspBar from "@/components/UspBar";
 import { Button } from "@/components/ui/button";
 import { ArrowDown, ArrowRight, CheckCircle, Award, Calendar, Wrench, Hammer, TrendingUp, FileCheck, Info } from "lucide-react";
 import StatsBar from "@/components/StatsBar";
+import PraktijkvoorbeeldBlok from "@/components/PraktijkvoorbeeldBlok";
+import { camperCases } from "@/data/praktijkvoorbeelden";
 import heroCamper from "@/assets/hero-camper-new.jpg";
 
 const CamperTaxatie = () => {
@@ -184,6 +186,8 @@ const CamperTaxatie = () => {
           </div>
         </div>
       </section>
+
+      <PraktijkvoorbeeldBlok type="camper" voorbeeld={camperCases[0]} />
 
       {/* Mid-page CTA */}
       <section className="py-12 md:py-14 px-6 md:px-8" style={{ background: 'linear-gradient(135deg, #1d3c71 0%, #2a4f8a 100%)' }}>

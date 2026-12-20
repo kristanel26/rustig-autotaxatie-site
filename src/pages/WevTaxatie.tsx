@@ -18,6 +18,8 @@ import {
   TrendingUp, Gauge, Wrench, FileCheck, Info, Award, Users,
 } from "lucide-react";
 import ContactSidebar from "@/components/ContactSidebar";
+import PraktijkvoorbeeldBlok from "@/components/PraktijkvoorbeeldBlok";
+import { wevCases } from "@/data/praktijkvoorbeelden";
 import serviceWev from "@/assets/hero-wev-taxatie.png";
 
 /* ── Shared tiny component ────────────────────────────── */
@@ -321,6 +323,8 @@ const WevTaxatie = () => {
           </div>
         </div>
       </section>
+
+      <PraktijkvoorbeeldBlok type="wev" voorbeeld={wevCases[0]} />
 
       {/* ── CTA blok ─────────────────────────────────────────── */}
       <section className="py-12 md:py-14 px-6 md:px-8" style={{ background: 'linear-gradient(135deg, #1d3c71 0%, #2a4f8a 100%)' }}>

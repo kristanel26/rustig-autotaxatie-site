@@ -14,6 +14,8 @@ import UspBar from "@/components/UspBar";
 import { Button } from "@/components/ui/button";
 import { ArrowDown, ArrowRight, CheckCircle, Award, Calendar, Info, Search, TrendingUp, FileCheck } from "lucide-react";
 import StatsBar from "@/components/StatsBar";
+import PraktijkvoorbeeldBlok from "@/components/PraktijkvoorbeeldBlok";
+import { klassiekerCases } from "@/data/praktijkvoorbeelden";
 import heroOldtimer from "@/assets/hero-oldtimer.png";
 
 const OldtimerTaxatie = () => {
@@ -183,6 +185,8 @@ const OldtimerTaxatie = () => {
           </div>
         </div>
       </section>
+
+      <PraktijkvoorbeeldBlok type="klassieker" voorbeeld={klassiekerCases[0]} />
 
       {/* Mid-page CTA */}
       <section className="py-12 md:py-14 px-6 md:px-8" style={{ background: 'linear-gradient(135deg, #1d3c71 0%, #2a4f8a 100%)' }}>

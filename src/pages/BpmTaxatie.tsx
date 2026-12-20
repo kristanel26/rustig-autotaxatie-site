@@ -13,6 +13,8 @@ import PageMeta from "@/components/PageMeta";
 import UspBar from "@/components/UspBar";
 import StatsBar from "@/components/StatsBar";
 import ContactSidebar from "@/components/ContactSidebar";
+import PraktijkvoorbeeldBlok from "@/components/PraktijkvoorbeeldBlok";
+import { bpmCases } from "@/data/praktijkvoorbeelden";
 import { Button } from "@/components/ui/button";
 import { Users, FileText, Shield, Table, BarChart3, Search, ArrowDown, ArrowRight, CheckCircle, Scale, Award, ShieldCheck, FileCheck } from "lucide-react";
 import erikHeroBpm from "@/assets/erik-bpm-taxatie-hero.jpg";
@@ -220,6 +222,8 @@ const BpmTaxatie = () => {
           </div>
         </div>
       </section>
+
+      <PraktijkvoorbeeldBlok type="bpm" voorbeeld={bpmCases[0]} />
 
       {/* CTA blok */}
       <section className="py-12 md:py-14 px-6 md:px-8" style={{ background: 'linear-gradient(135deg, #1d3c71 0%, #2a4f8a 100%)' }}>

@@ -7,7 +7,7 @@ const dienstenLinks = [
   { label: "BPM Taxatie", href: "/bpm-taxatie" },
   { label: "Verzekeringstaxatie", href: "/verzekeringstaxatie" },
   { label: "WEV Taxatie", href: "/wev-taxatie" },
-  
+  { label: "Praktijkvoorbeelden", href: "/praktijkvoorbeelden" },
   { label: "Over ons", href: "/over-ons" },
   { label: "FAQ", href: "/faq" },
   { label: "Nieuws", href: "/nieuws" },
