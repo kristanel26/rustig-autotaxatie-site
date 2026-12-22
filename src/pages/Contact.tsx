@@ -63,7 +63,7 @@ const Contact = () => {
               <div className="flex flex-col items-center text-center mb-6">
                 <img src={erikPhoto} alt="Erik Elderson" className="w-[96px] h-[96px] rounded-full object-cover mb-4" loading="lazy" />
                 <p className="font-bold text-[20px]">Erik Elderson</p>
-                <p style={{ fontSize: 13, opacity: 0.85, lineHeight: 1.5, marginTop: 4, maxWidth: 260 }}>Eigenaar — Notarieel Beëdigd TMV Register-Taxateur — Register-Taxateur VRT</p>
+                <p style={{ fontSize: 13, opacity: 0.85, lineHeight: 1.5, marginTop: 4, maxWidth: 260 }}>Eigenaar, Notarieel Beëdigd TMV Register-Taxateur, Register-Taxateur VRT</p>
               </div>
 
               <div style={{ height: 1, background: 'rgba(255,255,255,0.15)', margin: '20px 0' }} />
@@ -80,7 +80,7 @@ const Contact = () => {
                 </a>
                 <div className="flex items-center gap-3">
                   <Clock className="w-4 h-4 shrink-0" style={{ opacity: 0.7 }} />
-                  <span>ma-vr 8:30 – 17:00</span>
+                  <span>ma t/m vr 8:30 tot 17:00</span>
                 </div>
               </div>
 

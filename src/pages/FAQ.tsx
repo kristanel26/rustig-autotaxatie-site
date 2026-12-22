@@ -57,8 +57,8 @@ const faqItems = [
     questions: [
       { q: "Moet de taxateur de auto altijd in het echt zien?", a: "Ja, altijd. Zonder fysieke inspectie is de staat niet aantoonbaar en houdt het rapport bij een geschil niet stand." },
       { q: "Wat heb ik nodig voor een fysieke taxatie?", a: "De buitenlandse kentekenpapieren (deel I en deel II), de aankoopfactuur en het Certificaat van Overeenstemming (CVO). Een schone en droge auto met voldoende ruimte om foto's te maken. Bij technische schade ook een diagnose van een dealer of specialist. Let op: technische schade wordt alleen meegenomen als het geen essentieel gebrek betreft." },
-      { q: "Moet ik met mijn auto naar jullie toe komen?", a: "Nee. Erik komt op locatie bij het voertuig, door heel Nederland. Taxeren op ons kantoor in Druten is ook mogelijk." },
-      { q: "Hoe lang duurt het voor ik mijn rapport ontvang?", a: "Binnen drie werkdagen na de fysieke inspectie ontvang je het rapport digitaal." },
+      { q: "Moet ik met mijn auto naar jullie toe komen?", a: "Nee. Erik komt op locatie bij het voertuig, in het grootste gedeelte van Nederland. Taxeren op ons kantoor in Druten is ook mogelijk." },
+      { q: "Hoe lang duurt het voor ik mijn rapport ontvang?", a: "Een BPM-taxatierapport ontvang je binnen 3 tot 4 werkdagen na de fysieke inspectie. Een verzekeringsrapport ontvang je binnen een week na de inspectie. Je ontvangt het rapport digitaal." },
       { q: "Hoe lang is een taxatierapport geldig?", a: "Voor de BPM-aangifte is het rapport één maand geldig. Voor verzekeringen geldt doorgaans twee tot drie jaar, vraag dit na bij jouw verzekeraar." },
       { q: "Wat moet ik doen na ontvangst van het rapport?", a: "Print het rapport in kleur, vul de datum van de RDW-keuring in, onderteken het en voeg de aankoopfactuur toe. Stuur alles op naar: Belastingdienst, Postbus 2710, 6401 DE Heerlen." },
       { q: "Ik heb mijn BPM-aangifte digitaal ontvangen. Wat nu?", a: "Het is niet meer mogelijk om de aangifte fysiek af te geven bij de Belastingdienst. Stuur de aangifte met de bijbehorende documenten op naar: Belastingdienst, Postbus 2710, 6401 DE Heerlen." },
@@ -72,7 +72,7 @@ const faqItems = [
       { q: "Hoe werkt de BPM-berekening voor een camper?", a: "De bruto BPM wordt berekend op basis van de nieuwprijs van het onderstel, doorgaans een bestelwagen zoals een Fiat Ducato of Mercedes Sprinter. Afschrijving wordt berekend over zowel het onderstel als de opbouw." },
       { q: "Wat betekent een vaste taxatiewaarde voor mijn campertaxatie?", a: "Bij schade of total loss keert de verzekeraar de vooraf vastgestelde waarde uit in plaats van de dagwaarde. Dat geeft zekerheid, zeker bij een zelfbouwcamper of een camper met dure inbouw." },
       { q: "Ik wil mijn zelfbouwcamper laten taxeren. Waar moet ik op letten?", a: "Zorg dat alle facturen van de inbouw beschikbaar zijn. De taxateur beoordeelt de opbouw apart van het onderstel. Beide onderdelen worden meegenomen in de waardebepaling. Erik komt op locatie, ook voor zelfbouwcampers." },
-      { q: "Moet ik met mijn camper naar jullie toe komen?", a: "Nee. Erik komt op locatie, door heel Nederland." },
+      { q: "Moet ik met mijn camper naar jullie toe komen?", a: "Nee. Erik komt op locatie, in het grootste gedeelte van Nederland." },
       { q: "Ik wil mijn expeditiecamper laten taxeren. Waar moet ik op letten?", a: "Expeditiecampers zijn vaak uniek en komen niet voor in standaard koerslijsten. Een fysieke inspectie is essentieel om de waarde correct vast te stellen. Zorg dat je documentatie hebt van aangebrachte aanpassingen en accessoires." },
       { q: "Ik wil mijn camper verhuren. Waaraan moet ik denken?", a: "Bij verhuur stellen sommige verzekeraars aanvullende eisen aan het taxatierapport. Een geldig rapport is ook bij verhuur belangrijk, zodat de waarde bij schade of diefstal goed is vastgelegd. Informeer bij je verzekeraar naar de specifieke voorwaarden." },
       { q: "Ik wil mijn bestelauto ombouwen naar een camper. Waaraan moet ik denken?", a: "Na de ombouw verandert de classificatie van het voertuig. Dat heeft gevolgen voor de verzekering, de wegenbelasting en eventueel de BPM. Laat de camper na voltooiing taxeren zodat de waarde correct is vastgelegd. Neem contact op als je vragen hebt over de BPM bij een ombouwcamper." },
@@ -129,7 +129,7 @@ const faqItems = [
     category: "Vrachtwagens",
     questions: [
       { q: "Waarom mijn vrachtwagen laten taxeren?", a: "Een vrachtwagen vertegenwoordigt vaak een aanzienlijke waarde. Zonder taxatierapport keert de verzekeraar bij schade of diefstal de dagwaarde uit, die kan afwijken van de werkelijke waarde. Met een rapport leg je de waarde vooraf vast en voorkom je discussie achteraf." },
-      { q: "Kan ik mijn vrachtwagen op locatie laten taxeren?", a: "Ja. Erik komt op locatie bij het voertuig, door heel Nederland." },
+      { q: "Kan ik mijn vrachtwagen op locatie laten taxeren?", a: "Ja. Erik komt op locatie bij het voertuig, in het grootste gedeelte van Nederland." },
       { q: "Ik heb mijn vrachtwagen WA-verzekerd. Is er dan toch een taxatierapport nodig?", a: "Een WA-verzekering dekt alleen schade aan derden, niet aan je eigen voertuig. Als je vrachtwagen wordt gestolen of total loss raakt, heb je zonder taxatierapport geen recht op een uitkering op basis van de werkelijke waarde." },
       { q: "Is het nodig tijdens de restauratieperiode van mijn vrachtwagen al een taxatierapport te laten maken?", a: "Nee. Wacht tot de restauratie klaar is. De staat op de dag van taxatie is het uitgangspunt voor de waardebepaling." },
     ],

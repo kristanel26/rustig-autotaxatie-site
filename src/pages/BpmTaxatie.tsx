@@ -44,7 +44,7 @@ const BpmTaxatie = () => {
     <div className="min-h-screen bg-background">
       <PageMeta
         title="BPM taxatie door erkend register taxateur | Automobiel Taxaties"
-        description="Laagst haalbare BPM bij import met een fysiek onderbouwd taxatierapport. Notarieel beëdigd TMV- en VRT-register taxateur, op locatie in heel Nederland. Gratis advies."
+        description="Laagst haalbare BPM bij import met een fysiek onderbouwd taxatierapport. Notarieel beëdigd TMV- en VRT-register taxateur, op locatie in het grootste gedeelte van Nederland. Gratis advies."
       />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "name": "BPM Taxatie", "provider": { "@type": "Organization", "name": "Automobiel Taxaties" }, "areaServed": "Nederland", "url": "https://www.automobieltaxaties.nl/bpm-taxatie" }} />
       <SiteHeader />

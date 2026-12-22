@@ -13,8 +13,14 @@ import heroOldtimer from "@/assets/hero-oldtimer.jpg";
 import heroFoodtruck from "@/assets/hero-foodtruck.jpg";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import eigenArtikelen from "@/data/eigenArtikelen";
 
 import BookingWizard from "@/components/BookingWizard";
+
+const laatsteNieuws = [...eigenArtikelen]
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, 3);
+const nieuwsBeelden = [heroBpm, heroOldtimer, heroFoodtruck];
 
 const diensten = [
   { title: "BPM Taxatie", sub: "Importvoertuig", href: "/bpm-taxatie", icon: FileText, accent: true },
@@ -587,7 +593,7 @@ const Index = () => {
               Waarom kiezen klanten ons?
             </h2>
             <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 'clamp(16px, 1.8vw, 19px)', fontWeight: 400, lineHeight: 1.70, color: 'rgba(255,255,255,0.72)', maxWidth: 540 }} className="mx-auto">
-              Niet omdat wij de goedkoopste zijn. Maar omdat onze rapporten standhouden bij de Belastingdienst, en dat levert klanten gemiddeld duizenden euro's op.
+              Niet omdat wij de goedkoopste zijn. Maar omdat onze rapporten standhouden bij de Belastingdienst, en dat levert klanten vaak honderden tot duizenden euro's op.
             </p>
           </div>
 
@@ -695,19 +701,16 @@ const Index = () => {
             Laatste nieuws
           </h2>
           <div className="grid md:grid-cols-3 gap-6 mb-10">
-            {[
-              { date: "12 maart 2026", label: "BPM Nieuws", title: "Nieuwe BPM-tarieven per 1 april 2026", intro: "De Belastingdienst heeft de nieuwe forfaitaire tabel gepubliceerd. Wat dit betekent voor importeurs.", image: heroBpm },
-              { date: "28 februari 2026", label: "Jurisprudentie", title: "Uitspraak rechtbank over taxatiemethode", intro: "Een recente uitspraak bevestigt de geldigheid van fysieke inspectie als grondslag voor BPM-bepaling.", image: heroOldtimer },
-              { date: "15 februari 2026", label: "Diensten", title: "Verzekeringstaxatie nu ook voor foodtrucks", intro: "Wij hebben ons dienstenaanbod uitgebreid met taxaties specifiek voor mobiele horecavoertuigen.", image: heroFoodtruck },
-            ].map((item, i) => (
-              <div
-                key={i}
-                className="card-elevated bg-white overflow-hidden group"
+            {laatsteNieuws.map((item, i) => (
+              <Link
+                key={item.slug}
+                to={`/nieuws/${item.slug}`}
+                className="card-elevated bg-white overflow-hidden group block"
                 style={{ borderRadius: 14 }}
               >
                 <div className="w-full h-[180px] overflow-hidden">
                   <img
-                    src={item.image}
+                    src={nieuwsBeelden[i]}
                     alt={item.title}
                     className="w-full h-full object-cover object-center transition-transform duration-400 group-hover:scale-[1.04]"
                     loading="lazy"
@@ -715,16 +718,16 @@ const Index = () => {
                 </div>
                 <div className="p-7">
                   <span style={{ fontSize: 10, fontWeight: 600, letterSpacing: '0.10em', textTransform: 'uppercase' as const, color: '#ff751f', marginBottom: 6, display: 'block' }}>
-                    {item.label}
+                    {item.category}
                   </span>
-                  <p className="text-xs mb-2" style={{ color: '#698db3' }}>{item.date}</p>
+                  <p className="text-xs mb-2" style={{ color: '#698db3' }}>{item.dateDisplay}</p>
                   <h3 style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, fontWeight: 600, color: '#1d3c71' }} className="mb-2">{item.title}</h3>
-                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, fontWeight: 400, lineHeight: 1.72, color: '#4a5568' }} className="mb-3 line-clamp-2">{item.intro}</p>
-                  <span className="text-sm font-medium inline-flex items-center gap-1 hover:gap-2 transition-all cursor-pointer" style={{ color: '#ff751f' }}>
+                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, fontWeight: 400, lineHeight: 1.72, color: '#4a5568' }} className="mb-3 line-clamp-2">{item.excerpt}</p>
+                  <span className="text-sm font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-all cursor-pointer" style={{ color: '#ff751f' }}>
                     Lees meer <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
           <div className="text-center">

@@ -1,3 +1,3 @@
 # Huidige taken
 
-Alle gevraagde taken zijn afgerond. De 13 tests slagen, de browsercontrole is geslaagd en de prerender-build bouwt 43 pagina's. De teksten, canonicals en WebPage-breadcrumbgegevens van de zes nieuwe adressen zijn gecontroleerd in de HTML zonder JavaScript.
+Alle gevraagde taken zijn afgerond. De homepage toont drie echte artikelen, Over ons heeft de vertrouwenssectie en het nieuwe uitklapmenu werkt op desktop en mobiel. Alle 13 tests slagen, de prerender-build bouwt 43 pagina's en de gewijzigde inhoud is gecontroleerd in de browser en in de HTML zonder JavaScript.

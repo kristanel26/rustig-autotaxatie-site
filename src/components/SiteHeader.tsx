@@ -17,13 +17,19 @@ const verzekeringSubLinks = [
   { label: "Stappenplan verzekeringstaxatie", href: "/verzekering-stappenplan" },
 ];
 
+const overOnsSubLinks = [
+  { label: "Erkenningen", href: "/erkenningen" },
+  { label: "Praktijkvoorbeelden", href: "/praktijkvoorbeelden" },
+  { label: "Klachtenregeling", href: "/klachtenregeling" },
+];
+
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "BPM Taxatie", href: "/bpm-taxatie", dropdown: "bpm" },
   { label: "Verzekeringstaxatie", href: "/verzekeringstaxatie", dropdown: "verzekering" },
   { label: "WEV Taxatie", href: "/wev-taxatie" },
   
-  { label: "Over ons", href: "/over-ons" },
+  { label: "Over ons", href: "/over-ons", dropdown: "overons" },
   { label: "FAQ", href: "/faq" },
   { label: "Nieuws", href: "/nieuws" },
   { label: "Contact", href: "/contact" },
@@ -35,6 +41,7 @@ const SiteHeader = () => {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const bpmDropdownRef = useRef<HTMLDivElement>(null);
+  const overOnsDropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -47,7 +54,8 @@ const SiteHeader = () => {
     const handleClickOutside = (e: MouseEvent) => {
       if (
         dropdownRef.current && !dropdownRef.current.contains(e.target as Node) &&
-        bpmDropdownRef.current && !bpmDropdownRef.current.contains(e.target as Node)
+        bpmDropdownRef.current && !bpmDropdownRef.current.contains(e.target as Node) &&
+        overOnsDropdownRef.current && !overOnsDropdownRef.current.contains(e.target as Node)
       ) {
         setOpenDropdown(null);
       }
@@ -64,6 +72,7 @@ const SiteHeader = () => {
   const isActive = (href: string) => location.pathname === href;
   const isVerzekeringActive = verzekeringSubLinks.some(s => location.pathname === s.href);
   const isBpmActive = bpmSubLinks.some(s => location.pathname === s.href);
+  const isOverOnsActive = overOnsSubLinks.some(s => location.pathname === s.href);
 
   return (
     <>
@@ -106,9 +115,9 @@ const SiteHeader = () => {
           {/* Desktop nav */}
           <nav className="hidden xl:flex items-center gap-0.5">
             {navLinks.map((link) => {
-              const subLinks = link.dropdown === "verzekering" ? verzekeringSubLinks : link.dropdown === "bpm" ? bpmSubLinks : null;
-              const isDropdownActive = link.dropdown === "verzekering" ? isVerzekeringActive : link.dropdown === "bpm" ? isBpmActive : false;
-              const ref = link.dropdown === "bpm" ? bpmDropdownRef : link.dropdown === "verzekering" ? dropdownRef : undefined;
+              const subLinks = link.dropdown === "verzekering" ? verzekeringSubLinks : link.dropdown === "bpm" ? bpmSubLinks : link.dropdown === "overons" ? overOnsSubLinks : null;
+              const isDropdownActive = link.dropdown === "verzekering" ? isVerzekeringActive : link.dropdown === "bpm" ? isBpmActive : link.dropdown === "overons" ? isOverOnsActive : false;
+              const ref = link.dropdown === "bpm" ? bpmDropdownRef : link.dropdown === "verzekering" ? dropdownRef : link.dropdown === "overons" ? overOnsDropdownRef : undefined;
 
               return subLinks ? (
                 <div key={link.href} className="relative" ref={ref}>
@@ -188,13 +197,14 @@ const SiteHeader = () => {
         {mobileOpen && (
           <nav className="xl:hidden mt-3 pb-4 border-t border-border pt-4 space-y-1">
             {navLinks.map((link) => {
-              const subLinks = link.dropdown === "verzekering" ? verzekeringSubLinks : link.dropdown === "bpm" ? bpmSubLinks : null;
+              const subLinks = link.dropdown === "verzekering" ? verzekeringSubLinks : link.dropdown === "bpm" ? bpmSubLinks : link.dropdown === "overons" ? overOnsSubLinks : null;
+              const isDropdownActive = link.dropdown === "overons" && isOverOnsActive;
               return subLinks ? (
                 <div key={link.href}>
                   <Link
                     to={link.href}
                     className={`block px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                      isActive(link.href)
+                      isActive(link.href) || isDropdownActive
                         ? "text-[hsl(var(--primary))] bg-secondary"
                         : "text-foreground/70 hover:text-[hsl(var(--primary))] hover:bg-secondary"
                     }`}

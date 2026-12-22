@@ -4,7 +4,7 @@ import PageMeta from "@/components/PageMeta";
 import UspBar from "@/components/UspBar";
 import CertificationBar from "@/components/CertificationBar";
 import { Link } from "react-router-dom";
-import { Phone, Car, Shield, Scale, Wrench, ArrowRight } from "lucide-react";
+import { Phone, Car, Shield, Scale, Wrench, ArrowRight, FileText, BookOpen } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import erikPhoto from "@/assets/erik-over-ons.png";
@@ -34,6 +34,30 @@ const diensten = [
   },
 ];
 
+const vertrouwen = [
+  {
+    icon: Shield,
+    title: "Erkend en geregistreerd",
+    text: "Erik staat ingeschreven bij Federatie TMV en het VRT Register en werkt volgens hun eisen.",
+    link: "Bekijk onze erkenningen",
+    href: "/erkenningen",
+  },
+  {
+    icon: FileText,
+    title: "Praktijkvoorbeelden",
+    text: "Echte rapporten, zonder klantgegevens: zie wat een taxatie in de praktijk oplevert.",
+    link: "Bekijk de voorbeelden",
+    href: "/praktijkvoorbeelden",
+  },
+  {
+    icon: BookOpen,
+    title: "Wat is een erkend taxateur?",
+    text: "Lees waar een taxatierapport voor de BPM aan moet voldoen.",
+    link: "Lees het artikel",
+    href: "/nieuws/erkend-taxateur-bpm-tegenbewijs",
+  },
+];
+
 const OverOns = () => {
   return (
     <div className="min-h-screen bg-white">
@@ -45,7 +69,7 @@ const OverOns = () => {
       <Breadcrumbs items={[{ label: "Over ons" }]} />
 
       {/* ── HERO with background image ── */}
-      <section className="relative overflow-hidden flex items-center" style={{ height: 420, minHeight: 420, maxHeight: 420 }}>
+      <section className="relative overflow-hidden flex items-center py-12 md:py-0 md:h-[480px] md:max-h-[480px]" style={{ minHeight: 480 }}>
         <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${heroOverOns})`, objectPosition: 'center top' }} />
         <div className="absolute inset-0" style={{ background: 'rgba(29,60,113,0.75)' }} />
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 w-full">
@@ -62,9 +86,9 @@ const OverOns = () => {
             Automobiel Taxaties
           </h1>
           <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 17, color: 'rgba(255,255,255,0.9)', lineHeight: 1.7, maxWidth: 560, marginTop: 16 }}>
-            Automobiel Taxaties is Erik Elderson. Erkend taxateur voor BPM, verzekeringstaxatie, WEV-taxatie en schadevaststelling, werkzaam in het grootste gedeelte van Nederland.
+            Wij zijn een erkend taxatiebureau voor BPM, verzekeringstaxatie, WEV-taxatie en schadevaststelling. Persoonlijk, onafhankelijk en werkzaam in het grootste gedeelte van Nederland.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3">
+          <div className="flex flex-col sm:flex-row gap-3" style={{ marginTop: 32 }}>
             <Link to="/contact">
               <button
                 className="inline-flex items-center gap-2 font-semibold text-white text-sm rounded-md transition-colors"
@@ -189,6 +213,63 @@ const OverOns = () => {
                 06 50694978
               </button>
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── VERTROUWEN BLOK ── */}
+      <section className="py-16 md:py-24" style={{ background: '#f7f8fa' }}>
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <div className="mx-auto mb-3" style={{ width: 40, height: 3, background: '#ff751f' }} />
+            <p
+              className="mb-3"
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontSize: 11,
+                fontWeight: 700,
+                letterSpacing: '0.15em',
+                textTransform: 'uppercase',
+                color: '#ff751f',
+              }}
+            >
+              VERTROUWEN
+            </p>
+            <h2
+              className="font-bold"
+              style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(28px, 3.5vw, 40px)', lineHeight: 1.15, color: '#1d3c71' }}
+            >
+              Waarom je ons kunt vertrouwen
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {vertrouwen.map((item) => (
+              <div
+                key={item.href}
+                className="bg-white rounded-[10px] p-6 transition-all duration-200 hover:-translate-y-1"
+                style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.07)' }}
+              >
+                <div
+                  className="w-12 h-12 rounded-lg flex items-center justify-center mb-5"
+                  style={{ background: '#EBF2FB' }}
+                >
+                  <item.icon className="w-6 h-6" style={{ color: '#1d3c71' }} />
+                </div>
+                <h3 className="font-semibold text-lg mb-2" style={{ color: '#1d3c71' }}>{item.title}</h3>
+                <p className="mb-4" style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, lineHeight: 1.7, color: '#4a5568' }}>
+                  {item.text}
+                </p>
+                <Link
+                  to={item.href}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold hover:gap-2.5 transition-all"
+                  style={{ color: '#ff751f' }}
+                >
+                  {item.link}
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            ))}
           </div>
         </div>
       </section>
