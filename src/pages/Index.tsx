@@ -26,7 +26,7 @@ const diensten = [
   { title: "BPM Taxatie", sub: "Importvoertuig", href: "/bpm-taxatie", icon: FileText, accent: true },
   { title: "WEV Taxatie", sub: "Fiscale waardebepaling", href: "/wev-taxatie", icon: ScaleIcon },
   { title: "Oldtimer Taxatie", sub: "Klassieke voertuigen", href: "/oldtimer-taxatie", icon: Clock },
-  { title: "Youngtimer Taxatie", sub: "Voertuigen vanaf 15 jaar", href: "/youngtimer-taxatie", icon: Car },
+  { title: "Youngtimer Taxatie", sub: "Vanaf 15 jaar, fiscaal vanaf 16", href: "/youngtimer-taxatie", icon: Car },
   { title: "Camper Taxatie", sub: "Campermarkt specialist", href: "/camper-taxatie", icon: Bus },
   { title: "Motor Taxatie", sub: "Motorfietsen", href: "/motor-taxatie", icon: Bike },
   { title: "Foodtruck Taxatie", sub: "Mobiele horeca", href: "/foodtruck-taxatie", icon: UtensilsCrossed },

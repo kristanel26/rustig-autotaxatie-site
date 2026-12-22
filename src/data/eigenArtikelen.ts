@@ -21,6 +21,73 @@ const contactZin = "Bel of WhatsApp 06 50694978 of mail naar algemeen@automobiel
 
 const eigenArtikelen: EigenArtikel[] = [
   {
+    slug: "rechtbank-50-procent-schade-bpm",
+    title: "Rechtbank: 50% van de schade telt mee voor de BPM, niet 31%",
+    date: "2026-12-22",
+    dateDisplay: "22 december 2026",
+    category: "Jurisprudentie",
+    excerpt: "Rechtbank Noord-Nederland houdt bij drie gebruikte auto's rekening met 50% van de schadebedragen in plaats van het vaste percentage van 31%. Wat betekent dat voor jouw BPM-aangifte?",
+    blokken: [
+      {
+        alineas: [
+          "Wie een gebruikte auto met schade importeert, mag die schade meenemen in de BPM. Sinds 2023 rekent de Belastingdienst daarbij met een vast percentage: 31% van de herstelkosten telt mee als waardevermindering. Rechtbank Noord-Nederland heeft in een nieuwe uitspraak voor drie auto's 50% aangehouden.",
+        ],
+      },
+      {
+        kop: "Wat oordeelde de rechtbank?",
+        alineas: [
+          "De inspecteur had naheffingsaanslagen opgelegd, omdat hij uitging van hogere handelsinkoopwaarden en lagere schadebedragen. De rechtbank volgde de schadebedragen die Domeinen Roerende Zaken had vastgesteld, maar stelde het waardeverlies door die schade vast op 50% in plaats van 31%. Ze verwees daarbij naar een eerdere uitspraak van 29 oktober 2026, waarin de beperkingen van de tegenbewijsregeling bij het percentage van 31% onverbindend werden verklaard.",
+        ],
+      },
+      {
+        kop: "Blijft de 31% bestaan?",
+        alineas: [
+          "Ja. Het percentage van 31% blijft gelden als ondergrens waarvoor je geen extra bewijs hoeft te leveren. Wat de rechtbank wel duidelijk maakt: je moet de mogelijkheid hebben om aan te tonen dat de werkelijke waardevermindering hoger is.",
+        ],
+      },
+      {
+        kop: "Wat betekent dit voor jou?",
+        alineas: [
+          "Een goed onderbouwd taxatierapport wordt belangrijker. Schade moet zichtbaar zijn vastgelegd, met foto's, metingen en een herleidbare schadecalculatie. Let wel: dit is een uitspraak van een rechtbank, de Belastingdienst kan nog in hoger beroep gaan. Twijfel je of een taxatierapport voor jouw auto loont? Vraag dan advies aan via onze contactpagina.",
+        ],
+        links: [{ tekst: "contactpagina", pad: "/contact" }],
+      },
+    ],
+  },
+  {
+    slug: "belastingdienst-strenger-taxatierapporten-bpm",
+    title: "Belastingdienst controleert BPM-aangiften met taxatierapport strenger",
+    date: "2026-12-22",
+    dateDisplay: "22 december 2026",
+    category: "BPM nieuws",
+    excerpt: "De Belastingdienst kijkt sinds juli 2026 extra kritisch naar BPM-aangiften met een taxatierapport. Zo zorg je dat jouw rapport overeind blijft.",
+    blokken: [
+      {
+        alineas: [
+          "Doe je BPM-aangifte voor een gebruikte auto op basis van een taxatierapport? Dan krijg je sinds juli 2026 vaker te maken met een extra controle. De Belastingdienst kan je verplichten om de auto te laten zien, zodat de opgegeven schade kan worden gecontroleerd. Ook in de autobranche is dit nu een veelbesproken onderwerp.",
+        ],
+      },
+      {
+        kop: "Waarom deze extra controles?",
+        alineas: [
+          "Taxatierapporten zijn de laatste jaren regelmatig misbruikt om de BPM kunstmatig te verlagen. De Belastingdienst wil daarom zekerheid dat de schade in het rapport echt aanwezig is en dat het rapport aan alle eisen voldoet. Een rapport dat niet aan de eisen voldoet, wordt niet in behandeling genomen. Dan krijg je ook geen kenteken.",
+        ],
+      },
+      {
+        kop: "Wat kan er misgaan?",
+        alineas: [
+          "Blijkt bij een controle dat de schade lager is dan opgegeven, of klopt het rapport op andere punten niet, dan volgt een naheffing. In ernstige gevallen komt daar een boete bij. Dat risico ligt bij jou als aangever, niet bij de taxateur.",
+        ],
+      },
+      {
+        kop: "Zo voorkom je problemen",
+        alineas: [
+          "Laat je auto taxeren door een onafhankelijke, erkende taxateur die het voertuig fysiek inspecteert. Zorg dat schades met foto's, metingen en een schadecalculatie zijn vastgelegd. En laat de auto na de aangifte zes werkdagen in dezelfde staat, zodat de Belastingdienst hem kan bekijken. Bij Automobiel Taxaties werken we volgens deze eisen en kijken we vooraf eerlijk of een taxatierapport voor jouw auto zinvol is.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "wat-is-bpm",
     title: "Wat is BPM en waar staat het voor?",
     date: "2026-12-20",
