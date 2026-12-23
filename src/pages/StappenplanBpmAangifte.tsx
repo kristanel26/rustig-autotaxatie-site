@@ -85,8 +85,8 @@ const steps: { number: number; title: string; image?: string; content: React.Rea
     title: "Laat het voertuig in getaxeerde staat",
     content: (
       <>
-        <p className="mb-3">Je dient het voertuig 6 werkdagen in exact dezelfde staat te laten als op het moment van taxatie. Herstel dus geen schade, poets niet bij en voer geen wijzigingen door.</p>
-        <p className="mb-4">Let op: deze 6 werkdagen gaan pas in op de dag dat de Belastingdienst de BPM-aangifte ontvangt, niet op de dag dat jij die verstuurt.</p>
+        <p className="mb-3">Je dient het voertuig tot 6 werkdagen na de betaling van de BPM in exact dezelfde staat te laten als op het moment van taxatie. Herstel dus geen schade, poets niet bij en voer geen wijzigingen door.</p>
+        <p className="mb-4">Let op: deze 6 werkdagen gaan pas in op de dag dat je de BPM hebt betaald, niet op de dag dat je de aangifte verstuurt.</p>
         <div
           className="flex gap-3 items-start"
           style={{ background: '#EBF2FB', borderLeft: '4px solid #1d3c71', borderRadius: 8, padding: '16px 20px' }}
@@ -273,7 +273,7 @@ const StappenplanBpmAangifte = () => {
         >
           <Info className="w-6 h-6 shrink-0 mt-0.5" style={{ color: '#1d3c71' }} />
           <div className="text-sm leading-relaxed" style={{ color: '#1d3c71' }}>
-            <p className="mb-2">BPM aangiftes zijn maximaal één maand geldig na het inspectiemoment.</p>
+            <p className="mb-2">De opname voor het taxatierapport moet plaatsvinden binnen één maand voordat de RDW het voertuig keurt.</p>
             <p className="mb-2">Word je opgeroepen voor een hertaxatie, dan ben je verplicht te verschijnen. Zonder aanwezigheid wordt geen fiscaal akkoord verleend.</p>
             <p>Houd er rekening mee dat het volledige proces binnen één maand moet zijn afgerond.</p>
           </div>

@@ -59,7 +59,7 @@ const faqItems = [
       { q: "Wat heb ik nodig voor een fysieke taxatie?", a: "De buitenlandse kentekenpapieren (deel I en deel II), de aankoopfactuur en het Certificaat van Overeenstemming (CVO). Een schone en droge auto met voldoende ruimte om foto's te maken. Bij technische schade ook een diagnose van een dealer of specialist. Let op: technische schade wordt alleen meegenomen als het geen essentieel gebrek betreft." },
       { q: "Moet ik met mijn auto naar jullie toe komen?", a: "Nee. Erik komt op locatie bij het voertuig, in het grootste gedeelte van Nederland. Taxeren op ons kantoor in Druten is ook mogelijk." },
       { q: "Hoe lang duurt het voor ik mijn rapport ontvang?", a: "Een BPM-taxatierapport ontvang je binnen 3 tot 4 werkdagen na de fysieke inspectie. Een verzekeringsrapport ontvang je binnen een week na de inspectie. Je ontvangt het rapport digitaal." },
-      { q: "Hoe lang is een taxatierapport geldig?", a: "Voor de BPM-aangifte is het rapport één maand geldig. Voor verzekeringen geldt doorgaans twee tot drie jaar, vraag dit na bij jouw verzekeraar." },
+      { q: "Hoe lang is een taxatierapport geldig?", a: "Voor de BPM-aangifte moet de opname binnen één maand vóór de RDW-keuring plaatsvinden. Voor verzekeringen geldt doorgaans twee tot drie jaar, vraag dit na bij jouw verzekeraar." },
       { q: "Wat moet ik doen na ontvangst van het rapport?", a: "Print het rapport in kleur, vul de datum van de RDW-keuring in, onderteken het en voeg de aankoopfactuur toe. Stuur alles op naar: Belastingdienst, Postbus 2710, 6401 DE Heerlen." },
       { q: "Ik heb mijn BPM-aangifte digitaal ontvangen. Wat nu?", a: "Het is niet meer mogelijk om de aangifte fysiek af te geven bij de Belastingdienst. Stuur de aangifte met de bijbehorende documenten op naar: Belastingdienst, Postbus 2710, 6401 DE Heerlen." },
       { q: "Hoe herken ik een goede taxateur?", a: "Een betrouwbare taxateur is geregistreerd bij het VRT Register of de Federatie TMV. Dat betekent dat hij werkt volgens erkende richtlijnen en dat zijn rapporten worden geaccepteerd door de Belastingdienst, de RDW en verzekeraars. Erik Elderson is bij beide registers ingeschreven." },
@@ -96,8 +96,8 @@ const faqItems = [
       { q: "Waarom is een oldtimertaxatie nodig voor de verzekering?", a: "Bij schade of diefstal keert de verzekeraar zonder taxatierapport de dagwaarde uit. Bij oldtimers ligt die vaak ver onder de werkelijke marktwaarde. Met een rapport stel je de waarde vooraf vast conform Artikel 7:960 BW, zodat je bij calamiteiten krijgt waar je recht op hebt." },
       { q: "Wat is een patinalook bij een oldtimer?", a: "Patina is de natuurlijke veroudering van lak en materialen door gebruik en leeftijd. Authentieke patina kan bij sommige oldtimers juist waardeverhogend zijn ten opzichte van een volledig gerestaureerde auto. Dit wordt meegenomen in de waardebepaling." },
       { q: "Ik heb mijn oldtimer WA-verzekerd. Is taxeren toch zinvol?", a: "Ja. Een WA-verzekering dekt geen schade aan je eigen voertuig. Zonder rapport heb je bij eigen schade of diefstal geen recht op een uitkering op basis van de werkelijke waarde." },
-      { q: "Wat is een youngtimer?", a: "Een youngtimer is een auto tussen de 15 en 30 jaar oud. Zakelijk interessant omdat je 35% bijtelling betaalt over de dagwaarde in plaats van de catalogusprijs." },
-      { q: "Waarom is rijden in een youngtimer zakelijk interessant?", a: "Je betaalt 35% bijtelling over de werkelijke dagwaarde in plaats van de oorspronkelijke catalogusprijs. Bij een hoge catalogusprijs maar lage dagwaarde levert dat een aanzienlijke belastingbesparing op." },
+      { q: "Wat is een youngtimer?", a: "Een youngtimer is een auto tussen de 15 en 30 jaar oud. Zakelijk interessant omdat je 35% bijtelling (in 2026 en 2027; vanaf 2028 gelden een hogere leeftijdsgrens en een ander percentage) betaalt over de dagwaarde in plaats van de catalogusprijs.", link: { tekst: "Bekijk het overzicht per jaar", pad: "/fiscale-waarde-youngtimer" } },
+      { q: "Waarom is rijden in een youngtimer zakelijk interessant?", a: "Je betaalt 35% bijtelling (in 2026 en 2027; vanaf 2028 gelden een hogere leeftijdsgrens en een ander percentage) over de werkelijke dagwaarde in plaats van de oorspronkelijke catalogusprijs. Bij een hoge catalogusprijs maar lage dagwaarde levert dat een aanzienlijke belastingbesparing op.", link: { tekst: "Bekijk het overzicht per jaar", pad: "/fiscale-waarde-youngtimer" } },
       { q: "Hoe vaak moet ik mijn youngtimer laten taxeren?", a: "Doorgaans elke twee tot drie jaar voor de verzekering. Voor de bijtelling zodra de waarde significant veranderd is." },
       { q: "Ik ga mijn oldtimer restaureren. Moet ik nu al een taxatierapport laten maken?", a: "Nee, wacht tot de restauratie klaar is. De staat op de dag van taxatie is het uitgangspunt. Zijn er tussentijds grote investeringen gedaan? Laat de auto dan opnieuw taxeren om onderverzekering te voorkomen." },
       { q: "Hoe importeer ik een oldtimer van buiten de EU?", a: "Bij import van een oldtimer ouder dan 30 jaar ben je vrijgesteld van douanerecht. Je betaalt wel 21% btw en bent BPM verschuldigd als het voertuig jonger is dan 17,5 jaar. Laat de exportdocumenten opmaken door een lokale douane-expediteur. Neem contact op voor specifiek advies." },
@@ -111,7 +111,7 @@ const faqItems = [
   {
     category: "WEV-taxatie",
     questions: [
-      { q: "Wat is een WEV-taxatie?", a: "WEV staat voor Werkelijke Economische Waarde. Het is de marktwaarde van een voertuig op een specifiek moment, vastgesteld door een erkend taxateur. Wordt gebruikt als grondslag voor bijtelling, overgang zakelijk/privé, erfenis of echtscheiding." },
+      { q: "Wat is een WEV-taxatie?", a: "WEV staat voor waarde in het economisch verkeer. Het is de marktwaarde van een voertuig op een specifiek moment, vastgesteld door een erkend taxateur. Wordt gebruikt als grondslag voor bijtelling, overgang zakelijk/privé, erfenis of echtscheiding." },
       { q: "Wanneer heb ik een WEV-taxatierapport nodig?", a: "Bij overgang van een voertuig van zakelijk naar privé of andersom, bij inbreng in een onderneming, bij erfenis of boedelverdeling, of voor de bijtelling van een youngtimer." },
       { q: "Kan mijn boekhouder de WEV ook vaststellen?", a: "Nee. Jouw boekhouder verwerkt de cijfers, maar is niet bevoegd om de waarde vast te stellen. Dat is een taak voor een erkend registertaxateur." },
       { q: "Wat is een erkend taxateur?", a: "Een erkend taxateur is ingeschreven bij een officieel register zoals het VRT Register of de Federatie TMV. Hij werkt volgens erkende richtlijnen en levert rapporten die worden geaccepteerd door de Belastingdienst, de RDW en verzekeraars. Erik Elderson is bij beide registers ingeschreven. Erik Elderson is notarieel beëdigd TMV Register Taxateur en Register Taxateur VRT, en erkend door de FEHAC. Voor een BPM-taxatierapport eist de Belastingdienst bovendien dat de taxateur onafhankelijk is en het voertuig fysiek heeft opgenomen." },
@@ -342,6 +342,14 @@ const FAQ = () => {
                           <div style={{ padding: '0 24px 20px 24px' }}>
                             <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: '#4a5568', lineHeight: 1.7 }}>
                               {item.a}
+                              {item.link && (
+                                <>
+                                  {" "}
+                                  <Link to={item.link.pad} className="font-semibold underline underline-offset-4" style={{ color: '#1d3c71' }}>
+                                    {item.link.tekst}
+                                  </Link>
+                                </>
+                              )}
                             </p>
                           </div>
                         </div>

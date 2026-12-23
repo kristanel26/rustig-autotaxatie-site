@@ -28,7 +28,7 @@ const blokken: TekstBlok[] = [
     alineas: [
       "Het taxatierapport bevat een omschrijving van het voertuig, de vastgestelde waarde en het gehanteerde waardebegrip. Het rapport wordt uitsluitend opgesteld voor de opdrachtgever en voor het daarin genoemde doel. Derden kunnen aan het rapport geen rechten ontlenen.",
       "De taxateur bepaalt de waarde naar beste kennis op de datum van de taxatie. De taxateur geeft geen garantie dat een derde partij, waaronder de Belastingdienst of een verzekeraar, de vastgestelde waarde overneemt.",
-      "Een rapport dat wordt gebruikt voor een BPM-aangifte is één maand geldig, gerekend vanaf de datum van het rapport.",
+      "Voor een BPM-aangifte moet de fysieke opname door de taxateur plaatsvinden binnen één maand voordat de RDW het voertuig keurt.",
     ],
   },
   {

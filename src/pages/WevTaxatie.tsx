@@ -52,8 +52,8 @@ const WevTaxatie = () => {
   return (
     <div className="min-h-screen bg-background">
       <PageMeta
-        title="WEV Taxatie | Werkelijke Economische Waarde | Automobiel Taxaties"
-        description="De werkelijke economische waarde van jouw voertuig bepalen voor de Belastingdienst. Onafhankelijk, verdedigbaar en erkend rapport."
+        title="WEV Taxatie | Waarde in het Economisch Verkeer | Automobiel Taxaties"
+        description="De waarde in het economisch verkeer van jouw voertuig bepalen voor de Belastingdienst. Onafhankelijk, verdedigbaar en erkend rapport."
       />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "name": "WEV Taxatie", "provider": { "@type": "Organization", "name": "Automobiel Taxaties" }, "areaServed": "Nederland", "url": "https://www.automobieltaxaties.nl/wev-taxatie" }} />
       <SiteHeader />
@@ -65,7 +65,7 @@ const WevTaxatie = () => {
         ctaText="WEV-taxatie aanvragen"
         onCtaClick={scrollToForm}
         heroImage={serviceWev}
-        heroAlt="WEV taxatie werkelijke economische waarde voertuig"
+        heroAlt="WEV taxatie waarde in het economisch verkeer voertuig"
         heroImagePosition="center 20%"
         compact
       />
@@ -185,7 +185,7 @@ const WevTaxatie = () => {
                 Zakelijk rijden in een youngtimer? De WEV bepaalt je bijtelling.
               </h2>
               <p className="text-[15px] leading-relaxed mb-4" style={{ color: '#4a5568' }}>
-                Een youngtimer is een auto van 15 jaar of ouder. Voor zakelijke rijders geldt een bijzondere bijtellingsregeling: in plaats van de gebruikelijke bijtelling over de cataloguswaarde, betaal je slechts 35% bijtelling over de WEV, de actuele dagwaarde van het voertuig.
+                Een youngtimer is een auto van 15 jaar of ouder. Voor zakelijke rijders geldt een bijzondere bijtellingsregeling: in plaats van de gebruikelijke bijtelling over de cataloguswaarde, betaal je slechts 35% bijtelling (2026 en 2027) over de WEV, de actuele dagwaarde van het voertuig.
               </p>
               <p className="text-[15px] leading-relaxed mb-5" style={{ color: '#4a5568' }}>
                 Hoe lager de WEV, hoe lager je maandelijkse bijtelling. Een correct en erkend WEV-taxatierapport is verplicht om deze regeling te mogen toepassen. Zonder rapport kan de Belastingdienst de bijtelling op basis van de cataloguswaarde berekenen, wat aanzienlijk duurder uitpakt.
@@ -208,7 +208,7 @@ const WevTaxatie = () => {
                 <div className="space-y-1 text-[13px]" style={{ color: '#4a5568' }}>
                   <p>Cataloguswaarde: € 75.000</p>
                   <p>Bijtelling: 22% over € 75.000</p>
-                  <p className="font-bold" style={{ color: '#c0392b' }}>Bijtelling per jaar: € 16.500</p>
+                  <p className="font-bold" style={{ color: '#c0392b' }}>Bruto bijtelling per jaar: € 16.500</p>
                 </div>
               </div>
 
@@ -217,18 +217,18 @@ const WevTaxatie = () => {
                 <p className="font-semibold text-[14px] mb-2" style={{ color: '#1d3c71' }}>Youngtimer (zelfde auto, 16 jaar oud)</p>
                 <div className="space-y-1 text-[13px]" style={{ color: '#4a5568' }}>
                   <p>WEV (getaxeerde dagwaarde): € 8.000</p>
-                  <p>Bijtelling: 35% over € 8.000</p>
-                  <p className="font-bold" style={{ color: '#1d7a3a' }}>Bijtelling per jaar: € 2.800</p>
+                  <p>Bijtelling: 35% (2026 en 2027) over € 8.000</p>
+                  <p className="font-bold" style={{ color: '#1d7a3a' }}>Bruto bijtelling per jaar: € 2.800</p>
                 </div>
               </div>
 
               <div className="pt-4" style={{ borderTop: '1px solid #ff751f' }}>
                 <p className="font-bold text-[16px]" style={{ color: '#ff751f' }}>
-                  Verschil: ruim € 13.700 per jaar minder bijtelling.
+                  Verschil: € 13.700 lagere bruto bijtelling per jaar.
                 </p>
               </div>
               <p className="text-[11px] mt-3" style={{ color: '#999' }}>
-                Dit is een indicatief rekenvoorbeeld. De werkelijke besparing hangt af van de WEV en je belastingschijf.
+                Dit is een indicatief rekenvoorbeeld. De bruto bijtelling is het bedrag dat bij je inkomen wordt opgeteld, niet de belasting die je betaalt.
               </p>
             </div>
           </div>

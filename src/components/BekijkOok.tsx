@@ -25,7 +25,7 @@ const allServices: Record<string, CrossLink> = {
   "WEV Taxatie": {
     label: "WEV Taxatie",
     href: "/wev-taxatie",
-    description: "Bepaal de werkelijke economische waarde voor fiscale doeleinden.",
+    description: "Bepaal de waarde in het economisch verkeer voor fiscale doeleinden.",
     icon: Scale,
   },
   "Schadevaststelling": {

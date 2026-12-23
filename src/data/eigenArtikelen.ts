@@ -22,7 +22,7 @@ const contactZin = "Bel of WhatsApp 06 50694978 of mail naar algemeen@automobiel
 const eigenArtikelen: EigenArtikel[] = [
   {
     slug: "rechtbank-50-procent-schade-bpm",
-    title: "Rechtbank: 50% van de schade telt mee voor de BPM, niet 31%",
+    title: "Rechtbank houdt in drie BPM-zaken 50% van de schade aan in plaats van 31%",
     date: "2026-12-22",
     dateDisplay: "22 december 2026",
     category: "Jurisprudentie",
@@ -36,13 +36,13 @@ const eigenArtikelen: EigenArtikel[] = [
       {
         kop: "Wat oordeelde de rechtbank?",
         alineas: [
-          "De inspecteur had naheffingsaanslagen opgelegd, omdat hij uitging van hogere handelsinkoopwaarden en lagere schadebedragen. De rechtbank volgde de schadebedragen die Domeinen Roerende Zaken had vastgesteld, maar stelde het waardeverlies door die schade vast op 50% in plaats van 31%. Ze verwees daarbij naar een eerdere uitspraak van 29 oktober 2026, waarin de beperkingen van de tegenbewijsregeling bij het percentage van 31% onverbindend werden verklaard.",
+          "De inspecteur had naheffingsaanslagen opgelegd, omdat hij uitging van hogere handelsinkoopwaarden en lagere schadebedragen. De rechtbank volgde de schadebedragen die Domeinen Roerende Zaken had vastgesteld en stelde het waardeverlies door die schade in deze zaken in goede justitie vast op 50% in plaats van 31%. Daarbij verwees de rechtbank naar haar eerdere uitspraak van 29 oktober 2026 (ECLI:NL:RBNNE:2026:4639), waarin zij oordeelde dat de beperkingen van de tegenbewijsregeling bij het percentage van 31% onverbindend zijn.",
         ],
       },
       {
-        kop: "Blijft de 31% bestaan?",
+        kop: "Is 50% nu de norm?",
         alineas: [
-          "Ja. Het percentage van 31% blijft gelden als ondergrens waarvoor je geen extra bewijs hoeft te leveren. Wat de rechtbank wel duidelijk maakt: je moet de mogelijkheid hebben om aan te tonen dat de werkelijke waardevermindering hoger is.",
+          "Nee. Het forfaitaire percentage van 31% blijft gelden. De 50% is in deze specifieke zaken door de rechtbank vastgesteld en is geen algemene regel. Wie vindt dat de waardevermindering door schade hoger is, moet dat met goed tegenbewijs aannemelijk maken.",
         ],
       },
       {
@@ -51,6 +51,11 @@ const eigenArtikelen: EigenArtikel[] = [
           "Een goed onderbouwd taxatierapport wordt belangrijker. Schade moet zichtbaar zijn vastgelegd, met foto's, metingen en een herleidbare schadecalculatie. Let wel: dit is een uitspraak van een rechtbank, de Belastingdienst kan nog in hoger beroep gaan. Twijfel je of een taxatierapport voor jouw auto loont? Vraag dan advies aan via onze contactpagina.",
         ],
         links: [{ tekst: "contactpagina", pad: "/contact" }],
+      },
+      {
+        alineas: [
+          "Bron: Rechtbank Noord-Nederland, 29 oktober 2026, ECLI:NL:RBNNE:2026:4639.",
+        ],
       },
     ],
   },
@@ -82,7 +87,7 @@ const eigenArtikelen: EigenArtikel[] = [
       {
         kop: "Zo voorkom je problemen",
         alineas: [
-          "Laat je auto taxeren door een onafhankelijke, erkende taxateur die het voertuig fysiek inspecteert. Zorg dat schades met foto's, metingen en een schadecalculatie zijn vastgelegd. En laat de auto na de aangifte zes werkdagen in dezelfde staat, zodat de Belastingdienst hem kan bekijken. Bij Automobiel Taxaties werken we volgens deze eisen en kijken we vooraf eerlijk of een taxatierapport voor jouw auto zinvol is.",
+          "Laat je auto taxeren door een onafhankelijke, erkende taxateur die het voertuig fysiek inspecteert. Zorg dat schades met foto's, metingen en een schadecalculatie zijn vastgelegd. Houd de auto tot zes werkdagen na de betaling van de BPM ongewijzigd beschikbaar, in de staat die bij de RDW-keuring is gemeld, zodat de Belastingdienst hem kan bekijken. Bij Automobiel Taxaties werken we volgens deze eisen en kijken we vooraf eerlijk of een taxatierapport voor jouw auto zinvol is.",
         ],
       },
     ],
@@ -161,7 +166,7 @@ const eigenArtikelen: EigenArtikel[] = [
       {
         kop: "Wat moet er verder in het rapport staan?",
         alineas: [
-          "De taxateur verklaart dat hij de waarde naar waarheid heeft vastgesteld na een grondige fysieke opname van de auto. Het rapport vermeldt de datum, de begintijd en de eindtijd van die opname, en de naam en het adres van de taxateur. De opname mag niet langer dan één maand vóór de goedkeuring door de RDW hebben plaatsgevonden. Na de BPM-aangifte moet de auto nog zes werkdagen beschikbaar blijven voor een eventuele controle.",
+          "De taxateur verklaart dat hij de waarde naar waarheid heeft vastgesteld na een grondige fysieke opname van de auto. Het rapport vermeldt de datum, de begintijd en de eindtijd van die opname, en de naam en het adres van de taxateur. De opname mag niet langer dan één maand vóór de goedkeuring door de RDW hebben plaatsgevonden. De auto moet tot zes werkdagen na de betaling van de BPM ongewijzigd beschikbaar blijven, in de staat die bij de RDW-keuring is gemeld, voor een eventuele controle.",
         ],
       },
       {

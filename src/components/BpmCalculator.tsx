@@ -1,6 +1,14 @@
-import { useState, useEffect } from "react";
+import { useId, useState } from "react";
 import { Link } from "react-router-dom";
 import erikInspectie from "@/assets/erik-inspectie-overons.jpg";
+import {
+  berekenBpmIndicatie,
+  BPM_TARIEVEN_2026,
+  FORFAITAIRE_TABEL,
+  vandaagIso,
+  type Brandstof,
+  type BpmUitkomst,
+} from "@/lib/bpm";
 
 const fuelOptions = [
   { value: "benzine", label: "Benzine" },
@@ -9,17 +17,21 @@ const fuelOptions = [
   { value: "elektrisch", label: "Volledig elektrisch" },
 ];
 
-function calcRestBpm(bpmDate: string, co2Val: string) {
-  const co2 = parseInt(co2Val);
-  if (!bpmDate || isNaN(co2) || co2 <= 0) return null;
-  const today = new Date();
-  const regDate = new Date(bpmDate);
-  const monthsDiff = (today.getFullYear() - regDate.getFullYear()) * 12 + (today.getMonth() - regDate.getMonth());
-  const afschrijving = Math.min(Math.max(monthsDiff * 0.8, 0), 90);
-  const bruto = co2 * 25;
-  const rest = Math.round(bruto * (1 - afschrijving / 100));
-  return { restBpm: rest, afschrijving: Math.round(afschrijving), co2Used: co2 };
-}
+const euro = (bedrag: number) =>
+  `€ ${bedrag.toLocaleString("nl-NL", {
+    minimumFractionDigits: Number.isInteger(bedrag) ? 0 : 2,
+    maximumFractionDigits: 2,
+  })}`;
+
+const veldKlasse =
+  "w-full px-4 py-2.5 rounded-lg border border-border text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--primary))] focus:border-transparent";
+
+const Regel = ({ label, waarde }: { label: string; waarde: string }) => (
+  <div className="flex items-baseline justify-between gap-4 text-sm">
+    <span style={{ color: "#4a5568" }}>{label}</span>
+    <span className="font-semibold whitespace-nowrap" style={{ color: "#1d3c71" }}>{waarde}</span>
+  </div>
+);
 
 interface BpmCalculatorProps {
   /** Show the advice card on the right (default true) */
@@ -29,47 +41,44 @@ interface BpmCalculatorProps {
   adviceText?: string;
   adviceButtonText?: string;
   adviceImage?: string;
+  /** Hoogte van de foto boven de advieskaart in pixels (standaard 220) */
+  adviceImageHeight?: number;
 }
 
 const BpmCalculator = ({
   showAdviceCard = true,
   adviceTitle = "Twijfel je na de berekening?",
-  adviceText = "Wij bepalen de laagst haalbare BPM voor jouw specifieke voertuig. Vraag gratis advies aan.",
+  adviceText = "Wij kijken gratis welke route voor jouw auto het beste onderbouwd is: forfaitaire tabel, koerslijst of taxatierapport.",
   adviceButtonText = "Gratis advies aanvragen",
+  adviceImage = erikInspectie,
+  adviceImageHeight = 220,
 }: BpmCalculatorProps) => {
-  const [bpmDate, setBpmDate] = useState("");
-  const [bpmFuel, setBpmFuel] = useState("benzine");
-  const [bpmCo2Nedc, setBpmCo2Nedc] = useState("");
-  const [bpmCo2Wltp, setBpmCo2Wltp] = useState("");
-  const [bpmResult, setBpmResult] = useState<null | {
-    restBpm: number;
-    afschrijving: number;
-    method: string;
-    co2Used: number;
-  }>(null);
+  const id = useId();
+  const [toelating, setToelating] = useState("");
+  const [brandstof, setBrandstof] = useState<Brandstof>("benzine");
+  const [co2, setCo2] = useState("");
+  const [onder3000Km, setOnder3000Km] = useState(false);
+  const [rdwDatum, setRdwDatum] = useState("");
+  // De uitkomst hoort bij de invoer van het moment van berekenen: elke wijziging wist haar.
+  const [uitkomst, setUitkomst] = useState<BpmUitkomst | null>(null);
 
-  useEffect(() => {
-    const nedc = bpmCo2Nedc ? calcRestBpm(bpmDate, bpmCo2Nedc) : null;
-    const wltp = bpmCo2Wltp ? calcRestBpm(bpmDate, bpmCo2Wltp) : null;
-    if (!nedc && !wltp) {
-      setBpmResult(null);
-      return;
-    }
-    let best;
-    if (nedc && wltp) {
-      best = nedc.restBpm <= wltp.restBpm ? { ...nedc, method: "NEDC" } : { ...wltp, method: "WLTP" };
-    } else if (nedc) {
-      best = { ...nedc, method: "NEDC" };
-    } else {
-      best = { ...wltp!, method: "WLTP" };
-    }
-    setBpmResult({
-      restBpm: best.restBpm,
-      afschrijving: best.afschrijving,
-      method: best.method,
-      co2Used: best.co2Used,
-    });
-  }, [bpmDate, bpmCo2Nedc, bpmCo2Wltp]);
+  const wijzig = <T,>(zet: (waarde: T) => void) => (waarde: T) => {
+    zet(waarde);
+    setUitkomst(null);
+  };
+  const elektrisch = brandstof === "elektrisch";
+
+  const bereken = () =>
+    setUitkomst(
+      berekenBpmIndicatie({
+        datumEersteToelating: toelating,
+        brandstof,
+        co2,
+        onder3000Km,
+        datumRdwKeuring: rdwDatum,
+        vandaag: vandaagIso(),
+      }),
+    );
 
   return (
     <div className={`grid ${showAdviceCard ? 'md:grid-cols-2' : ''} gap-8 items-stretch`}>
@@ -80,66 +89,121 @@ const BpmCalculator = ({
           border: '1px solid rgba(29,60,113,0.08)',
         }}
       >
-        <div className="space-y-4">
+        <form
+          className="space-y-4"
+          noValidate
+          onSubmit={(e) => {
+            e.preventDefault();
+            bereken();
+          }}
+        >
           <div>
-            <label className="block text-sm font-medium mb-1.5" style={{ color: '#1a1a1a' }}>Datum eerste toelating</label>
+            <label htmlFor={`${id}-toelating`} className="block text-sm font-medium mb-1.5" style={{ color: '#1a1a1a' }}>Datum eerste toelating</label>
             <input
+              id={`${id}-toelating`}
               type="date"
-              value={bpmDate}
-              onChange={(e) => setBpmDate(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-lg border border-border text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--primary))] focus:border-transparent"
+              value={toelating}
+              onChange={(e) => wijzig(setToelating)(e.target.value)}
+              className={veldKlasse}
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1.5" style={{ color: '#1a1a1a' }}>Brandstof</label>
+            <label htmlFor={`${id}-brandstof`} className="block text-sm font-medium mb-1.5" style={{ color: '#1a1a1a' }}>Brandstof</label>
             <select
-              value={bpmFuel}
-              onChange={(e) => setBpmFuel(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-lg border border-border text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--primary))] focus:border-transparent bg-white"
+              id={`${id}-brandstof`}
+              value={brandstof}
+              onChange={(e) => wijzig(setBrandstof)(e.target.value as Brandstof)}
+              className={`${veldKlasse} bg-white`}
             >
               {fuelOptions.map(o => (
                 <option key={o.value} value={o.value}>{o.label}</option>
               ))}
             </select>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium mb-1.5" style={{ color: '#1a1a1a' }}>CO₂ NEDC (g/km)</label>
-              <input
-                type="number"
-                value={bpmCo2Nedc}
-                onChange={(e) => setBpmCo2Nedc(e.target.value)}
-                placeholder="—"
-                className="w-full px-4 py-2.5 rounded-lg border border-border text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--primary))] focus:border-transparent"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-1.5" style={{ color: '#1a1a1a' }}>CO₂ WLTP (g/km)</label>
-              <input
-                type="number"
-                value={bpmCo2Wltp}
-                onChange={(e) => setBpmCo2Wltp(e.target.value)}
-                placeholder="—"
-                className="w-full px-4 py-2.5 rounded-lg border border-border text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--primary))] focus:border-transparent"
-              />
-            </div>
+          <div>
+            <label htmlFor={`${id}-co2`} className="block text-sm font-medium mb-1.5" style={{ color: '#1a1a1a' }}>CO2-uitstoot (g/km) zoals vermeld op het kentekenbewijs, veld V.7</label>
+            <input
+              id={`${id}-co2`}
+              type="number"
+              min={0}
+              inputMode="numeric"
+              value={elektrisch ? "0" : co2}
+              disabled={elektrisch}
+              onChange={(e) => wijzig(setCo2)(e.target.value)}
+              className={`${veldKlasse} disabled:bg-[#f7f8fa] disabled:text-[#698db3]`}
+            />
           </div>
-          <p className="text-xs" style={{ color: '#698db3' }}>
-            Vul NEDC en of WLTP in. Wij rekenen automatisch met de gunstigste waarde. De waarde staat op het kentekenbewijs of het Certificaat van Overeenstemming.
-          </p>
-          {bpmResult && (
-            <div className="p-5 rounded-xl" style={{ background: 'rgba(29,60,113,0.04)', border: '1px solid rgba(29,60,113,0.10)' }}>
-              <p className="text-sm mb-1" style={{ color: '#698db3' }}>Indicatie rest-BPM</p>
-              <p className="heading-display text-[32px] font-bold" style={{ color: '#1a1a1a' }}>€ {bpmResult.restBpm.toLocaleString('nl-NL')}</p>
-              <p className="text-sm mt-2" style={{ color: '#698db3' }}>Afschrijvingspercentage: {bpmResult.afschrijving}%</p>
-              <p className="text-sm mt-2" style={{ color: '#1d3c71' }}>Gerekend met de gunstigste CO₂-waarde ({bpmResult.method}: {bpmResult.co2Used} g/km).</p>
-              <p className="text-xs mt-3" style={{ color: '#698db3', opacity: 0.6 }}>Dit is een indicatie. Voor een exacte berekening met juridische onderbouwing, vraag een taxatierapport aan.</p>
-            </div>
-          )}
-          <button className="btn-cta w-full text-center">
+          <label className="flex items-start gap-3 text-sm cursor-pointer" style={{ color: '#1a1a1a' }}>
+            <input
+              type="checkbox"
+              checked={onder3000Km}
+              onChange={(e) => wijzig(setOnder3000Km)(e.target.checked)}
+              className="mt-0.5 h-4 w-4 shrink-0"
+              style={{ accentColor: '#1d3c71' }}
+            />
+            Kilometerstand lager dan 3.000 km
+          </label>
+          <div>
+            <label htmlFor={`${id}-rdw`} className="block text-sm font-medium mb-1.5" style={{ color: '#1a1a1a' }}>
+              Datum RDW-keuring <span className="font-normal" style={{ color: '#698db3' }}>(optioneel, leeg is vandaag)</span>
+            </label>
+            <input
+              id={`${id}-rdw`}
+              type="date"
+              value={rdwDatum}
+              onChange={(e) => wijzig(setRdwDatum)(e.target.value)}
+              className={veldKlasse}
+            />
+          </div>
+          <button type="submit" className="btn-cta w-full text-center">
             Bereken BPM
           </button>
-        </div>
+          <div aria-live="polite">
+            {uitkomst && uitkomst.ok === false && (
+              <p role="alert" className="p-4 rounded-xl text-sm" style={{ background: '#EBF2FB', color: '#1d3c71', border: '1px solid rgba(29,60,113,0.15)' }}>
+                {uitkomst.melding}
+              </p>
+            )}
+            {uitkomst && uitkomst.ok === true && (
+              <div data-testid="bpm-uitkomst" className="p-5 rounded-xl" style={{ background: 'rgba(29,60,113,0.04)', border: '1px solid rgba(29,60,113,0.10)' }}>
+                {uitkomst.alsNieuw ? (
+                  <>
+                    <p className="text-sm mb-1" style={{ color: '#698db3' }}>Bruto BPM (tarief 2026)</p>
+                    <p className="heading-display text-[32px] font-bold" style={{ color: '#1a1a1a' }}>{euro(uitkomst.bruto)}</p>
+                    {uitkomst.dieseltoeslag > 0 && (
+                      <div className="mt-3"><Regel label="Waarvan dieseltoeslag" waarde={euro(uitkomst.dieseltoeslag)} /></div>
+                    )}
+                    <p className="text-sm mt-3" style={{ color: '#1d3c71', lineHeight: 1.6 }}>
+                      Onder 3.000 km kan de Belastingdienst de auto als nieuw beschouwen. Dan geldt geen afschrijving. Vraag ons advies voor jouw situatie.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-sm mb-1" style={{ color: '#698db3' }}>Indicatie rest-BPM</p>
+                    <p className="heading-display text-[32px] font-bold" style={{ color: '#1a1a1a' }}>{euro(uitkomst.restBpm!)}</p>
+                    <div className="mt-4 pt-4 space-y-2" style={{ borderTop: '1px solid rgba(29,60,113,0.10)' }}>
+                      <Regel label="Bruto BPM (tarief 2026)" waarde={euro(uitkomst.bruto)} />
+                      <Regel label="Waarvan dieseltoeslag" waarde={euro(uitkomst.dieseltoeslag)} />
+                      <Regel label="Gebruiksduur" waarde={`${uitkomst.maanden} ${uitkomst.maanden === 1 ? "maand" : "maanden"}`} />
+                      <Regel
+                        label="Afschrijving volgens de forfaitaire tabel"
+                        waarde={`${uitkomst.afschrijvingPercentage!.toLocaleString("nl-NL", { maximumFractionDigits: 2 })}%`}
+                      />
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
+          </div>
+          <p className="text-xs" style={{ color: '#698db3', lineHeight: 1.6 }}>
+            Indicatie op basis van het BPM-tarief 2026 en de forfaitaire tabel van de Belastingdienst. Bij een koerslijst of taxatierapport kan de uitkomst anders zijn, en in sommige gevallen mag met een historisch tarief worden gerekend. Deze calculator is niet geschikt voor bestelauto's, motoren en campers. Aan deze indicatie kunnen geen rechten worden ontleend.{" "}
+            Bronnen:{" "}
+            <a href={BPM_TARIEVEN_2026.bron} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: '#1d3c71' }}>BPM-tarief personenauto</a>{" "}
+            en{" "}
+            <a href={FORFAITAIRE_TABEL.bron} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: '#1d3c71' }}>forfaitaire tabel</a>{" "}
+            (Belastingdienst).
+          </p>
+        </form>
       </div>
 
       {showAdviceCard && (
@@ -147,9 +211,9 @@ const BpmCalculator = ({
           className="rounded-[14px] overflow-hidden flex flex-col self-stretch"
           style={{ boxShadow: '0 4px 24px rgba(29,60,113,0.12)' }}
         >
-          <div className="w-full h-[220px] overflow-hidden flex-shrink-0">
+          <div className="w-full overflow-hidden flex-shrink-0" style={{ height: adviceImageHeight }}>
             <img
-              src={erikInspectie}
+              src={adviceImage}
               alt="Erik Elderson fotografeert een auto tijdens taxatie"
               className="w-full h-full object-cover"
               style={{ objectPosition: '70% 20%' }}

@@ -110,7 +110,7 @@ const Praktijkvoorbeelden = () => {
       <section className="py-14 md:py-16 px-6 md:px-8 bg-background">
         <div className="container-wide">
           <div className="mb-10 max-w-3xl">
-            <p className="uppercase text-[12px] font-semibold tracking-[0.15em] mb-2" style={{ color: "#ff751f" }}>WERKELIJKE ECONOMISCHE WAARDE</p>
+            <p className="uppercase text-[12px] font-semibold tracking-[0.15em] mb-2" style={{ color: "#ff751f" }}>WAARDE IN HET ECONOMISCH VERKEER</p>
             <h2 className="heading-display text-2xl md:text-3xl font-bold mb-4" style={{ color: "#1d3c71" }}>WEV taxatie: verder dan de koerslijst</h2>
             <p className="text-[15px] leading-relaxed" style={{ color: "#4a5568" }}>De waarde in het economisch verkeer volgt uit de inspectie. Die kan boven of onder de koerslijst uitkomen.</p>
           </div>

@@ -25,7 +25,7 @@ const diensten = [
   {
     icon: Scale,
     title: "WEV Taxatie",
-    text: "Werkelijke economische waardebepaling voor zakelijke doeleinden, aankoop, verkoop of geschillen. Onafhankelijk en officieel erkend.",
+    text: "Bepaling van de waarde in het economisch verkeer voor zakelijke doeleinden, aankoop, verkoop of geschillen. Onafhankelijk en officieel erkend.",
   },
   {
     icon: Wrench,
