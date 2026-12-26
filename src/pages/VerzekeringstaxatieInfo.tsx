@@ -26,7 +26,7 @@ const VerzekeringstaxatieInfo = () => {
   };
 
   const waaromCards = [
-    { icon: Shield, title: "Geen discussie achteraf", desc: "De waarde staat vooraf vast in het rapport." },
+    { icon: Shield, title: "Duidelijkheid vooraf", desc: "Wanneer jouw verzekeraar een geldige vaste taxatiewaarde in de polis accepteert, vormt die waarde bij een gedekte schade of diefstal het uitgangspunt voor de afhandeling." },
     { icon: CheckCircle, title: "Uitkering op werkelijke waarde", desc: "Niet op dagwaarde, maar op de getaxeerde waarde." },
     { icon: ClipboardCheck, title: "Waarde vastgelegd op basis van staat", desc: "Inclusief aanpassingen, opties en gebruik." },
     { icon: ThumbsUp, title: "Geaccepteerd door verzekeraars", desc: "Ons rapport voldoet aan de eisen van alle grote verzekeraars." },

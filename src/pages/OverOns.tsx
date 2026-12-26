@@ -15,7 +15,7 @@ const diensten = [
   {
     icon: Car,
     title: "BPM Taxatie",
-    text: "Voor importeurs, dealers en particulieren die een gebruikt voertuig uit het buitenland invoeren. Wij stellen de laagst haalbare rest-BPM vast.",
+    text: "Voor importeurs, dealers en particulieren die een gebruikt voertuig uit het buitenland invoeren. Wij stellen een onderbouwde rest-BPM vast.",
   },
   {
     icon: Shield,

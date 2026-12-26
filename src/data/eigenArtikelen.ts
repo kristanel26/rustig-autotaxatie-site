@@ -225,46 +225,39 @@ const eigenArtikelen: EigenArtikel[] = [
   },
   {
     slug: "wegenbelasting-camper",
-    title: "Tarieven wegenbelasting voor je camper",
+    title: "Wegenbelasting voor je camper in 2026 en 2027",
     date: "2026-12-20",
     dateDisplay: "20 december 2026",
     category: "Kennisbank",
-    excerpt: "Voor campers gelden aparte tarieven voor de motorrijtuigenbelasting. Dit zijn de drie tarieven en de eisen die aan de inrichting worden gesteld.",
+    excerpt: "Voor een camper betaal je in 2026 het halftarief van de motorrijtuigenbelasting, als hij aan de voorwaarden voldoet. Vanaf 2027 bepaalt de RDW-registratie of je het kampeerautotarief krijgt.",
     blokken: [
       {
         alineas: [
-          "Koop je een camper of bouw je een bus om tot camper, dan betaal je wegenbelasting voor de camper. Omdat campers meestal niet het hele jaar worden gebruikt, is er een speciaal campertarief.",
+          "Voor een kampeerauto geldt een apart tarief voor de motorrijtuigenbelasting (mrb): het kampeerautotarief. In 2026 betaal je dan de helft van de mrb. Vanaf 1 januari 2027 verandert de manier waarop je dat tarief krijgt.",
         ],
       },
       {
-        kop: "Drie tarieven",
+        kop: "Hoe werkt het in 2026?",
         alineas: [
-          "Voor campers van 40 jaar of ouder betaal je geen motorrijtuigenbelasting.",
-          "Voor campers tot 40 jaar geldt het kwarttarief: over een periode van vier aaneengesloten tijdvakken betaal je maar één tijdvak, dus 75 procent minder motorrijtuigenbelasting. Staat de camper op naam van een bedrijf, dan geldt het halftarief.",
-          "Voor campers die bedrijfsmatig worden verhuurd geldt het halftarief: over vier aaneengesloten tijdvakken betaal je twee tijdvakken, dus 50 procent minder. Verhuur je als particulier een camper, dan geldt het kwarttarief.",
-          "Importeer je zelf een camper of bouw je een auto om tot camper, dan vraag je het bijzondere tarief zelf aan. Wij helpen je daar graag bij.",
+          "In 2026 moet je kampeerauto voldoen aan de inrichtingseisen van de Belastingdienst en vraag je het tarief zelf aan bij de Belastingdienst, met foto's als bewijs. Het woord kampeerauto op je kentekenbewijs is niet genoeg. Het tarief geldt niet met terugwerkende kracht: vraag je het aan binnen 30 dagen na registratie bij de RDW, dan geldt het vanaf die datum.",
         ],
       },
       {
-        kop: "Kampeerauto op het kentekenbewijs",
+        kop: "Wat verandert vanaf 2027?",
         alineas: [
-          "Om in aanmerking te komen voor het campertarief moet op het kentekenbewijs deel I staan dat het om een kampeerauto gaat (inrichting kampeerwagen). Die vermelding krijg je als je omgebouwde camper door de RDW-keuring komt.",
+          "Vanaf 1 januari 2027 kun je het kampeerautotarief niet meer aanvragen bij de Belastingdienst. Heeft de RDW je voertuig de aanduiding speciale doeleinden SA gegeven, dan krijg je het tarief automatisch. Staat die aanduiding er niet bij, dan betaal je het tarief van de voertuigcategorie. Wil je dan toch het kampeerautotarief, dan moet je het voertuig bij de RDW laten keuren.",
         ],
       },
       {
-        kop: "Eisen aan ombouw en inrichting",
+        kop: "Wat moet je nu doen?",
         alineas: [
-          "De binnenruimte moet een rechthoekig blok kunnen bevatten van minimaal 170 cm hoog, 200 cm lang en 90 cm breed. De binnenruimte is de ruimte achter de bestuurders- en bijrijdersplaats, met de stoelen in de achterste stand.",
-          "In de binnenruimte moeten minimaal twee vaste zitplaatsen zijn. Dat mogen de bestuurders- en bijrijdersstoel zijn, als die kunnen draaien zodat ze in de binnenruimte bruikbaar zijn. Er moet een vaste tafel zijn, die wel eenvoudig verwijderbaar mag zijn.",
-          "Er moeten slaapplaatsen zijn voor minimaal twee personen. Die mogen met de zitplaatsen worden gemaakt, maar niet met de stoelen van bestuurder en bijrijder. Een tweepersoonsslaapplaats is minimaal 180 cm lang en 110 cm breed; bij afzonderlijke slaapplaatsen zijn er minstens twee van minimaal 180 cm lang en 60 cm breed.",
-          "Verder zijn minimaal twee vaste, afsluitbare opbergplaatsen nodig, een vast keukenblok met een werkblad van minimaal 60 cm hoog en een ingebouwde watervoorziening met spoelbak, kraan en afvoer, en een vast ingebouwde kookgelegenheid. Dat mag een vaste magnetron zijn die stroom krijgt uit een energiebron in de camper. Alle voorzieningen moeten op een normale manier vanuit de binnenruimte bereikbaar en bruikbaar zijn.",
-          "Bussen met een afwijkende hoogte, zoals de Volkswagen T4, komen onder voorwaarden ook in aanmerking voor het kwarttarief. Meer informatie vind je op de website van de Belastingdienst.",
+          "Controleer via de kentekencheck van de RDW of je camper de aanduiding SA heeft. Let op: dit gaat over de motorrijtuigenbelasting. Voor de BPM gelden eigen regels voor kampeerauto's. Twijfel je of je camper aan de eisen voldoet, of wil je je camper laten taxeren? Neem dan contact op via onze contactpagina.",
         ],
+        links: [{ tekst: "contactpagina", pad: "/contact" }],
       },
       {
-        kop: "Wat kost een camper aan wegenbelasting",
         alineas: [
-          "Het exacte bedrag hangt af van onder meer de gewichtsklasse, de brandstof, de fijnstoftoeslag, de provincie waar de eigenaar woont en of de camper bedrijfsmatig wordt verhuurd. Met de rekentool van de Belastingdienst bereken je precies wat je betaalt.",
+          "Bron: Belastingdienst, kampeerauto en motorrijtuigenbelasting, en veranderingen in vrijstellingen en bijzondere tarieven mrb vanaf januari 2027.",
         ],
       },
     ],

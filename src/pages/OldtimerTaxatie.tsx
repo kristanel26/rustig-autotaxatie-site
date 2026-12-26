@@ -91,7 +91,7 @@ const OldtimerTaxatie = () => {
               <div className="flex items-center justify-center rounded-full mb-4 mx-auto" style={{ width: 48, height: 48, background: 'rgba(255,255,255,0.15)' }}>
                 <Info className="w-6 h-6 text-white" />
               </div>
-              <p className="text-white font-bold text-[18px] text-center leading-[1.4] mb-4">De waarde staat vooraf vast. Geen discussie bij schade of diefstal.</p>
+              <p className="text-white font-bold text-[18px] text-center leading-[1.4] mb-4">De waarde staat vooraf vast, als je verzekeraar die vaste taxatiewaarde accepteert.</p>
               <div className="mb-5" style={{ borderBottom: '1px solid rgba(255,255,255,0.2)' }} />
               <div className="space-y-3 mb-6">
                 {[

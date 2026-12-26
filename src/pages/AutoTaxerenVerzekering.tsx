@@ -13,7 +13,7 @@ const AutoTaxerenVerzekering = () => (
   >
     <KennisSectie titel="Waarom een taxatie voor je verzekering?" alineas={[
       "Zonder taxatie keert een verzekeraar bij total loss of diefstal meestal de dagwaarde uit. Die wordt na de schade bepaald en valt vaak lager uit dan je verwacht. Bij een auto die bijzonder, goed onderhouden of zeldzaam is, kan dat verschil groot zijn.",
-      "Met een taxatierapport volgens artikel 7:960 van het Burgerlijk Wetboek ligt de waarde vooraf vast. Neemt je verzekeraar het rapport op in de polis, dan is die getaxeerde waarde het uitgangspunt bij schade. Over de waarde hoeft dan geen discussie meer te ontstaan.",
+      "Met een taxatierapport volgens artikel 7:960 van het Burgerlijk Wetboek ligt de waarde vooraf vast. Neemt je verzekeraar het rapport op in de polis, dan is die getaxeerde waarde het uitgangspunt bij schade. Dekking, eigen risico, acceptatie en geldigheidsduur hangen af van de polisvoorwaarden.",
     ]} />
     <KennisSectie titel="Wanneer heb je een verzekeringstaxatie nodig?" kaartjes={[
       "Je verzekert een oldtimer, youngtimer of klassieker op taxatiewaarde",

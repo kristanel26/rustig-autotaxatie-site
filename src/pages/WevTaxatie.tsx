@@ -36,7 +36,7 @@ const OrangeCheck = ({ text }: { text: string }) => (
 const wanneerNodigCards = [
   { icon: ArrowLeftRight, label: "Zakelijk naar privé", desc: "Wil je als ondernemer je zakelijke auto naar privé overbrengen? Een WEV-taxatierapport bepaalt de juiste overdrachtsprijs en voorkomt discussies met de Belastingdienst." },
   { icon: ArrowRightLeft, label: "Privé naar zakelijk", desc: "Zet je een privéauto op de zaak? Dan is de WEV de grondslag voor de verrekening van het privégebruik. Een taxatierapport zorgt voor een correcte en verdedigbare administratie." },
-  { icon: Car, label: "Youngtimer zakelijk rijden", desc: "Rijd je zakelijk in een auto van 15 jaar of ouder? Dan betaal je bijtelling over de WEV in plaats van de cataloguswaarde. Een lagere WEV betekent direct minder bijtelling. Een taxatierapport onderbouwt deze waarde tegenover de Belastingdienst." },
+  { icon: Car, label: "Youngtimer zakelijk rijden", desc: "Rijd je zakelijk in een youngtimer (in 2026 vanaf 16 jaar, in 2027 vanaf 17 jaar)? Dan betaal je bijtelling over de WEV in plaats van de cataloguswaarde. Een lagere WEV betekent direct minder bijtelling. Een taxatierapport onderbouwt deze waarde tegenover de Belastingdienst." },
   { icon: Building2, label: "BV en DGA", desc: "Draag je als directeur-grootaandeelhouder een voertuig over van je BV naar privé of omgekeerd? De Belastingdienst vereist een objectieve waardebepaling door een erkend taxateur voor een correcte en transparante boeking." },
   { icon: Scale, label: "Erfenis en scheiding", desc: "Zijn er voertuigen betrokken bij een erfenis of echtscheiding? Een WEV-taxatie geeft een heldere, objectieve waardebepaling die zorgt voor een eerlijke boedelverdeling zonder discussies tussen de betrokken partijen." },
   { icon: ShieldCheck, label: "Controle voorkomen", desc: "Een objectief taxatierapport van een erkend taxateur is je beste bescherming bij een boekencontrole. De Belastingdienst accepteert geen zelf bepaalde of geschatte waardes." },
@@ -185,7 +185,7 @@ const WevTaxatie = () => {
                 Zakelijk rijden in een youngtimer? De WEV bepaalt je bijtelling.
               </h2>
               <p className="text-[15px] leading-relaxed mb-4" style={{ color: '#4a5568' }}>
-                Een youngtimer is een auto van 15 jaar of ouder. Voor zakelijke rijders geldt een bijzondere bijtellingsregeling: in plaats van de gebruikelijke bijtelling over de cataloguswaarde, betaal je slechts 35% bijtelling (2026 en 2027) over de WEV, de actuele dagwaarde van het voertuig.
+                Fiscaal is een youngtimer in 2026 een auto vanaf 16 jaar en in 2027 vanaf 17 jaar. Voor zakelijke rijders geldt een bijzondere bijtellingsregeling: in plaats van de gebruikelijke bijtelling over de cataloguswaarde, betaal je slechts 35% bijtelling (2026 en 2027) over de WEV, de actuele dagwaarde van het voertuig.
               </p>
               <p className="text-[15px] leading-relaxed mb-5" style={{ color: '#4a5568' }}>
                 Hoe lager de WEV, hoe lager je maandelijkse bijtelling. Een correct en erkend WEV-taxatierapport is verplicht om deze regeling te mogen toepassen. Zonder rapport kan de Belastingdienst de bijtelling op basis van de cataloguswaarde berekenen, wat aanzienlijk duurder uitpakt.
@@ -268,7 +268,7 @@ const WevTaxatie = () => {
               </div>
               <h3 className="font-bold text-[16px] mb-3" style={{ color: '#1d3c71' }}>Scheiding: objectieve waarde bij boedelverdeling</h3>
               <p className="text-[14px] leading-relaxed mb-4" style={{ color: '#4a5568' }}>
-                Gaan jullie uit elkaar en zijn er voertuigen onderdeel van de boedel? Een onafhankelijke WEV-taxatie zorgt voor een transparante en juridisch verdedigbare waardebepaling. Geen discussie over wat de auto waard is. Een erkend taxateur stelt dit objectief vast.
+                Gaan jullie uit elkaar en zijn er voertuigen onderdeel van de boedel? Een onafhankelijke WEV-taxatie zorgt voor een transparante en juridisch verdedigbare waardebepaling. Een onderbouwde waarde waar alle partijen op kunnen terugvallen. Een erkend taxateur stelt dit objectief vast.
               </p>
               <ul className="space-y-2">
                 <OrangeCheck text="Onafhankelijk en objectief vastgestelde waarde" />

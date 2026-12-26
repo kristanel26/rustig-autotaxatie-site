@@ -240,7 +240,7 @@ const CamperInformatieformulier = () => {
                         </Select>
                       </div>
                     </div>
-                    <TogItem k="kwarttarief" label="Kwart-tarief al aangevraagd?" />
+                    <TogItem k="kwarttarief" label="Kampeerautotarief (mrb) al aangevraagd?" />
                   </AccordionContent>
                 </AccordionItem>
 

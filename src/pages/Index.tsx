@@ -196,7 +196,11 @@ const Index = () => {
           <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 16, fontWeight: 400, lineHeight: 1.70, color: '#4a5568', maxWidth: 540 }} className="mb-8">
             Gebruik onze calculator voor een eerste indicatie van de BPM-kosten bij import. Let op: een berekening is geen taxatie en biedt geen juridische onderbouwing.
           </p>
-          <BpmCalculator adviceImage={erikInspectie} adviceImageHeight={260} />
+          <BpmCalculator
+            adviceImage={erikInspectie}
+            adviceImageHeight={260}
+            adviceText="Wij kijken gratis welke route voor jouw auto het beste onderbouwd is."
+          />
         </div>
       </section>
 
@@ -271,7 +275,7 @@ const Index = () => {
                 Je hebt altijd direct contact met Erik zelf. Hij verzorgt de opname, stelt het rapport op en is je aanspreekpunt. Duidelijk en zonder tussenpersonen.
               </p>
               <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, fontWeight: 400, lineHeight: 1.75, color: 'rgba(255,255,255,0.78)' }}>
-                De rapporten worden opgesteld met het oog op gebruik richting Belastingdienst, verzekeraar of andere betrokken partijen. Zodat je vooraf zekerheid hebt en achteraf geen discussie.
+                De rapporten worden opgesteld met het oog op gebruik richting Belastingdienst, verzekeraar of andere betrokken partijen. Zo heb je vooraf duidelijkheid over de waarde.
               </p>
             </div>
 

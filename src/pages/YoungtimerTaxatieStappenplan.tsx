@@ -27,7 +27,7 @@ const steps: { number: number; title: string; image: string; content: React.Reac
     image: stepYoungtimerAanvraag,
     title: "Aanvraag indienen",
     content: (
-      <p>Vul het aanvraagformulier in of bel ons. Geef merk, type, bouwjaar en kilometerstand van jouw youngtimer door. Een youngtimer is 15 jaar of ouder, dus controleer ook de eerste tenaamstelling.</p>
+      <p>Vul het aanvraagformulier in of bel ons. Geef merk, type, bouwjaar en kilometerstand van jouw youngtimer door. Verzekeraars noemen een auto vanaf ongeveer 15 jaar een youngtimer, dus controleer ook de eerste tenaamstelling.</p>
     ),
   },
   {
