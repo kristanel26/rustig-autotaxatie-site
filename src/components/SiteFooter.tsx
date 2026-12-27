@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import NieuwsbriefForm from "@/components/NieuwsbriefForm";
-import logo from "@/assets/logo-automobiel-taxaties.png";
+import logoWit from "@/assets/logo-wit.png.asset.json";
 
 const dienstenLinks = [
   { label: "BPM Taxatie", href: "/bpm-taxatie" },
@@ -61,7 +61,7 @@ const SiteFooter = () => {
             {/* Column 1 - About */}
             <div className="border-b border-white/10 pb-8 md:border-0 md:pb-0 flex flex-col items-start">
               
-              <img src={logo} alt="Automobiel Taxaties" className="h-[52px] w-auto mb-5 brightness-0 invert opacity-100" />
+              <img src={logoWit.url} alt="Automobiel Taxaties" className="h-12 w-auto mb-5" />
               <p className="text-white/70 text-sm leading-relaxed mb-6 text-left">
                 Erkend taxatiebureau voor BPM, verzekering en waardebepaling. Werkzaam in het grootste gedeelte van Nederland vanuit Druten.
               </p>

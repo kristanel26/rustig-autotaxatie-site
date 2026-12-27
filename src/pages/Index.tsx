@@ -63,6 +63,7 @@ const Index = () => {
         "name": "Automobiel Taxaties",
         "description": "Erkend taxatiebureau voor BPM, verzekeringstaxatie en WEV-taxatie. Werkzaam in het grootste gedeelte van Nederland.",
         "url": "https://www.automobieltaxaties.nl",
+        "logo": "https://www.automobieltaxaties.nl/beeldmerk.png",
         "telephone": "+31650694978",
         "email": "algemeen@automobieltaxaties.nl",
         "sameAs": [

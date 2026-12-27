@@ -103,12 +103,11 @@ const SiteHeader = () => {
         }`}
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <Link to="/" className="flex items-center group">
+          <Link to="/" className="flex items-center group shrink-0">
             <img
               src={logo}
               alt="Automobiel Taxaties"
-              style={{ width: 140, height: 'auto' }}
-              className="transition-all duration-300 group-hover:opacity-80"
+              className="h-9 xl:h-11 w-auto max-w-none shrink-0 transition-all duration-300 group-hover:opacity-80"
             />
           </Link>
 
@@ -169,7 +168,7 @@ const SiteHeader = () => {
 
           <div className="hidden xl:flex items-center gap-3">
             {/* Google Reviews badge */}
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-md" style={{ border: '1px solid #e2e8f0' }}>
+            <div className="hidden 2xl:flex items-center gap-2 px-3.5 py-1.5 rounded-md" style={{ border: '1px solid #e2e8f0' }}>
               <span style={{ color: '#ff751f', fontSize: 13, letterSpacing: -1 }}>★★★★★</span>
               <div>
                 <span className="block text-sm font-bold" style={{ color: '#1a1a1a', lineHeight: 1 }}>4,5</span>
