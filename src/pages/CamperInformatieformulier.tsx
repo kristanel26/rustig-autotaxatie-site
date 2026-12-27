@@ -240,7 +240,10 @@ const CamperInformatieformulier = () => {
                         </Select>
                       </div>
                     </div>
-                    <TogItem k="kwarttarief" label="Kampeerautotarief (mrb) al aangevraagd?" />
+                    <div className="space-y-1.5">
+                      <TogItem k="kwarttarief" label="Staat bij de RDW de aanduiding speciale doeleinden SA?" />
+                      <p className="text-xs text-muted-foreground">Sinds 2027 krijgt een camper het kampeerautotarief automatisch als de RDW hem met deze aanduiding registreert. Weet je het niet, laat dit dan uit, wij kijken het na.</p>
+                    </div>
                   </AccordionContent>
                 </AccordionItem>
 
