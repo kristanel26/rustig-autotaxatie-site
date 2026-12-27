@@ -36,6 +36,12 @@ const PageMeta = ({ title, description }: PageMetaProps) => {
     setMeta("og:url", `https://www.automobieltaxaties.nl${pathname}`, true);
     setMeta("og:site_name", "Automobiel Taxaties", true);
     setMeta("og:locale", "nl_NL", true);
+    setMeta("og:image", "https://www.automobieltaxaties.nl/og-image.jpg", true);
+    setMeta("og:image:width", "1200", true);
+    setMeta("og:image:height", "630", true);
+    setMeta("og:image:type", "image/jpeg", true);
+    setMeta("og:image:alt", "Automobiel Taxaties, erkend taxatiebureau", true);
+    setMeta("twitter:image", "https://www.automobieltaxaties.nl/og-image.jpg");
 
     // Canonical URL
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
