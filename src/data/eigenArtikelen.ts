@@ -21,6 +21,77 @@ const contactZin = "Bel of WhatsApp 06 50694978 of mail naar algemeen@automobiel
 
 const eigenArtikelen: EigenArtikel[] = [
   {
+    slug: "beleidsbesluit-bpm-2027-taxatierapport-bij-aangifte",
+    title: "Beleidsbesluit BPM 2027: taxatierapport moet klaar zijn bij aangifte",
+    date: "2026-12-28",
+    dateDisplay: "28 december 2026",
+    category: "BPM nieuws",
+    excerpt: "Op 1 januari 2027 gaat een nieuw Beleidsbesluit Wet BPM 1992 in. Wil je de BPM baseren op een taxatierapport, dan moet je die keuze al bij de aangifte maken.",
+    blokken: [
+      {
+        alineas: [
+          "Het ministerie van Financiën heeft het Beleidsbesluit Wet BPM 1992 geactualiseerd. In dit besluit staat hoe de Belastingdienst de BPM-regels in de praktijk toepast. Het nieuwe besluit gaat in op 1 januari 2027 en vervangt het besluit van 5 december 2024.",
+        ],
+      },
+      {
+        kop: "Geen taxatierapport achteraf",
+        alineas: [
+          "Voor een gebruikte importauto mag je de BPM verlagen voor de waardevermindering. Dat kan met de forfaitaire tabel (de standaard afschrijvingstabel van de Belastingdienst), met een koerslijst of met een taxatierapport. Het nieuwe besluit sluit aan op een uitspraak van de Hoge Raad, de hoogste rechter in Nederland, van 3 oktober 2025.",
+          "Kies je voor de taxatiemethode, dan moet je dat al bij de aangifte doen. Een taxatierapport dat pas wordt opgesteld na het belastbare feit, meestal de inschrijving in het kentekenregister, volstaat niet. Achteraf overstappen naar de taxatiemethode is dus niet mogelijk.",
+        ],
+      },
+      {
+        kop: "Zes standpunten van de Kennisgroep Auto ingetrokken",
+        alineas: [
+          "De Kennisgroep Auto van de Belastingdienst publiceert standpunten over lastige vragen rond autobelastingen. In december heeft zij zes standpunten ingetrokken. Drie daarvan staan nu in het nieuwe beleidsbesluit, waaronder de teruggaaf van BPM bij export van een bestelauto ouder dan vijf jaar en de afschrijving voor schadeverleden.",
+          "Bij de andere drie bieden de wet of uitspraken van de Hoge Raad inmiddels genoeg duidelijkheid, bijvoorbeeld over het gebruik van de koerslijst EurotaxGlass's. Ook goed om te weten: vraag je bij export te laat om teruggaaf van BPM, dan kan dat onder voorwaarden toch nog.",
+        ],
+      },
+      {
+        kop: "Wat betekent dit voor jou?",
+        alineas: [
+          "Regel je taxatierapport voordat je de BPM-aangifte doet, niet erna. Een rapport dat je pas laat maken als er een naheffingsaanslag komt (extra belasting die de Belastingdienst achteraf oplegt), is geen basis meer om alsnog over te stappen naar de taxatiemethode. Twijfel je welke methode voor jouw auto de laagste BPM oplevert? Vraag dan advies aan via onze contactpagina.",
+        ],
+        links: [{ tekst: "contactpagina", pad: "/contact" }],
+      },
+    ],
+  },
+  {
+    slug: "verhuisboedelvrijstelling-vervalt-bpm-berekening",
+    title: "Verhuisboedelvrijstelling vervalt: zo wordt de BPM berekend",
+    date: "2026-12-28",
+    dateDisplay: "28 december 2026",
+    category: "BPM nieuws",
+    excerpt: "Verhuis je met je auto naar Nederland en verkoop je hem binnen twaalf maanden? Dan is alsnog BPM verschuldigd. De Kennisgroep Auto legt uit naar welke datum die BPM wordt berekend.",
+    blokken: [
+      {
+        alineas: [
+          "Verhuis je vanuit het buitenland naar Nederland, dan kun je je auto onder voorwaarden zonder BPM op Nederlands kenteken zetten. Dat heet de verhuisboedelvrijstelling. Op 21 december 2026 heeft de Kennisgroep Auto van de Belastingdienst een standpunt gepubliceerd over wat er gebeurt als je niet langer aan de voorwaarden voldoet.",
+        ],
+      },
+      {
+        kop: "Om welke situatie gaat het?",
+        alineas: [
+          "In de voorgelegde situatie is een auto na een verhuizing met de vrijstelling in Nederland ingeschreven. Binnen twaalf maanden wordt de auto overgedragen aan een ander. Door die overdracht wordt niet meer aan de voorwaarden voldaan en is alsnog BPM verschuldigd.",
+        ],
+      },
+      {
+        kop: "Welke datum telt?",
+        alineas: [
+          "Volgens de Kennisgroep Auto wordt de BPM berekend naar de datum waarop niet langer aan de voorwaarden wordt voldaan, in dit geval de datum van overdracht. De vermindering voor een gebruikte auto loopt vanaf de eerste ingebruikneming tot die overdracht. Daarbij gaat de Belastingdienst uit van de staat van de auto op het moment van overdracht.",
+        ],
+      },
+      {
+        kop: "Wat betekent dit voor jou?",
+        alineas: [
+          "Ben je van plan je auto kort na je verhuizing te verkopen, houd dan rekening met BPM. Omdat de staat van de auto op de overdrachtsdatum telt, kan een taxatierapport dat de werkelijke waarde op dat moment vastlegt het verschil maken.",
+          "Een standpunt van de Kennisgroep is een uitleg van de Belastingdienst en geen uitspraak van een rechter. Wil je weten wat dit voor jouw auto betekent? Vraag dan advies aan via onze contactpagina.",
+        ],
+        links: [{ tekst: "contactpagina", pad: "/contact" }],
+      },
+    ],
+  },
+  {
     slug: "rechtbank-50-procent-schade-bpm",
     title: "Rechtbank houdt in drie BPM-zaken 50% van de schade aan in plaats van 31%",
     date: "2026-12-22",
