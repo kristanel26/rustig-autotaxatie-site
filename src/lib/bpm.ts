@@ -35,6 +35,27 @@ export const BPM_TARIEVEN_2026: BpmTarieven = {
   diesel: { grens: 69, perGram: 114.83 },
 };
 
+export const BPM_TARIEVEN_2027: BpmTarieven = {
+  geldigVanaf: "2027-01-01",
+  geldigTot: "2027-12-31",
+  bron: "https://zoek.officielebekendmakingen.nl/stcrt-2026-41510.html#d17e451",
+  schijven: [
+    { van: 0, tot: 76, vast: 705, perGram: 2 },
+    { van: 76, tot: 98, vast: 857, perGram: 86 },
+    { van: 98, tot: 137, vast: 2749, perGram: 188 },
+    { van: 137, tot: 152, vast: 10081, perGram: 309 },
+    { van: 152, tot: null, vast: 14716, perGram: 618 },
+  ],
+  diesel: { grens: 68, perGram: 119.56 },
+};
+
+export const BPM_TARIEFJAREN: BpmTarieven[] = [BPM_TARIEVEN_2026, BPM_TARIEVEN_2027];
+
+export function tariefVoorDatum(iso: string): BpmTarieven | null {
+  if (!leesDatum(iso)) return null;
+  return BPM_TARIEFJAREN.find((tarieven) => iso >= tarieven.geldigVanaf && iso <= tarieven.geldigTot) ?? null;
+}
+
 export interface AfschrijvingsBand {
   vanafMaand: number;
   basis: number;
@@ -69,7 +90,7 @@ export const MELDING_DATUM_NA_RDW = "De datum eerste toelating kan niet na de da
 export const MELDING_GEEN_TARIEF =
   "De BPM-tarieven voor dit jaar zijn nog niet in de calculator verwerkt. Vraag gratis advies aan.";
 export const MELDING_TARIEF_VERLEDEN =
-  "Deze calculator rekent alleen met het BPM-tarief van 2026. Vraag gratis advies aan.";
+  "Deze calculator rekent alleen met de BPM-tarieven van 2026 en 2027. Vraag gratis advies aan.";
 
 const naarCenten = (bedrag: number) => Math.round(bedrag * 100) / 100;
 
@@ -142,6 +163,8 @@ export type BpmUitkomst =
       maanden: number | null;
       afschrijvingPercentage: number | null;
       restBpm: number | null;
+      tariefjaar: number;
+      tariefBron: string;
     };
 
 export function berekenBpmIndicatie(invoer: BpmInvoer): BpmUitkomst {
@@ -164,12 +187,18 @@ export function berekenBpmIndicatie(invoer: BpmInvoer): BpmUitkomst {
     if (toelating > berekendatum) return { ok: false, melding: MELDING_DATUM_NA_RDW };
   }
 
-  if (!leesDatum(berekendatum) || berekendatum > BPM_TARIEVEN_2026.geldigTot) return { ok: false, melding: MELDING_GEEN_TARIEF };
-  if (berekendatum < BPM_TARIEVEN_2026.geldigVanaf) return { ok: false, melding: MELDING_TARIEF_VERLEDEN };
+  const tarieven = tariefVoorDatum(berekendatum);
+  if (!tarieven) {
+    if (leesDatum(berekendatum) && berekendatum < BPM_TARIEFJAREN[0].geldigVanaf) {
+      return { ok: false, melding: MELDING_TARIEF_VERLEDEN };
+    }
+    return { ok: false, melding: MELDING_GEEN_TARIEF };
+  }
 
-  const { bruto, dieseltoeslag } = berekenBrutoBpm(co2, invoer.brandstof);
+  const { bruto, dieseltoeslag } = berekenBrutoBpm(co2, invoer.brandstof, tarieven);
+  const tariefgegevens = { tariefjaar: Number(tarieven.geldigVanaf.slice(0, 4)), tariefBron: tarieven.bron };
   if (invoer.onder3000Km) {
-    return { ok: true, bruto, dieseltoeslag, alsNieuw: true, maanden: null, afschrijvingPercentage: null, restBpm: null };
+    return { ok: true, bruto, dieseltoeslag, alsNieuw: true, maanden: null, afschrijvingPercentage: null, restBpm: null, ...tariefgegevens };
   }
 
   const maanden = begonnenMaanden(toelating, berekendatum)!;
@@ -183,5 +212,6 @@ export function berekenBpmIndicatie(invoer: BpmInvoer): BpmUitkomst {
     afschrijvingPercentage,
     // Gehele getallen (centen en honderdsten van procenten) voorkomen afrondingsfouten.
     restBpm: Math.round((Math.round(bruto * 100) * (10000 - Math.round(afschrijvingPercentage * 100))) / 10000) / 100,
+    ...tariefgegevens,
   };
 }

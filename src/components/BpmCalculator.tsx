@@ -165,10 +165,11 @@ const BpmCalculator = ({
               </p>
             )}
             {uitkomst && uitkomst.ok === true && (
+              <>
               <div data-testid="bpm-uitkomst" className="p-5 rounded-xl" style={{ background: 'rgba(29,60,113,0.04)', border: '1px solid rgba(29,60,113,0.10)' }}>
                 {uitkomst.alsNieuw ? (
                   <>
-                    <p className="text-sm mb-1" style={{ color: '#698db3' }}>Bruto BPM (tarief 2026)</p>
+                    <p className="text-sm mb-1" style={{ color: '#698db3' }}>Bruto BPM (tarief {uitkomst.tariefjaar})</p>
                     <p className="heading-display text-[32px] font-bold" style={{ color: '#1a1a1a' }}>{euro(uitkomst.bruto)}</p>
                     {uitkomst.dieseltoeslag > 0 && (
                       <div className="mt-3"><Regel label="Waarvan dieseltoeslag" waarde={euro(uitkomst.dieseltoeslag)} /></div>
@@ -182,7 +183,7 @@ const BpmCalculator = ({
                     <p className="text-sm mb-1" style={{ color: '#698db3' }}>Indicatie rest-BPM</p>
                     <p className="heading-display text-[32px] font-bold" style={{ color: '#1a1a1a' }}>{euro(uitkomst.restBpm!)}</p>
                     <div className="mt-4 pt-4 space-y-2" style={{ borderTop: '1px solid rgba(29,60,113,0.10)' }}>
-                      <Regel label="Bruto BPM (tarief 2026)" waarde={euro(uitkomst.bruto)} />
+                      <Regel label={`Bruto BPM (tarief ${uitkomst.tariefjaar})`} waarde={euro(uitkomst.bruto)} />
                       <Regel label="Waarvan dieseltoeslag" waarde={euro(uitkomst.dieseltoeslag)} />
                       <Regel label="Gebruiksduur" waarde={`${uitkomst.maanden} ${uitkomst.maanden === 1 ? "maand" : "maanden"}`} />
                       <Regel
@@ -193,10 +194,17 @@ const BpmCalculator = ({
                   </>
                 )}
               </div>
+              <p className="text-xs mt-2" style={{ color: '#698db3', lineHeight: 1.6 }}>
+                Gerekend met het BPM-tarief {uitkomst.tariefjaar}. Bron:{" "}
+                <a href={uitkomst.tariefBron} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: '#1d3c71' }}>
+                  {uitkomst.tariefjaar === 2026 ? "Belastingdienst" : "Staatscourant 2026, 41510"}
+                </a>
+              </p>
+              </>
             )}
           </div>
           <p className="text-xs" style={{ color: '#698db3', lineHeight: 1.6 }}>
-            Indicatie op basis van het BPM-tarief 2026 en de forfaitaire tabel van de Belastingdienst. Bij een koerslijst of taxatierapport kan de uitkomst anders zijn, en in sommige gevallen mag met een historisch tarief worden gerekend. Deze calculator is niet geschikt voor bestelauto's, motoren en campers. Aan deze indicatie kunnen geen rechten worden ontleend.{" "}
+            Indicatie op basis van het BPM-tarief 2026 of 2027, afhankelijk van de berekendatum en de forfaitaire tabel van de Belastingdienst. Bij een koerslijst of taxatierapport kan de uitkomst anders zijn, en in sommige gevallen mag met een historisch tarief worden gerekend. Deze calculator is niet geschikt voor bestelauto's, motoren en campers. Aan deze indicatie kunnen geen rechten worden ontleend.{" "}
             Bronnen:{" "}
             <a href={BPM_TARIEVEN_2026.bron} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: '#1d3c71' }}>BPM-tarief personenauto</a>{" "}
             en{" "}

@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
+  BPM_TARIEVEN_2026,
   begonnenMaanden,
   berekenBpmIndicatie,
   berekenBrutoBpm,
   forfaitairPercentage,
   MELDING_CO2_LEEG,
   MELDING_GEEN_TARIEF,
+  type BpmInvoer,
 } from "@/lib/bpm";
 
 const afschrijving = (van: string, tot: string) => forfaitairPercentage(begonnenMaanden(van, tot)!);
@@ -63,6 +65,7 @@ describe("BPM-indicatie", () => {
   it("geeft bruto, gebruiksduur, afschrijving en rest-BPM", () => {
     expect(berekenBpmIndicatie(basis)).toEqual({
       ok: true, bruto: 6347, dieseltoeslag: 0, alsNieuw: false, maanden: 24, afschrijvingPercentage: 46.5, restBpm: 3395.65,
+      tariefjaar: 2026, tariefBron: BPM_TARIEVEN_2026.bron,
     });
   });
   it("leeg CO2 geeft geen uitkomst", () => {
@@ -76,9 +79,9 @@ describe("BPM-indicatie", () => {
     const uitkomst = berekenBpmIndicatie({ ...basis, brandstof: "elektrisch", co2: "" });
     expect(uitkomst.ok && uitkomst.bruto).toBe(687);
   });
-  it("berekendatum in 2027 geeft geen bedrag", () => {
-    expect(berekenBpmIndicatie({ ...basis, vandaag: "2027-01-01" })).toEqual({ ok: false, melding: MELDING_GEEN_TARIEF });
-    expect(berekenBpmIndicatie({ ...basis, datumRdwKeuring: "2027-02-01" })).toEqual({ ok: false, melding: MELDING_GEEN_TARIEF });
+  it("berekendatum in 2027 gebruikt tarief 2027", () => {
+    expect(berekenBpmIndicatie({ ...basis, vandaag: "2027-01-01" })).toMatchObject({ ok: true, bruto: 6885, tariefjaar: 2027 });
+    expect(berekenBpmIndicatie({ ...basis, datumRdwKeuring: "2027-02-01" })).toMatchObject({ ok: true, bruto: 6885, tariefjaar: 2027 });
   });
   it("datum eerste toelating in de toekomst of na de RDW-keuring geeft geen bedrag", () => {
     expect(berekenBpmIndicatie({ ...basis, datumEersteToelating: "2026-04-01" }).ok).toBe(false);
@@ -87,6 +90,97 @@ describe("BPM-indicatie", () => {
   it("onder 3.000 km toont alleen de bruto BPM", () => {
     expect(berekenBpmIndicatie({ ...basis, onder3000Km: true })).toEqual({
       ok: true, bruto: 6347, dieseltoeslag: 0, alsNieuw: true, maanden: null, afschrijvingPercentage: null, restBpm: null,
+      tariefjaar: 2026, tariefBron: BPM_TARIEVEN_2026.bron,
+    });
+  });
+});
+
+
+describe("BPM-tarieven 2026 en 2027", () => {
+  const nieuweAuto = (overrides: Partial<BpmInvoer> = {}): BpmInvoer => ({
+    datumEersteToelating: "",
+    brandstof: "benzine",
+    co2: "120",
+    onder3000Km: true,
+    vandaag: "2027-02-15",
+    ...overrides,
+  });
+
+  it("120 g benzine op 31 december 2026 geeft bruto 6.347 en tariefjaar 2026", () => {
+    expect(berekenBpmIndicatie(nieuweAuto({ datumRdwKeuring: "2026-12-31", vandaag: "2026-12-31" }))).toMatchObject({
+      ok: true, bruto: 6347, tariefjaar: 2026,
+    });
+  });
+
+  it("120 g benzine op 1 januari 2027 geeft bruto 6.885 en tariefjaar 2027", () => {
+    expect(berekenBpmIndicatie(nieuweAuto({ datumRdwKeuring: "2027-01-01", vandaag: "2027-01-01" }))).toMatchObject({
+      ok: true, bruto: 6885, tariefjaar: 2027,
+    });
+  });
+
+  it("elektrisch op 1 maart 2027 geeft bruto 705", () => {
+    expect(berekenBpmIndicatie(nieuweAuto({ brandstof: "elektrisch", co2: "", datumRdwKeuring: "2027-03-01", vandaag: "2027-03-01" }))).toMatchObject({
+      ok: true, bruto: 705, tariefjaar: 2027,
+    });
+  });
+
+  it("130 g diesel op 1 maart 2027 geeft bruto 16.177,72 en dieseltoeslag 7.412,72", () => {
+    expect(berekenBpmIndicatie(nieuweAuto({ brandstof: "diesel", co2: "130", datumRdwKeuring: "2027-03-01", vandaag: "2027-03-01" }))).toMatchObject({
+      ok: true, bruto: 16177.72, dieseltoeslag: 7412.72, tariefjaar: 2027,
+    });
+  });
+
+  it.each([
+    [75, 855],
+    [76, 857],
+    [77, 943],
+    [97, 2663],
+    [98, 2749],
+    [136, 9893],
+    [137, 10081],
+    [151, 14407],
+    [152, 14716],
+    [153, 15334],
+  ])("schijfgrens 2027: %i g benzine geeft bruto %i", (co2, bruto) => {
+    expect(berekenBpmIndicatie(nieuweAuto({ co2: String(co2), datumRdwKeuring: "2027-03-01", vandaag: "2027-03-01" }))).toMatchObject({
+      ok: true, bruto, tariefjaar: 2027,
+    });
+  });
+
+  it("68 g diesel in 2027 heeft geen toeslag en geeft bruto 841", () => {
+    expect(berekenBpmIndicatie(nieuweAuto({ brandstof: "diesel", co2: "68", datumRdwKeuring: "2027-03-01", vandaag: "2027-03-01" }))).toMatchObject({
+      ok: true, bruto: 841, dieseltoeslag: 0, tariefjaar: 2027,
+    });
+  });
+
+  it("69 g diesel in 2027 heeft 119,56 toeslag en geeft bruto 962,56", () => {
+    expect(berekenBpmIndicatie(nieuweAuto({ brandstof: "diesel", co2: "69", datumRdwKeuring: "2027-03-01", vandaag: "2027-03-01" }))).toMatchObject({
+      ok: true, bruto: 962.56, dieseltoeslag: 119.56, tariefjaar: 2027,
+    });
+  });
+
+  it("een lege RDW-datum gebruikt vandaag 15 februari 2027", () => {
+    expect(berekenBpmIndicatie(nieuweAuto({ datumRdwKeuring: "", vandaag: "2027-02-15" }))).toMatchObject({
+      ok: true, tariefjaar: 2027,
+    });
+  });
+
+  it("een expliciete RDW-datum in 2026 gebruikt ondanks vandaag in 2027 het tarief 2026", () => {
+    expect(berekenBpmIndicatie(nieuweAuto({ datumRdwKeuring: "2026-06-01", vandaag: "2027-02-15" }))).toMatchObject({
+      ok: true, bruto: 6347, tariefjaar: 2026, tariefBron: BPM_TARIEVEN_2026.bron,
+    });
+  });
+
+  it("5 januari 2028 geeft de melding dat er geen tarief is", () => {
+    expect(berekenBpmIndicatie(nieuweAuto({ datumRdwKeuring: "2028-01-05", vandaag: "2028-01-05" }))).toEqual({
+      ok: false, melding: MELDING_GEEN_TARIEF,
+    });
+  });
+
+  it("31 december 2025 geeft de nieuwe melding voor een tarief in het verleden", () => {
+    expect(berekenBpmIndicatie(nieuweAuto({ datumRdwKeuring: "2025-12-31" }))).toEqual({
+      ok: false,
+      melding: "Deze calculator rekent alleen met de BPM-tarieven van 2026 en 2027. Vraag gratis advies aan.",
     });
   });
 });
