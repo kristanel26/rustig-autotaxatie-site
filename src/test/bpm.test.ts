@@ -183,4 +183,10 @@ describe("BPM-tarieven 2026 en 2027", () => {
       melding: "Deze calculator rekent alleen met de BPM-tarieven van 2026 en 2027. Vraag gratis advies aan.",
     });
   });
+
+  it("officieel rekenvoorbeeld Belastingdienst 2027: 130 g benzine geeft bruto 8.765", () => {
+    expect(berekenBpmIndicatie(nieuweAuto({ co2: "130", datumRdwKeuring: "2027-03-01", vandaag: "2027-03-01" }))).toMatchObject({
+      ok: true, bruto: 8765, dieseltoeslag: 0, tariefjaar: 2027,
+    });
+  });
 });
