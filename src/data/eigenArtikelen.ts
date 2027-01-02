@@ -21,6 +21,464 @@ const contactZin = "Bel of WhatsApp 06 50694978 of mail naar algemeen@automobiel
 
 const eigenArtikelen: EigenArtikel[] = [
   {
+    slug: "essentiele-gebreken-geen-taxatiemethode-bpm",
+    title: "Essentiële gebreken: rechtbank sluit taxatiemethode uit voor Mercedes",
+    date: "2027-01-02",
+    dateDisplay: "2 januari 2027",
+    category: "Jurisprudentie",
+    excerpt: "Rechtbank Zeeland-West-Brabant oordeelt dat een Mercedes met essentiële gebreken niet met de taxatiemethode mocht worden aangegeven. Ook een goedkeuring door de RDW veranderde daar niets aan.",
+    blokken: [
+      {
+        alineas: [
+          "Heeft je importauto schade waardoor hij eigenlijk niet de weg op mag, dan kun je de BPM niet met een taxatierapport verlagen. Dat bevestigt Rechtbank Zeeland-West-Brabant in een uitspraak van 10 december 2026 over een Mercedes. Opvallend is dat de RDW de auto wel had goedgekeurd.",
+        ],
+      },
+      {
+        kop: "Wat speelde er?",
+        alineas: [
+          "De eigenaar deed BPM-aangifte met een taxatierapport en betaalde € 5.259. Na een hertaxatie door Domeinen Roerende Zaken, de dienst die namens de Belastingdienst voertuigen controleert, volgde een naheffingsaanslag van € 10.935. Een naheffingsaanslag is extra belasting die de Belastingdienst achteraf oplegt.",
+        ],
+      },
+      {
+        kop: "Wat zijn essentiële gebreken?",
+        alineas: [
+          "Essentiële gebreken zijn gebreken waardoor een auto niet aan het verkeer mag deelnemen, bijvoorbeeld scherpe of uitstekende delen na schade. Bij zo'n auto mag de waardevermindering pas worden vastgesteld als die gebreken zijn hersteld. De rechtbank oordeelde dat de Mercedes zulke gebreken had en dat de goedkeuring door de RDW daar niet aan afdeed.",
+          "Ook een beroep op de herleidingsmethode, waarbij de BPM wordt afgeleid van eerder ingevoerde vergelijkbare auto's, slaagde niet. De rechtbank verwees daarvoor naar een arrest van de Hoge Raad van 11 juli 2025. Partijen waren het er wel over eens dat de naheffing omlaag moest naar € 5.390.",
+        ],
+      },
+      {
+        kop: "Wat betekent dit voor jou?",
+        alineas: [
+          "Laat schade die de verkeersveiligheid raakt eerst herstellen voordat je de auto laat taxeren en aangifte doet. Een goedkeuring door de RDW is geen garantie dat de Belastingdienst je taxatierapport accepteert. Dit is een uitspraak van een rechtbank, hoger beroep is nog mogelijk.",
+          "Twijfel je of jouw auto in aanmerking komt voor de taxatiemethode? Vraag dan advies aan via onze contactpagina.",
+        ],
+        links: [{ tekst: "contactpagina", pad: "/contact" }],
+      },
+      {
+        alineas: [
+          "Bron: Rechtbank Zeeland-West-Brabant, 10 december 2026, ECLI:NL:RBZWB:2026:12160.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "taxatierapport-te-vroeg-koerslijst-toch-toepasbaar",
+    title: "Taxatierapport te vroeg opgemaakt, koerslijst redt de BPM-aangifte",
+    date: "2027-01-02",
+    dateDisplay: "2 januari 2027",
+    category: "Jurisprudentie",
+    excerpt: "Een taxatierapport dat meer dan een maand voor het afschrijvingsmoment is opgesteld, telt niet. Rechtbank Zeeland-West-Brabant stond wel de koerslijstmethode toe, ook zonder inkoopfactuur.",
+    blokken: [
+      {
+        alineas: [
+          "Bij een BPM-taxatie luistert de timing nauw. Rechtbank Zeeland-West-Brabant oordeelde op 15 december 2026 dat een taxatierapport niet bruikbaar was, omdat de auto meer dan een maand voor het afschrijvingsmoment was opgenomen. Toch kreeg de importeur deels gelijk, dankzij de koerslijst.",
+        ],
+      },
+      {
+        kop: "Wat speelde er?",
+        alineas: [
+          "Een bedrijf deed BPM-aangifte voor een Mercedes en voegde een taxatierapport bij. De inspecteur legde een naheffingsaanslag op, omdat de taxateur de auto niet binnen een maand voor het afschrijvingsmoment fysiek had opgenomen. Het afschrijvingsmoment is meestal het moment waarop het RDW-onderzoek voor de inschrijving is afgerond.",
+        ],
+      },
+      {
+        kop: "Wat oordeelde de rechtbank?",
+        alineas: [
+          "De rechtbank gaf de inspecteur gelijk over het taxatierapport. Maar het bedrijf legde op de zitting een koerslijst over, met de VIN-gegevens van de auto en de juiste calculatiedatum. Een koerslijst is een erkende handelswaardelijst, zoals Autotelex, EurotaxGlass's of Xray.",
+          "Volgens de rechtbank was de koerslijstmethode daarom toepasbaar. Dat de inkoopfactuur ontbrak, maakte voor die methode niet uit. De naheffingsaanslag werd verminderd.",
+        ],
+      },
+      {
+        kop: "Wat betekent dit voor jou?",
+        alineas: [
+          "Plan de fysieke opname door de taxateur dicht op het afschrijvingsmoment, zodat het rapport binnen de termijn valt. Bewaar daarnaast een koerslijstuitdraai met de juiste VIN-gegevens en datum als terugvaloptie. Dit is een uitspraak van een rechtbank, hoger beroep is nog mogelijk.",
+          "Wil je weten welke methode voor jouw auto het beste werkt? Vraag dan advies aan via onze contactpagina.",
+        ],
+        links: [{ tekst: "contactpagina", pad: "/contact" }],
+      },
+      {
+        alineas: [
+          "Bron: Rechtbank Zeeland-West-Brabant, 15 december 2026, ECLI:NL:RBZWB:2026:12475.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "hof-taxatierapport-geen-bewijs-hogere-schade-range-rover",
+    title: "Hof: taxatierapport met tegenstrijdige data geen bewijs voor schade",
+    date: "2027-01-02",
+    dateDisplay: "2 januari 2027",
+    category: "Jurisprudentie",
+    excerpt: "Hof 's-Hertogenbosch wijst een taxatierapport voor een Range Rover Evoque af, omdat het tegenstrijdige data bevat en niet duidelijk maakt welke schade al was hersteld.",
+    blokken: [
+      {
+        alineas: [
+          "Een taxatierapport is zo sterk als de onderbouwing. Hof 's-Hertogenbosch oordeelde op 2 december 2026 dat een rapport voor een geïmporteerde Range Rover Evoque de opgegeven schade niet kon onderbouwen. De naheffing bleef grotendeels staan.",
+        ],
+      },
+      {
+        kop: "Wat speelde er?",
+        alineas: [
+          "Het ging om een gebruikte Range Rover Evoque met schade, gebouwd voor de Amerikaanse markt. Volgens het taxatierapport was € 4.063 BPM verschuldigd. Na controle door Domeinen Roerende Zaken vond de inspecteur de schade veel lager en legde hij op basis van de forfaitaire tabel, de standaard afschrijvingstabel van de Belastingdienst, een naheffingsaanslag van € 9.644 op.",
+        ],
+      },
+      {
+        kop: "Wat oordeelde het hof?",
+        alineas: [
+          "Het hof vond het rapport niet overtuigend. Het bevatte tegenstrijdige data en maakte onvoldoende duidelijk welk deel van de schade al was hersteld. Een beroep op de koerslijstmethode, pas op de zitting gedaan, liet het hof buiten behandeling omdat het te laat kwam.",
+          "Wel stelde het hof een hogere historische nieuwprijs vast, van € 112.662. De historische nieuwprijs is de prijs die de auto nieuw in Nederland zou hebben gekost. Daardoor werd de naheffing verlaagd tot € 8.870.",
+        ],
+      },
+      {
+        kop: "Wat betekent dit voor jou?",
+        alineas: [
+          "Een rapport moet tot in de details kloppen, van data en foto's tot een herleidbare schadecalculatie. Leg ook vast welke schade al is hersteld en welke niet. Wil je een terugvaloptie zoals de koerslijst gebruiken, breng die dan op tijd in en niet pas op de zitting.",
+          "Dit is een uitspraak van een hof. Als er cassatie is ingesteld, heeft de Hoge Raad het laatste woord.",
+          "Wil je zeker weten dat jouw rapport standhoudt? Vraag dan advies aan via onze contactpagina.",
+        ],
+        links: [{ tekst: "contactpagina", pad: "/contact" }],
+      },
+      {
+        alineas: [
+          "Bron: Hof 's-Hertogenbosch, 2 december 2026, ECLI:NL:GHSHE:2026:3443.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "taxatierapport-enkele-dagen-te-laat-niet-zomaar-afgewezen",
+    title: "Taxatierapport enkele dagen te laat mag niet zomaar worden afgewezen",
+    date: "2027-01-02",
+    dateDisplay: "2 januari 2027",
+    category: "Jurisprudentie",
+    excerpt: "Hof Den Haag oordeelt dat de Belastingdienst een taxatierapport niet alleen mag afwijzen omdat het enkele dagen na de inschrijving is opgemaakt. De importeur moest de schade nog wel aannemelijk maken.",
+    blokken: [
+      {
+        alineas: [
+          "Mag de Belastingdienst een taxatierapport weigeren omdat het een paar dagen te laat is opgemaakt? Volgens Hof Den Haag gaat dat te ver. In een uitspraak van 14 oktober 2026 oordeelde het hof dat dit, gelet op de waarborgen van het EU-recht, geen reden is om een rapport zonder meer opzij te schuiven.",
+        ],
+      },
+      {
+        kop: "Wat speelde er?",
+        alineas: [
+          "Een importeur deed begin 2022 BPM-aangifte voor een Audi A6 Avant RS 6 en een Mini Clubman JCW, beide met schade. De taxatierapporten waren 3 en 5 dagen na de inschrijving in het kentekenregister opgemaakt. De inspecteur vond daarom dat ze niet aan de wettelijke eisen voldeden.",
+        ],
+      },
+      {
+        kop: "Wat oordeelde het hof?",
+        alineas: [
+          "Het hof vond die afwijzing te streng. Toch kreeg de importeur maar deels gelijk, omdat hij niet aannemelijk maakte dat de schade tot een hogere waardevermindering leidde.",
+          "Voor de Audi was de koerslijst wel bruikbaar, waardoor de naheffing daalde. Voor de Mini niet, omdat de referentieauto in de koerslijst een andere CO2-uitstoot had. Per saldo werd de naheffing verlaagd tot € 9.097.",
+        ],
+      },
+      {
+        kop: "Wat betekent dit voor jou?",
+        alineas: [
+          "Deze uitspraak biedt ruimte als een rapport net te laat is opgemaakt, maar reken er niet op. In het nieuwe Beleidsbesluit Wet BPM 1992 gaat de Belastingdienst er juist van uit dat een rapport dat pas na het belastbare feit is opgesteld niet volstaat.",
+          "Dit is een uitspraak van een hof. Als er cassatie is ingesteld, heeft de Hoge Raad het laatste woord. Zorg dus dat je taxatierapport op tijd klaar is en vraag bij twijfel advies aan via onze contactpagina.",
+        ],
+        links: [
+          { tekst: "Beleidsbesluit Wet BPM 1992", pad: "/nieuws/beleidsbesluit-bpm-2027-taxatierapport-bij-aangifte" },
+          { tekst: "contactpagina", pad: "/contact" },
+        ],
+      },
+      {
+        alineas: [
+          "Bron: Hof Den Haag, 14 oktober 2026, ECLI:NL:GHDHA:2026:3071.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "hoge-raad-72-procent-schade-niet-in-strijd-met-unierecht",
+    title: "Hoge Raad: forfait van 72% bij schadeauto's niet in strijd met EU-recht",
+    date: "2027-01-02",
+    dateDisplay: "2 januari 2027",
+    category: "Jurisprudentie",
+    excerpt: "De Hoge Raad oordeelt dat de regeling waarbij 72% van de herstelkosten als waardevermindering telt, niet in strijd is met het Unierecht. Wie meer wil, moet dat zelf aantonen.",
+    blokken: [
+      {
+        alineas: [
+          "Voor geïmporteerde schadeauto's gold eerder een vast percentage: 72% van de berekende herstelkosten telde mee als waardevermindering voor de BPM. De Hoge Raad, de hoogste rechter in Nederland, oordeelde in november 2026 dat die regeling niet in strijd is met het Unierecht. Tegenwoordig rekent de Belastingdienst met 31%.",
+        ],
+      },
+      {
+        kop: "Wat speelde er?",
+        alineas: [
+          "Een importeur betaalde BPM voor een gebruikte BMW met meer dan normale gebruiksschade. Domeinen Roerende Zaken schatte de herstelkosten op € 4.953, waarvan 72% (€ 3.566) als waardevermindering werd meegenomen. De importeur vond dat de volledige herstelkosten moesten meetellen.",
+        ],
+      },
+      {
+        kop: "Wat oordeelde de Hoge Raad?",
+        alineas: [
+          "Volgens de Hoge Raad is de regeling een praktische regel die de werkelijke waarde zoveel mogelijk benadert en kostbaar onderzoek voorkomt. Je mag het percentage zonder verder bewijs toepassen. Wil je een hoger percentage, dan moet je dat aantonen met een deugdelijke schadecalculatie en beeldmateriaal.",
+          "Het Unierecht laat de bewijsregels aan de lidstaten over, zolang het Unierecht zelf niet wordt ondergraven. Omdat tegenbewijs mogelijk blijft, zij het op eigen kosten, is daar volgens de Hoge Raad aan voldaan. Vragen aan het Europese Hof van Justitie waren niet nodig.",
+        ],
+      },
+      {
+        kop: "Wat betekent dit voor jou?",
+        alineas: [
+          "Het vaste percentage blijft staan, maar tegenbewijs blijft altijd mogelijk. Dat geldt ook voor het huidige percentage van 31%, waarover Rechtbank Noord-Nederland onlangs oordeelde dat de beperkingen op het tegenbewijs onverbindend zijn.",
+          "Met een goed onderbouwd taxatierapport, met foto's, metingen en een herleidbare schadecalculatie, maak je de werkelijke waardevermindering aannemelijk. Wil je weten wat dat voor jouw auto betekent? Vraag dan advies aan via onze contactpagina.",
+        ],
+        links: [
+          { tekst: "Rechtbank Noord-Nederland", pad: "/nieuws/rechtbank-50-procent-schade-bpm" },
+          { tekst: "contactpagina", pad: "/contact" },
+        ],
+      },
+      {
+        alineas: [
+          "Bron: Hoge Raad, november 2026, ECLI:NL:HR:2026:1761.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "hoge-raad-auto-nieuw-ondanks-registratie-andere-lidstaat",
+    title: "Hoge Raad: auto kan nieuw zijn ondanks registratie in ander EU-land",
+    date: "2027-01-02",
+    dateDisplay: "2 januari 2027",
+    category: "Jurisprudentie",
+    excerpt: "Een auto die al in een ander EU-land op kenteken stond, is voor de BPM niet automatisch gebruikt. De Hoge Raad bevestigt dat een vrijwel ongebruikte auto als nieuw mag worden behandeld.",
+    blokken: [
+      {
+        alineas: [
+          "Een buitenlands kenteken maakt een auto voor de BPM niet vanzelf tweedehands. Dat bevestigde de Hoge Raad in oktober 2026. Voor wie een bijna nieuwe auto importeert is dat belangrijk, want voor een nieuwe auto geldt geen afschrijving op de BPM.",
+        ],
+      },
+      {
+        kop: "Wat speelde er?",
+        alineas: [
+          "Een bedrijf deed BPM-aangifte voor een auto die eerder in een andere EU-lidstaat op kenteken was gezet, en rekende met de vermindering voor een gebruikte auto. De inspecteur legde een naheffingsaanslag op. Hof 's-Hertogenbosch gaf de inspecteur gelijk.",
+        ],
+      },
+      {
+        kop: "Wat oordeelde de Hoge Raad?",
+        alineas: [
+          "De Hoge Raad verklaarde het cassatieberoep ongegrond. Cassatie is beroep bij de Hoge Raad tegen een eerdere uitspraak. Volgens de Hoge Raad maakt een eerste registratie in een andere lidstaat een auto niet per definitie tot gebruikte auto, en was een vraag aan het Europese Hof van Justitie daarover niet nodig.",
+        ],
+      },
+      {
+        kop: "Wat betekent dit voor jou?",
+        alineas: [
+          "Importeer je een auto met weinig kilometers die kort in het buitenland op kenteken stond, reken dan niet zonder meer op een lagere BPM. De Belastingdienst kijkt of de auto daadwerkelijk als gebruikte auto in gebruik is geweest.",
+          "Wil je vooraf weten welk tarief voor jouw auto geldt? Vraag dan advies aan via onze contactpagina.",
+        ],
+        links: [{ tekst: "contactpagina", pad: "/contact" }],
+      },
+      {
+        alineas: [
+          "Bron: Hoge Raad, oktober 2026, ECLI:NL:HR:2026:1728.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "datum-rdw-onderzoek-bepalend-bpm-afschrijving",
+    title: "Datum van RDW-onderzoek bepaalt BPM-afschrijving, ook bij herkeuring",
+    date: "2027-01-02",
+    dateDisplay: "2 januari 2027",
+    category: "Jurisprudentie",
+    excerpt: "Hof 's-Hertogenbosch oordeelt dat voor de afschrijving op de BPM het moment telt waarop het RDW-onderzoek is afgerond. Een latere herkeuring schuift dat moment niet op.",
+    blokken: [
+      {
+        alineas: [
+          "Hoe ouder een auto, hoe meer afschrijving op de BPM. Maar welke datum telt als de auto later opnieuw wordt gekeurd? Hof 's-Hertogenbosch oordeelde op 22 juli 2026 dat het moment van het RDW-onderzoek bepalend is en niet een latere herkeuring.",
+        ],
+      },
+      {
+        kop: "Wat speelde er?",
+        alineas: [
+          "Het ging om een Dodge Challenger uit 2017. De RDW nam de auto op 19 januari 2022 fysiek op en gaf hem een WOK-status. WOK staat voor Wacht Op Keuring, een aanduiding voor voertuigen met ernstige schade.",
+          "De importeur deed op 1 februari 2022 aangifte. Op 7 oktober 2022 volgde een herkeuring. De importeur wilde de afschrijving laten doorlopen tot die latere datum.",
+        ],
+      },
+      {
+        kop: "Wat oordeelde het hof?",
+        alineas: [
+          "Het hof hield vast aan het tijdstip waarop het RDW-onderzoek dat tot de inschrijving leidt is afgerond. Volgens het hof lag dat bij de opname op 19 januari 2022, omdat de auto toen al was geïdentificeerd. Een latere herkeuring verandert de identiteit van de auto niet en schuift het moment dus niet op.",
+          "Het hof bevestigde daarmee de uitspraak van de rechtbank. De naheffingsaanslag op basis van de forfaitaire tabel bleef staan.",
+        ],
+      },
+      {
+        kop: "Wat betekent dit voor jou?",
+        alineas: [
+          "Wachten met herstel of herkeuring levert geen extra afschrijving op, want voor de BPM telt het moment van het RDW-onderzoek. Dit is een uitspraak van een hof. Als er cassatie is ingesteld, heeft de Hoge Raad het laatste woord.",
+          "Wil je weten hoe dit uitpakt voor jouw auto? Vraag dan advies aan via onze contactpagina.",
+        ],
+        links: [{ tekst: "contactpagina", pad: "/contact" }],
+      },
+      {
+        alineas: [
+          "Bron: Hof 's-Hertogenbosch, 22 juli 2026, ECLI:NL:GHSHE:2026:1938.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "bpm-aangifte-voor-afronding-rdw-onderzoek",
+    title: "Kennisgroep: BPM-aangifte al mogelijk voor afronding RDW-onderzoek",
+    date: "2027-01-02",
+    dateDisplay: "2 januari 2027",
+    category: "BPM nieuws",
+    excerpt: "Je mag BPM-aangifte doen voordat de RDW het onderzoek voor inschrijving heeft afgerond. De Belastingdienst handelt de aangifte pas af als dat onderzoek klaar is.",
+    blokken: [
+      {
+        alineas: [
+          "Moet je met je BPM-aangifte wachten tot de RDW klaar is met het onderzoek van je importauto? Nee, zegt de Kennisgroep Auto van de Belastingdienst in een geactualiseerd standpunt van 13 november 2026. De Kennisgroep publiceert standpunten over lastige vragen rond autobelastingen.",
+        ],
+      },
+      {
+        kop: "Wat zegt de Kennisgroep?",
+        alineas: [
+          "Je mag de aangifte indienen voordat het RDW-onderzoek tot inschrijving is afgerond. Of dat onderzoek al klaar is, bepaalt niet of je aangifte kunt doen. De Belastingdienst handelt de aangifte wel pas af en stuurt pas een betaalbericht als de RDW het onderzoek heeft afgerond.",
+          "Voor de vermindering voor een gebruikte auto moet het RDW-onderzoek wel zijn afgerond, want pas dan is het afschrijvingsmoment gepasseerd. Het nieuwe standpunt vervangt een eerder standpunt uit 2018.",
+        ],
+      },
+      {
+        kop: "Wat betekent dit voor jou?",
+        alineas: [
+          "Je kunt je aangifte dus eerder klaarzetten, maar de afhandeling volgt het tempo van de RDW. Zorg dat je taxatierapport aansluit op het afschrijvingsmoment, want een rapport dat te vroeg of te laat is opgemaakt kan problemen geven.",
+          "Een standpunt van de Kennisgroep is een uitleg van de Belastingdienst en geen uitspraak van een rechter. Twijfel je over de juiste volgorde? Vraag dan advies aan via onze contactpagina.",
+        ],
+        links: [{ tekst: "contactpagina", pad: "/contact" }],
+      },
+    ],
+  },
+  {
+    slug: "naheffing-bpm-jaren-na-controle-mercedes-gle",
+    title: "Hof: Belastingdienst mag bijna tweeënhalf jaar na controle naheffen",
+    date: "2027-01-02",
+    dateDisplay: "2 januari 2027",
+    category: "Jurisprudentie",
+    excerpt: "Een naheffingsaanslag BPM die bijna tweeënhalf jaar na een controle door Domeinen komt, is volgens Hof 's-Hertogenbosch geen schending van het vertrouwensbeginsel.",
+    blokken: [
+      {
+        alineas: [
+          "Na een controle van je importauto hoor je niets meer van de Belastingdienst. Betekent dat dat alles in orde is? Niet per se, blijkt uit een uitspraak van Hof 's-Hertogenbosch van 18 november 2026 over een Mercedes-Benz GLE.",
+        ],
+      },
+      {
+        kop: "Wat speelde er?",
+        alineas: [
+          "De eigenaar deed op 25 november 2019 aangifte en betaalde € 13.799 BPM. Domeinen Roerende Zaken controleerde de auto op 29 november 2019. Pas op 29 juli 2022 volgde een naheffingsaanslag van € 4.734, inclusief € 33 belastingrente.",
+          "De rechtbank vernietigde die aanslag eerst. Volgens de rechtbank mocht de eigenaar erop vertrouwen dat er na zo lange tijd geen aanslag meer zou komen.",
+        ],
+      },
+      {
+        kop: "Wat oordeelde het hof?",
+        alineas: [
+          "Het hof dacht daar anders over, want alleen het verstrijken van tijd wekt geen gerechtvaardigd vertrouwen. De Belastingdienst mag naheffen tot vijf jaar na het einde van het kalenderjaar waarin de belastingschuld is ontstaan. Er is geen beleid dat een kortere termijn na een controle voorschrijft.",
+          "Dat de eigenaar de BPM door het late moment niet meer volledig kon terugvragen, veranderde daar niets aan. Ook een beroep op de herleidingsmethode slaagde niet. De naheffing van € 4.734 bleef staan.",
+        ],
+      },
+      {
+        kop: "Wat betekent dit voor jou?",
+        alineas: [
+          "Een controle zonder directe reactie is geen vrijbrief. Bewaar je taxatierapport, foto's en aangifte daarom tot minstens vijf jaar na het einde van het jaar van registratie. Dit is een uitspraak van een hof, als er cassatie is ingesteld heeft de Hoge Raad het laatste woord.",
+          "Heb je een naheffing ontvangen en wil je weten of die klopt? Vraag dan advies aan via onze contactpagina.",
+        ],
+        links: [{ tekst: "contactpagina", pad: "/contact" }],
+      },
+      {
+        alineas: [
+          "Bron: Hof 's-Hertogenbosch, 18 november 2026, ECLI:NL:GHSHE:2026:3288.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "vijf-uitspraken-bpm-naheffing-nieuwprijs-koerslijst",
+    title: "Vijf uitspraken over BPM-naheffingen: nieuwprijs, koerslijst en rente",
+    date: "2027-01-02",
+    dateDisplay: "2 januari 2027",
+    category: "Jurisprudentie",
+    excerpt: "Een overzicht van vijf recente uitspraken over BPM-naheffingen. Ze gaan over de historische nieuwprijs, de markt- en dealercorrectie in de koerslijst, waardebepaling door de rechter en belastingrente.",
+    blokken: [
+      {
+        alineas: [
+          "Veel BPM-zaken draaien om twee getallen: de historische nieuwprijs en de handelsinkoopwaarde. De historische nieuwprijs is wat de auto nieuw in Nederland zou hebben gekost, de handelsinkoopwaarde is de prijs die een handelaar nu voor de auto zou betalen. Hieronder vind je vijf recente uitspraken waarin die getallen, en de rente bij een naheffing, het verschil maakten.",
+        ],
+      },
+      {
+        kop: "Hof Amsterdam: markt- en dealercorrectie moet worden toegepast",
+        alineas: [
+          "In een zaak over een Mercedes-Benz GLA 250 had Domeinen Roerende Zaken de markt- en dealerbijstellingen uit de EurotaxGlass's-koerslijst op nul gezet. Hof Amsterdam oordeelde op 9 juli 2026 dat die bijstellingen, samen 15%, wel moeten worden toegepast. De naheffing daalde van € 3.110 naar € 2.651 (ECLI:NL:GHAMS:2026:2589).",
+          "Op dezelfde dag deed het hof een vergelijkbare uitspraak over een VW Tiguan. Ook daar gold de koerslijstwaarde met 15% correctie voor markt en dealer. De naheffing werd verlaagd van € 2.765 naar € 2.290 (ECLI:NL:GHAMS:2026:2521).",
+        ],
+      },
+      {
+        kop: "Rechtbank Gelderland: rechter stelt zelf de waarde vast",
+        alineas: [
+          "Bij een BMW X5 en X7 lagen de taxatierapporten van de importeur en die van de inspecteur ver uit elkaar. Rechtbank Gelderland vond de rapporten van de importeur niet zo onbetrouwbaar dat ze helemaal buiten beschouwing moesten blijven. Op 4 september 2026 stelde de rechtbank de handelsinkoopwaarden zelf vast in goede justitie, wat betekent dat de rechter zelf een redelijke waarde bepaalt.",
+          "De naheffing daalde van € 13.743 naar € 10.742. De taxatiemethode bleef bruikbaar, omdat de BMW's niet in een koerslijst voorkwamen (ECLI:NL:RBGEL:2026:6900).",
+        ],
+      },
+      {
+        kop: "Porsche uit de Emiraten: nieuwprijs van de auto zelf telt",
+        alineas: [
+          "Bij een Porsche met schade uit de Verenigde Arabische Emiraten wilde de importeur de CO2-uitstoot verlagen op basis van 27 vergelijkbare auto's. Hof Amsterdam oordeelde dat de historische nieuwprijs moet worden bepaald op basis van de bruto BPM van de auto zelf en niet van vergelijkbare auto's. De naheffing daalde van € 5.486 naar € 4.774, en de Hoge Raad liet dat op 6 november 2026 in stand (ECLI:NL:HR:2026:1817).",
+        ],
+      },
+      {
+        kop: "Hoge Raad: belastingrente bij naheffing mag",
+        alineas: [
+          "Een importeur vond het in strijd met het EU-recht dat bij een naheffing op een geïmporteerde auto belastingrente wordt berekend, terwijl de koper van een al in Nederland geregistreerde auto die rente niet betaalt. De Hoge Raad oordeelde op 18 september 2026 dat de rente wel mag. De rente komt voort uit een naheffing die door toedoen van de belastingplichtige te lang is uitgebleven (ECLI:NL:HR:2026:1491).",
+        ],
+      },
+      {
+        kop: "Wat betekent dit voor jou?",
+        alineas: [
+          "Een naheffing is niet altijd het eindpunt. In meerdere zaken bleek de berekening van de Belastingdienst te hoog, vaak door een verkeerde nieuwprijs of een gemiste correctie in de koerslijst.",
+          "Uitspraken van rechtbanken en hoven kunnen nog worden aangevochten. Wil je dat wij jouw naheffing of aangifte bekijken? Vraag dan advies aan via onze contactpagina.",
+        ],
+        links: [{ tekst: "contactpagina", pad: "/contact" }],
+      },
+    ],
+  },
+  {
+    slug: "bestelauto-pick-up-camper-inrichtingseisen-2027",
+    title: "Pick-up, bestelauto en camper: wat verandert er in 2027?",
+    date: "2027-01-02",
+    dateDisplay: "2 januari 2027",
+    category: "BPM nieuws",
+    excerpt: "Per 1 januari 2027 vervallen de fiscale inrichtingseisen voor bestelauto's en de onderdelen over kampeerauto's. Intussen laten drie uitspraken zien hoe streng de eisen tot nu toe werden toegepast.",
+    blokken: [
+      {
+        alineas: [
+          "Voor bestelauto's en campers gelden aparte tarieven in de BPM en de motorrijtuigenbelasting (MRB, de wegenbelasting). Om daarvoor in aanmerking te komen, moest een voertuig tot nu toe aan fiscale inrichtingseisen voldoen. Per 1 januari 2027 verandert dat.",
+        ],
+      },
+      {
+        kop: "Nieuw besluit inrichtingseisen per 2027",
+        alineas: [
+          "De staatssecretaris van Financiën heeft het besluit inrichtingseisen voor de BPM en MRB geactualiseerd. Het nieuwe besluit gaat in op 1 januari 2027. De fiscale definities sluiten dan vrijwel geheel aan bij de Europese voertuigclassificatie uit Verordening (EU) 2018/858.",
+          "Daardoor vervallen de inrichtingseisen voor de bestelauto, het herstelbeleid voor die eisen en de onderdelen over kampeerauto's. De Kennisgroep Auto van de Belastingdienst trekt per dezelfde datum drie standpunten over inrichtingseisen van bestelauto's in. Ook is aangekondigd dat een goedkeuring voor multifunctioneel ingerichte motorrijtuigen per 1 januari 2028 vervalt.",
+        ],
+      },
+      {
+        kop: "Twee pick-ups voldeden niet aan de eisen",
+        alineas: [
+          "Hof Amsterdam oordeelde op 27 oktober 2026 dat een Ford Ranger met dubbele cabine niet aan de eisen voor een bestelauto voldeed. Het fiscale blok van 150 bij 20 bij 130 centimeter moet feitelijk in de laadbak passen, en aanpassingen na de controle tellen niet mee. De naheffing MRB en een boete bleven staan (ECLI:NL:GHAMS:2026:3270).",
+          "Rechtbank Gelderland kwam op 25 november 2026 tot een vergelijkbaar oordeel voor een Ford F-150 met dubbele cabine. De pick-up voldeed niet aan de zogenoemde 40%-eis voor de ligging van de laadruimte ten opzichte van de achteras, en een uitstekend klepscharnier mocht niet worden weggedacht (ECLI:NL:RBGEL:2026:9146).",
+        ],
+      },
+      {
+        kop: "Camper: kampeerautotarief niet met terugwerkende kracht",
+        alineas: [
+          "Voor een camper kun je in de MRB een lager kampeerautotarief krijgen, maar alleen op verzoek. Rechtbank Gelderland oordeelde op 28 oktober 2026 dat het tarief pas ingaat aan het begin van het tijdvak waarin het verzoek binnenkomt. Een camperhouder die het tarief ruim drie jaar na registratie aanvroeg, kreeg het niet met terugwerkende kracht (ECLI:NL:RBGEL:2026:8312).",
+        ],
+      },
+      {
+        kop: "Wat betekent dit voor jou?",
+        alineas: [
+          "Heb je een camper, vraag het kampeerautotarief dan direct na registratie aan. Heb je een pick-up of bestelauto, controleer dan hoe het voertuig vanaf 2027 volgens de Europese classificatie wordt ingedeeld, want dat kan gevolgen hebben voor het tarief of de vrijstelling.",
+          "Uitspraken van rechtbanken en hoven kunnen nog worden aangevochten. Twijfel je wat dit voor jouw voertuig betekent? Vraag dan advies aan via onze contactpagina.",
+        ],
+        links: [{ tekst: "contactpagina", pad: "/contact" }],
+      },
+    ],
+  },
+  {
     slug: "beleidsbesluit-bpm-2027-taxatierapport-bij-aangifte",
     title: "Beleidsbesluit BPM 2027: taxatierapport moet klaar zijn bij aangifte",
     date: "2026-12-28",
@@ -38,7 +496,9 @@ const eigenArtikelen: EigenArtikel[] = [
         alineas: [
           "Voor een gebruikte importauto mag je de BPM verlagen voor de waardevermindering. Dat kan met de forfaitaire tabel (de standaard afschrijvingstabel van de Belastingdienst), met een koerslijst of met een taxatierapport. Het nieuwe besluit sluit aan op een uitspraak van de Hoge Raad, de hoogste rechter in Nederland, van 3 oktober 2025.",
           "Kies je voor de taxatiemethode, dan moet je dat al bij de aangifte doen. Een taxatierapport dat pas wordt opgesteld na het belastbare feit, meestal de inschrijving in het kentekenregister, volstaat niet. Achteraf overstappen naar de taxatiemethode is dus niet mogelijk.",
+          "Let op: Hof Den Haag oordeelde in oktober 2026 dat een taxatierapport dat enkele dagen na de inschrijving is opgemaakt niet zonder meer mag worden afgewezen. Het beleidsbesluit volgt die lijn niet, dus reken er niet op. Lees meer in ons artikel over het taxatierapport dat enkele dagen te laat was.",
         ],
+        links: [{ tekst: "het taxatierapport dat enkele dagen te laat was", pad: "/nieuws/taxatierapport-enkele-dagen-te-laat-niet-zomaar-afgewezen" }],
       },
       {
         kop: "Zes standpunten van de Kennisgroep Auto ingetrokken",
